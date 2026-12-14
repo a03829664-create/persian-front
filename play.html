@@ -56,7 +56,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۶۴.۰</h1>
+<header><h1>پرشین فرانت ۵.۶۵.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -506,6 +506,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.65.0','۱. کشورهای تازه‌اضافه‌شده (حدود ۲۳۳ کشور) دیگر حمله نمی‌کنند؛ دلیلش این بود که ارتش آن‌ها صفر بود و نیروی شروعشان کم می‌ماند. حالا ارتش هر کشور از اقتصادش تخمین زده می‌شود.\n۲. تخمین ارتش: ۱۵٫۶۹ × تولید ناخالص^۰٫۴۳۷ هزار سرباز، بین ۱۰ و ۱۲۰۰ هزار. این تخمین از ۱۸ کشوری گرفته شده که آمار دستی دارند و خطای آن حدود ۶۰٪ است.\n۳. هر عدد تخمینی با «تخمینی ~» مشخص شده است؛ عدد واقعی نیست.\n۴. ۱۸ کشور اصلی آمار دستی خودشان را حفظ کرده‌اند.\n۵. هیچ قابلیت دیگری تغییر نکرده است.'],
 ['5.64.0','۱. موشک‌های اسرائیل (جریکو-۲ و جریکو-۳) از بازی حذف شدند؛ هم در جدول موشک‌ها، هم در دسته‌بندی، ظاهر و صدا.\n۲. گنبد آهنین (اسرائیل) از بازی حذف شد. رهگیری فقط با گنبد طلایی انجام می‌شود، با همان شانس و هزینه‌ی قبلی.\n۳. پیام رهگیری فقط برای گنبد طلایی نشان داده می‌شود.\n۴. کشور اسرائیل در نقشه و فهرست کشورها بدون تغییر است؛ فقط موشک‌ها و گنبد آهنین حذف شده‌اند.\n۵. تغییرات تاریخچه‌ی نسخه‌های قبلی بدون تغییر ماند.'],
 ['5.63.0','۱. اعلان حق‌کپی: در کامنت ابتدای فایل و در بخش راهنما نوشته شده که کپی، بازنشر، ویرایش یا استفاده‌ی تجاری بدون اجازه‌ی کتبی سازنده ممنوع است.\n۲. نام داده‌ی نقشه (Natural Earth، مالکیت عمومی) هم در راهنما آمده است.\n۳. هیچ تغییری در بازی نیست؛ فقط متن‌های مالکیت اضافه شد.'],
 ['5.62.0','۱. برچسب نام کشورها دیگر در میانگین مکان استان‌هایشان نیست، در میانه‌ی آن‌هاست. قبلا استان‌های دورافتاده (مثل آلاسکا و جزایر هاوایی برای آمریکا، یا ماورای‌دریای فرانسه) برچسب را از جای اصلی‌اش دور می‌کردند؛ حالا برچسب وسط خشکی اصلی هر کشور است.\n۲. هیچ مرز یا استانی جابه‌جا نشده است؛ فقط محل برچسب تغییر کرده.'],
@@ -694,7 +695,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.64.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
+const VER="5.65.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -1352,7 +1353,7 @@ let ACT=[
  const hsl=(h,sa,l)=>{sa/=100;l/=100;const a=sa*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};const x=v=>Math.round(v*255).toString(16).padStart(2,'0');return '#'+x(f(0))+x(f(8))+x(f(4))};
  CN0=CN0.concat(D.slice(base).map(c=>c.name));
  CC0=CC0.concat(D.slice(base).map((c,i)=>hsl((i*137.508+20)%360,55,62)));
- ACT=ACT.concat(D.slice(base).map(c=>({gdp:Math.max(.1,Math.round((c.gdp_md_2019||0)/100)/10),army:0,src:1,oil:0,rel:'نامشخص',gov:'نامشخص',cur:'نامشخص'})));
+ ACT=ACT.concat(D.slice(base).map(c=>{const g=Math.max(.1,Math.round((c.gdp_md_2019||0)/100)/10);return {gdp:g,army:Math.max(10,Math.min(1200,Math.round(15.69*Math.pow(g,.437)))),src:2,oil:0,rel:'نامشخص',gov:'نامشخص',cur:'نامشخص'}}));
  NC=D.length}
 // power 0 to 100: half economy (log scale of GDP), half army (square root of personnel)
 const powerOf=a=>Math.round(.35*Math.min(100,100*Math.log10(a.gdp)/Math.log10(25000))+.65*Math.min(100,100*Math.sqrt(a.army/2000)));
@@ -1775,7 +1776,7 @@ function act(a){
   case 'fundout':{const x=Math.round(S.fund);S.fund=0;S.gold+=x;return msg(x?'برداشت از صندوق: '+x+' طلا':'صندوقی نداری')}
   case 'insure':if(S.ins>0)return msg('بیمه‌ی درآمد فعال است');if(!need(150))return;pay(150);S.ins=12;return msg('بیمه‌ی درآمد ۱۲ ماه فعال شد');
   case 'visit':if(!(c>=1&&c<NC))return;if(!need(60))return;pay(60);S.rel[c]=clamp(S.rel[c]+5,0,100);return msg('دیدار دیپلماتیک با '+CN[c]+' (رابطه +۵)');
-  case 'spy':if(!(c>=1&&c<NC))return;if(!need(120))return;pay(120);news('🕵️ گزارش اطلاعاتی: '+CN[c]+' ارتش '+(AC(c).src?'نامشخص':AC(c).army+' هزار نفر')+' و قدرت '+PWc(c),'war');return msg('گزارش اطلاعاتی در اخبار ثبت شد');
+  case 'spy':if(!(c>=1&&c<NC))return;if(!need(120))return;pay(120);news('🕵️ گزارش اطلاعاتی: '+CN[c]+' ارتش '+(AC(c).src?'تخمینی ~'+AC(c).army:AC(c).army)+' هزار نفر'+' و قدرت '+PWc(c),'war');return msg('گزارش اطلاعاتی در اخبار ثبت شد');
   case 'drill':if(!need(120))return;pay(120);S.army=Math.min(Math.round(AC(ME).army*1.5),S.army+6);return msg('تمرین نظامی: +۶ هزار سرباز ذخیره');
   case 'supply':if(!need(200))return;pay(200);S.supply=true;return msg('تدارکات آماده؛ حمله‌ی بعدی تلفات کمتری دارد');
   case 'hajj':if(!need(200))return;pay(200);for(let j=1;j<NC;j++)if(sameRel(j))S.rel[j]=clamp(S.rel[j]+6,0,100);return msg('زیارت؛ روابط با کشورهای هم‌مذهب +۶');
@@ -2037,7 +2038,7 @@ root.addEventListener('click',e=>{
  if(b.dataset.side){OPEN={k:'side',n:b.dataset.side};SIDE[b.dataset.side]();return}
  if(b.dataset.tab){OPEN={k:'tab',n:b.dataset.tab};TAB[b.dataset.tab]();return}
  if(b.dataset.act){act(b.dataset.act);render();refreshOpen()}});
-function showPick(){stop();const L=$('jgPickList');L.textContent='';CN0.forEach((n,k)=>{const b=document.createElement('button');b.dataset.pick=String(k);b.textContent=n+' · قدرت '+PWB[k]+' · ارتش '+(ACT[k].src?'نامشخص':ACT[k].army+' هزار');L.appendChild(b)});$('jgPick').hidden=false;root.hidden=false}
+function showPick(){stop();const L=$('jgPickList');L.textContent='';CN0.forEach((n,k)=>{const b=document.createElement('button');b.dataset.pick=String(k);b.textContent=n+' · قدرت '+PWB[k]+' · ارتش '+(ACT[k].src?'تخمینی ~'+ACT[k].army:ACT[k].army)+' هزار';L.appendChild(b)});$('jgPick').hidden=false;root.hidden=false}
 function openJG(){
  if(!built)buildMap();
  if(!S)return showPick();
