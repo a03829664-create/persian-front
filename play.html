@@ -56,7 +56,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۶۵.۰</h1>
+<header><h1>پرشین فرانت ۵.۶۶.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -477,7 +477,7 @@ async function claimInfo(){try{const mo=await mGet('meta/owner');if(mo&&mo.uid){
 function loadLocal(){try{const l=JSON.parse(localStorage.getItem('pf-local')||'null');if(!l||!l.username)return;UID=l.username;UNAME=l.username;pname=l.name||pname;let o=null;try{o=JSON.parse(localStorage.getItem('pf-owner')||'null')}catch(e){o=null}if(typeof o==='string')o={u:o};OWNER=!!(o&&o.u===l.username);OWNERUID=o&&o.u?o.u:null;OWNERNAME=o&&o.u?(o.name||o.u):'';OWNERPW=o&&o.pw?o.pw:null;CLAIMABLE=!(o&&o.u)}catch(e){}if($('ownb0'))$('ownb0').hidden=!OWNER}
 const DBP=(async()=>{try{const c=window.claude;if(c&&c.use){DB=await c.use('db');const u=await c.use('user');UID=u?await u.id():null;OWNER=!!(u&&await u.isOwner());await claimInfo();if($('ownb0'))$('ownb0').hidden=!OWNER;return}}catch(e){}
  const base=SRVBASE();if(base===null){loadLocal();return}
- try{const h=await fetch(base+'/api/health',{cache:'no-store'});if(!h.ok)return;HTTPMODE=true;DB=httpDB(base);
+ try{const h=await fetch(base+'/api/health',{cache:'no-store'});if(!h.ok){loadLocal();return}HTTPMODE=true;DB=httpDB(base);
   const tok=(()=>{try{return localStorage.getItem('pf-token')||''}catch(e){return''}})();
   if(tok){const r=await fetch(base+'/api/me',{headers:{Authorization:'Bearer '+tok}});if(r.ok){const j=await r.json();UID=j.username;UNAME=j.username;pname=j.name||pname;OWNER=!!j.owner;CLAIMABLE=!!j.claimable}}
   if($('ownb0'))$('ownb0').hidden=!OWNER}catch(e){}})();
@@ -506,6 +506,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.66.0','۱. حساب کاربری: اگر حساب محلی ساخته‌شده بود، در صفحه‌ی زنده هم بارگذاری می‌شود. قبلاً در سایت‌های ثابت (مثل GitHub Pages) به‌دلیل یک بررسی سرور، حساب نادیده گرفته می‌شد و گرفتن مالکیت کار نمی‌کرد.\n۲. گرفتن مالکیت روی همان مرورگر کار می‌کند؛ بعد از ریلود، وضعیت مدیر دیده می‌شود.\n۳. حساب‌های ساخته‌شده روی لینک‌های دیگر (مثل پیش‌نمایش آرتیفکت) به این سایت منتقل نمی‌شوند؛ هر آدرس داده‌ی جدا دارد.\n۴. تست‌ها: حساب و مالکیت در مرورگر آزمایش شد؛ بقیه‌ی بازی بدون تغییر.'],
 ['5.65.0','۱. موشک‌های پاکستان (شاهین-۳، غوری و ابابیل) از بازی حذف شدند؛ در جدول موشک‌ها، سرعت، ظاهر و دسته‌بندی.\n۲. به جای آن‌ها سه موشک ایرانی آمدند: شهاب-۳، عماد و قدر-۱۱۰، با آمار همان موشک‌های جای‌گزین‌شده.\n۳. به جای دو موشک اسرائیلی حذف‌شده (جریکو-۲ و جریکو-۳) دو موشک ایرانی آمدند: حاج قاسم و خیبرشکن.\n۴. آمار موشک‌های جدید (هزینه، برد، سرعت) بازی‌اند و مشخصات رسمی نیستند؛ برد‌های نوشته‌شده تقریبی‌اند.\n۵. تخمین ارتش کشورهای تازه‌اضافه‌شده، که به‌اشتباه در یک نسخه‌ی قبلی منتشر شده بود، برداشته شد؛ بازی به حالت تأییدشده‌ی ۵.۶۴ برگشت. این تغییر تا تأیید شما منتشر نمی‌شود.'],
 ['5.64.0','۱. موشک‌های اسرائیل (جریکو-۲ و جریکو-۳) از بازی حذف شدند؛ هم در جدول موشک‌ها، هم در دسته‌بندی، ظاهر و صدا.\n۲. گنبد آهنین (اسرائیل) از بازی حذف شد. رهگیری فقط با گنبد طلایی انجام می‌شود، با همان شانس و هزینه‌ی قبلی.\n۳. پیام رهگیری فقط برای گنبد طلایی نشان داده می‌شود.\n۴. کشور اسرائیل در نقشه و فهرست کشورها بدون تغییر است؛ فقط موشک‌ها و گنبد آهنین حذف شده‌اند.\n۵. تغییرات تاریخچه‌ی نسخه‌های قبلی بدون تغییر ماند.'],
 ['5.63.0','۱. اعلان حق‌کپی: در کامنت ابتدای فایل و در بخش راهنما نوشته شده که کپی، بازنشر، ویرایش یا استفاده‌ی تجاری بدون اجازه‌ی کتبی سازنده ممنوع است.\n۲. نام داده‌ی نقشه (Natural Earth، مالکیت عمومی) هم در راهنما آمده است.\n۳. هیچ تغییری در بازی نیست؛ فقط متن‌های مالکیت اضافه شد.'],
@@ -695,7 +696,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.65.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
+const VER="5.66.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
