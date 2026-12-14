@@ -2,71 +2,64 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>پرشین فرانت</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="بازی استراتژی جهانی با نقشه‌ی واقعی: ۲۵۱ کشور و ۴٬۵۹۶ استان، جنگ، دیپلماسی و اقتصاد. بازی مرورگری فارسی برای موبایل و کامپیوتر. مشابه بازی‌های استراتژی جهانی مثل Risk.">
-<style>
-:root{--bg:#0e1622;--fg:#eef2f7;--muted:#9fb0c3;--accent:#e8b86a;--card:#16233a;--line:#24364f;color-scheme:dark}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f6f3ec;--fg:#1a2433;--muted:#55657a;--accent:#9a6a1f;--card:#fffdf8;--line:#e2d9c6;color-scheme:light}}
-:root[data-theme="light"]{--bg:#f6f3ec;--fg:#1a2433;--muted:#55657a;--accent:#9a6a1f;--card:#fffdf8;--line:#e2d9c6;color-scheme:light}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
-.wrap{max-width:960px;margin:0 auto;padding-block:24px 56px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:8px 24px}
-nav .logo{font-weight:800;font-size:1.1rem;color:var(--accent)}
-nav a{color:var(--muted);text-decoration:none;margin-inline-start:14px;font-size:.95rem}
-nav a:hover,nav a:focus-visible{color:var(--fg)}
-.hero{display:grid;gap:24px;padding-block:28px 40px}
-h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.2;margin:0;text-wrap:balance;font-weight:900}
-h1 em{font-style:normal;color:var(--accent)}
-.lead{color:var(--muted);font-size:1.05rem;max-width:60ch;margin:0}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--accent)}
-.btn.primary{background:var(--accent);color:#1b1408}
-.btn.ghost{color:var(--fg)}
-.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 40px}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.fact b{display:block;font-size:1.6rem;color:var(--accent);font-variant-numeric:tabular-nums}
-.fact span{color:var(--muted);font-size:.92rem}
-h2{font-size:1.4rem;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card h3{margin:0 0 6px;font-size:1.05rem}
-.card p{margin:0;color:var(--muted);font-size:.95rem}
-footer{margin-top:48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پرشین فرانت: بازی استراتژی جهانی با نقشه‌ی واقعی</title>
+<meta name="description" content="بازی استراتژی جهانی در مرورگر با ۲۵۱ کشور و ۴٬۵۹۶ استان واقعی. جنگ از استان‌ها شروع می‌شود.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="skip" href="#main">رفتن به محتوا</a>
 <div class="wrap">
-<nav>
-  <span class="logo">پرشین فرانت</span>
-  <span><a href="index.html">خانه</a><a href="play.html">بازی</a><a href="help.html">راهنما</a></span>
-</nav>
-<header class="hero">
-  <h1>نقشه‌ی جهان را <em>تو</em> بگیر</h1>
-  <p class="lead">پرشین فرانت یک بازی استراتژی جهانی است با نقشه‌ی واقعی. هر کشور با استان‌های واقعی‌اش روی نقشه است، از ایران تا آلمان و از برزیل تا استرالیا. جنگ از استان‌ها شروع می‌شود، و دیپلماسی و اقتصاد هم کنار آن است.</p>
-  <div class="cta">
-    <a class="btn primary" href="play.html">شروع بازی</a>
-    <a class="btn ghost" href="help.html">راهنما</a>
+<header class="top"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="36" height="36">پرشین فرانت</a><button class="burger" aria-expanded="false" aria-controls="site-nav" type="button">منو</button><nav class="nav" id="site-nav" aria-label="اصلی"><a href="index.html" aria-current="page">خانه</a><a href="play.html">بازی</a><a href="help.html" >راهنما</a><a href="news.html" >تغییرات</a></nav></header>
+<main id="main">
+<section class="hero" style="margin:0">
+  <div>
+    <h1>نقشه‌ی جهان را استان به استان بگیر</h1>
+    <p class="lead" style="margin-top:20px">پرشین فرانت یک بازی استراتژی جهانی است که در مرورگر اجرا می‌شود. هر کشور با استان‌های واقعی‌اش روی نقشه است. جنگ از یک استان خودی شروع می‌شود و به استان هم‌مرز دشمن می‌رسد.</p>
+    <div class="cta">
+      <a class="btn primary" href="play.html">شروع بازی</a>
+      <a class="btn ghost" href="help.html">راهنمای بازی</a>
+    </div>
   </div>
-</header>
-<section class="facts" aria-label="اعداد بازی">
-  <div class="fact"><b>۲۵۱</b><span>کشور روی نقشه</span></div>
-  <div class="fact"><b>۴٬۵۹۶</b><span>استان واقعی</span></div>
-  <div class="fact"><b>۳</b><span>جای ذخیره‌ی بازی</span></div>
+  <figure class="hero-map" style="margin:0">
+    <img src="assets/preview.jpg" width="1178" height="589" alt="نقشه‌ی بازی با استان‌های کشورها روی جهان">
+    <figcaption>نمای بازی: نقشه‌ی جهان‌گشا با استان‌های واقعی</figcaption>
+  </figure>
 </section>
+
+<div class="facts" aria-label="اعداد بازی">
+  <div><b>۲۵۱</b><span>کشور روی نقشه</span></div>
+  <div><b>۴٬۵۹۶</b><span>استان واقعی</span></div>
+  <div><b>۳</b><span>جای ذخیره‌ی بازی</span></div>
+</div>
+
 <section>
-  <h2>چه چیزی در بازی هست؟</h2>
-  <div class="grid">
-    <div class="card"><h3>نقشه‌ی واقعی</h3><p>مرز استان‌ها از داده‌ی Natural Earth است، نه ساخته‌شده. هر استان را می‌شود دید و انتخاب کرد.</p></div>
-    <div class="card"><h3>جنگ استان به استان</h3><p>از یک استان خودی شروع کن و به استان هم‌مرز دشمن حمله کن. مرزها مهم‌اند؛ استان مرزی را می‌توانی مستحکم کنی.</p></div>
-    <div class="card"><h3>اقتصاد و دیپلماسی</h3><p>طلا، مالیات، تحریم، پیمان و روابط با کشورها روی تصمیم‌هایت اثر دارد.</p></div>
-    <div class="card"><h3>ذخیره‌ی بازی</h3><p>سه جای ذخیره داری. بازی را بساز، ذخیره کن و هر وقت خواستی ادامه بده.</p></div>
+  <h2>چه چیزی در بازی هست</h2>
+  <div class="features">
+    <article><h3>نقشه‌ی واقعی</h3><p>مرز کشورها و استان‌ها از داده‌ی Natural Earth است. نام استان‌ها فارسی است، از جمله «استان کردستان».</p></article>
+    <article><h3>جنگ استان به استان</h3><p>برای حمله اول یکی از استان‌های خودت را مبدأ انتخاب کن، بعد به استان هم‌مرز دشمن بزن.</p></article>
+    <article><h3>دژ در مرز</h3><p>استان مرزی با دکمه‌ی دژ ۱۰ هزار نیرو می‌گیرد و ۲۰٪ بیشتر دفاع می‌کند. استان داخلی ۶ هزار نیرو می‌گیرد.</p></article>
+    <article><h3>اقتصاد، سیاست و دیپلماسی</h3><p>طلا و درآمد ماهانه، انتخابات، کودتا، جاسوسی، پیمان و روابط با کشورها و سازمان ملل در بازی هست.</p></article>
   </div>
 </section>
+
+<section>
+  <h2>آخرین تغییرات</h2>
+  <ol class="timeline" style="padding:0">
+    <li><span class="ver">5.63.0</span><p>اعلان حق‌کپی: در کامنت ابتدای فایل و در بخش راهنما نوشته شده که کپی، بازنشر، ویرایش یا استفاده‌ی تجاری بدون اجازه‌ی کتبی سازنده ممنوع است.</p></li><li><span class="ver">5.62.0</span><p>برچسب نام کشورها دیگر در میانگین مکان استان‌هایشان نیست، در میانه‌ی آن‌هاست. قبلا استان‌های دورافتاده (مثل آلاسکا و جزایر هاوایی برای آمریکا، یا ماورای‌دریای فرانسه) برچسب را از جای اصلی‌اش دور می‌کردند؛ حالا برچسب وسط خشکی اصلی هر کشور است.</p></li><li><span class="ver">5.61.0</span><p>نام کشورها روی نقشه با جای درست‌شان یکی بود: وقتی کشوری را به‌عنوان کشور خودت انتخاب می‌کنی، ترتیب داخلی کشورها عوض می‌شود و برچسب‌ها از کشور اشتباه خوانده می‌شد (مثلا «ترکیه» کنار عربستان). حالا هر برچسب نام واقعی کشور زیر آن است.</p></li><li><span class="ver">5.60.0</span><p>نقشه‌ی جهان‌گشا اندازه‌ی جعبه‌ی خودش را پر می‌کند و در تمام‌صفحه بزرگ می‌شود؛ قبلا ثابت ۱۰۰۰ پیکسل بود و در تمام‌صفحه کش‌دار و تار به نظر می‌رسید.</p></li>
+  </ol>
+  <p class="more"><a href="news.html">همه‌ی تغییرات</a></p>
+</section>
+</main>
 <footer>
-  © پرشین فرانت — همه‌ی حقوق محفوظ است. کپی، بازنشر، ویرایش یا استفاده‌ی تجاری بدون اجازه‌ی کتبی سازنده ممنوع است. داده‌ی نقشه: Natural Earth (مالکیت عمومی).
+<div class="wrap" style="padding:0">
+<p>© پرشین فرانت. همه‌ی حقوق محفوظ است. کپی، بازنشر، ویرایش یا استفاده‌ی تجاری بدون اجازه‌ی کتبی سازنده ممنوع است.</p>
+<p>داده‌ی نقشه: Natural Earth (مالکیت عمومی).</p>
+</div>
 </footer>
 </div>
+<script src="site.js"></script>
 </body>
 </html>

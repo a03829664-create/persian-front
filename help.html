@@ -2,64 +2,70 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>راهنمای پرشین فرانت</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="راهنمای بازی استراتژی پرشین فرانت: چطور کشور انتخاب کنی، حمله کنی، استان مرزی را مستحکم کنی، ذخیره کنی و بازی را تمام‌صفحه کنی.">
-<style>
-:root{--bg:#0e1622;--fg:#eef2f7;--muted:#9fb0c3;--accent:#e8b86a;--card:#16233a;--line:#24364f;color-scheme:dark}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f6f3ec;--fg:#1a2433;--muted:#55657a;--accent:#9a6a1f;--card:#fffdf8;--line:#e2d9c6;color-scheme:light}}
-:root[data-theme="light"]{--bg:#f6f3ec;--fg:#1a2433;--muted:#55657a;--accent:#9a6a1f;--card:#fffdf8;--line:#e2d9c6;color-scheme:light}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 Vazirmatn,Tahoma,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
-.wrap{max-width:760px;margin:0 auto;padding-block:24px 56px}
-a{color:var(--accent)}
-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:8px 20px}
-nav a{text-decoration:none;margin-inline-start:14px}
-h1{font-size:1.8rem;margin:0 0 8px}
-h2{font-size:1.2rem;margin:32px 0 10px;color:var(--accent)}
-p,li{text-wrap:pretty}
-ol,ul{padding-inline-start:1.3em}
-li{margin-bottom:6px}
-.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:.95rem}
-kbd{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 6px;font-family:inherit}
-</style>
+<meta name="description" content="راهنمای بازی پرشین فرانت: شروع، جنگ، دژ در مرز، اقتصاد و ذخیره.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="skip" href="#main">رفتن به محتوا</a>
 <div class="wrap">
-<nav><a href="index.html">خانه</a><span><a href="play.html">بازی</a><a href="help.html">راهنما</a></span></nav>
-<h1>راهنمای پرشین فرانت</h1>
-<p>این راهنما کارهای اصلی بازی را توضیح می‌دهد. برای شروع، روی «شروع بازی» بزن و کشوری را که می‌خواهی بازی کنی انتخاب کن.</p>
+<header class="top"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="36" height="36">پرشین فرانت</a><button class="burger" aria-expanded="false" aria-controls="site-nav" type="button">منو</button><nav class="nav" id="site-nav" aria-label="اصلی"><a href="index.html" >خانه</a><a href="play.html">بازی</a><a href="help.html" aria-current="page">راهنما</a><a href="news.html" >تغییرات</a></nav></header><main id="main" class="doc">
+<nav class="toc" aria-label="فهرست راهنما"><ol>
+  <li><a href="#start">شروع بازی</a></li>
+  <li><a href="#war">جنگ کردن</a></li>
+  <li><a href="#border">دژ در مرز</a></li>
+  <li><a href="#economy">اقتصاد و دیپلماسی</a></li>
+  <li><a href="#save">ذخیره و تمام‌صفحه</a></li>
+  <li><a href="#notes">نکته‌ها</a></li>
+</ol></nav>
+<div class="article">
+<h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:12px">راهنمای بازی</h1>
+<p class="lead">این صفحه کارهای اصلی بازی را توضیح می‌دهد. برای شروع، «شروع بازی» را بزن.</p>
 
-<h2>۱. شروع</h2>
+<h2 id="start">شروع بازی</h2>
 <ol>
-  <li>در صفحه‌ی بازی، «کشور خودت را انتخاب کن» را بزن و کشورت را از فهرست انتخاب کن. هر کشور با استان‌های واقعی‌اش آمده است.</li>
-  <li>روی نقشه، با کشیدن انگشت یا ماوس، جابه‌جا شو. با دکمه‌های «زوم» یا چرخ ماوس بزرگ‌نمایی کن و با «کل جهان» همه‌ی نقشه را ببین.</li>
-  <li>روی هر استان بزن تا اطلاعاتش (مالک، نیرو، دفاع) زیر نقشه ظاهر شود.</li>
+  <li>«کشور خودت را انتخاب کن» را بزن و کشورت را از فهرست انتخاب کن. هر کشور با استان‌های واقعی‌اش روی نقشه است.</li>
+  <li>روی نقشه با انگشت یا ماوس بکش تا جابه‌جا شوی. با چرخ ماوس یا دکمه‌های «زوم» بزرگ‌نمایی کن، و با «کل جهان» همه‌ی نقشه را ببین.</li>
+  <li>روی هر استان بزن تا مالک، نیرو و دفاعش زیر نقشه دیده شود.</li>
 </ol>
 
-<h2>۲. جنگ کردن</h2>
+<h2 id="war">جنگ کردن</h2>
 <ul>
-  <li>برای حمله، اول یکی از استان‌های خودت را به‌عنوان مبدأ انتخاب کن.</li>
-  <li>بعد به یک استان دشمن که هم‌مرز آن است بزن. حمله فقط از استان هم‌مرز ممکن است.</li>
-  <li>اولین حمله به یک کشور، اعلان جنگ است و از تو تأیید می‌خواهد.</li>
+  <li>برای حمله، اول یکی از استان‌های خودت را مبدأ انتخاب کن.</li>
+  <li>بعد روی یک استان دشمن که هم‌مرز مبدأ است بزن. حمله فقط از استان هم‌مرز ممکن است.</li>
+  <li>گزارش همه‌ی نبردها در دکمه‌ی «نبردها» است.</li>
 </ul>
 
-<h2>۳. مستحکم کردن استان مرزی</h2>
-<p>استان‌هایی که با کشور دیگری هم‌مرزند «مرزی» اند. اگر استان خودت را انتخاب کنی و دکمه‌ی <b>دژ</b> را بزنی، نیرویش بیشتر می‌شود. استان مرزی ۱۰ هزار نیرو می‌گیرد و ۲۰٪ بیشتر در برابر حمله دفاع می‌کند؛ استان داخلی ۶ هزار نیرو.</p>
+<h2 id="border">دژ در مرز</h2>
+<p>استان‌هایی که با کشور دیگری هم‌مرزند «مرزی» هستند. استان خودت را انتخاب کن و دکمه‌ی <b>دژ</b> را بزن. استان مرزی ۱۰ هزار نیرو می‌گیرد و ۲۰٪ بیشتر در برابر حمله دفاع می‌کند. استان داخلی ۶ هزار نیرو می‌گیرد.</p>
 
-<h2>۴. اقتصاد و دیپلماسی</h2>
-<p>طلا و مالیات و نفت روی پول تو اثر دارند. با کشورها می‌توانی روابط، پیمان تجاری، کمک، هدیه یا تحریم داشته باشی. روابط بالا می‌تواند جنگ را خاتمه دهد.</p>
+<h2 id="economy">اقتصاد و دیپلماسی</h2>
+<p>طلا و درآمد ماهانه روی همه‌ی تصمیم‌ها اثر دارند. در بخش‌های «کشور من»، «سیاسی» و «سازمان ملل» می‌توانی با کشورها روابط، پیمان، کمک و تحریم داشته باشی، انتخابات برگزار کنی یا جاسوسی انجام دهی. هر کدام هزینه و خطر خودش را دارد.</p>
 
-<h2>۵. ذخیره و تمام‌صفحه</h2>
+<h2 id="save">ذخیره و تمام‌صفحه</h2>
 <ul>
-  <li>دکمه‌ی <b>ذخیره</b> بازی را در یکی از سه جای ذخیره نگه می‌دارد. اگر جای ذخیره پر باشد، پیش از بازنویسی از تو تأیید می‌خواهد.</li>
-  <li>دکمه‌ی <b>تمام‌صفحه</b> بازی را بزرگ می‌کند تا نقشه همه‌ی صفحه را بگیرد.</li>
+  <li>سه جای ذخیره داری. هر کدام کشور، تاریخ و طلای بازی را نگه می‌دارد. بارگذاری یک جای ذخیره، بقیه را تغییر نمی‌دهد.</li>
+  <li>پیش از جایگزین شدن یا حذف یک ذخیره، تأیید می‌گیرد.</li>
+  <li>دکمه‌ی <b>تمام‌صفحه</b> بازی را بزرگ می‌کند. اگر مرورگرت این حالت را نداشته باشد، پیام مناسب می‌دهد.</li>
 </ul>
 
-<h2>۶. نکته‌ها</h2>
+<h2 id="notes">نکته‌ها</h2>
 <div class="note">
-  <p>هنگام زوم یا کشیدن نقشه، برچسب‌ها موقتاً کنار می‌روند و بعد از توقف برمی‌گردند. اگر نقشه کند شد، بزرگ‌نمایی را کم کن.</p>
-  <p>کشورهای تازه‌اضافه‌شده (بیشتر کشورهای اروپا و آفریقا) آمار نیروی نظامی ندارند و در بازی ضعیف‌تر از واقعیت‌اند؛ این در بازی با «نامشخص» نشان داده می‌شود.</p>
+  <p>در نقشه‌ی جهانی ۲۵۱ کشور دیده می‌شوند، ولی فقط بعضی از آن‌ها را می‌توانی بازی کنی. کشورهای تازه‌اضافه‌شده آمار نیروی نظامی ندارند و در بازی با «نامشخص» نشان داده می‌شوند؛ قدرتشان فقط بر اساس اقتصادشان حساب می‌شود، پس ضعیف‌تر از واقعیت‌اند.</p>
+  <p>هنگام زوم یا کشیدن نقشه، برچسب‌ها موقتاً کنار می‌روند و بعد از توقف برمی‌گردند. اگر نقشه روی دستگاهت کند بود، بزرگ‌نمایی را کم کن.</p>
 </div>
 </div>
+</main>
+<footer>
+<div class="wrap" style="padding:0">
+<p>© پرشین فرانت. همه‌ی حقوق محفوظ است. کپی، بازنشر، ویرایش یا استفاده‌ی تجاری بدون اجازه‌ی کتبی سازنده ممنوع است.</p>
+<p>داده‌ی نقشه: Natural Earth (مالکیت عمومی).</p>
+</div>
+</footer>
+</div>
+<script src="site.js"></script>
 </body>
 </html>
