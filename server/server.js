@@ -1,9 +1,10 @@
 // پرشین فرانت — سرور حساب و مدیریت
 // اجرا: OWNER_USER=مالک OWNER_PASS=رمز_قوی node server.js
 // فقط یک مالک دائمی دارد (از متغیر محیطی). مالک می‌تواند مدیر اضافه و حذف کند.
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const http = require('http'), path = require('path'), crypto = require('crypto');
+const { DatabaseSync } = require('node:sqlite');
 const PORT = process.env.PORT || 8080;
-const DATA = process.env.DATA_FILE || path.join(__dirname, 'data.json');
+const DATA = process.env.DATA_FILE || path.join(__dirname, 'data.sqlite');
 const OWNER_USER = (process.env.OWNER_USER || '').toLowerCase();
 const OWNER_PASS = process.env.OWNER_PASS || '';
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
@@ -16,18 +17,23 @@ if (!/^[a-z0-9_]{3,16}$/.test(OWNER_USER) || OWNER_PASS.length < 8) {
   process.exit(1);
 }
 
-let store = { docs: {}, accounts: {} };
-try { store = JSON.parse(fs.readFileSync(DATA, 'utf8')); } catch (e) {}
-store.docs = store.docs || {}; store.accounts = store.accounts || {};
-let saveTimer = null;
+const db = new DatabaseSync(DATA);
+db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS accounts (username TEXT PRIMARY KEY, salt TEXT, hash TEXT, name TEXT, owner INTEGER, admin INTEGER); CREATE TABLE IF NOT EXISTS docs (path TEXT PRIMARY KEY, value TEXT);');
+const store = { docs: {}, accounts: {} };
+for (const r of db.prepare('SELECT * FROM accounts').all()) store.accounts[r.username] = { salt: r.salt, hash: r.hash, name: r.name, owner: !!r.owner, admin: !!r.admin };
+for (const r of db.prepare('SELECT * FROM docs').all()) store.docs[r.path] = JSON.parse(r.value);
+// هر تغییر در یک تراکنش ذخیره می‌شود؛ حساب‌ها و داده‌ها بعد از ری‌استارت باقی می‌مانند
 function save() {
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    const tmp = DATA + '.tmp';
-    fs.writeFile(tmp, JSON.stringify(store), err => { if (!err) fs.rename(tmp, DATA, () => {}); });
-  }, 200);
+  db.exec('BEGIN');
+  try {
+    db.exec('DELETE FROM accounts; DELETE FROM docs;');
+    const ia = db.prepare('INSERT INTO accounts (username, salt, hash, name, owner, admin) VALUES (?,?,?,?,?,?)');
+    for (const [u, a] of Object.entries(store.accounts)) ia.run(u, a.salt, a.hash, a.name, a.owner ? 1 : 0, a.admin ? 1 : 0);
+    const id = db.prepare('INSERT INTO docs (path, value) VALUES (?,?)');
+    for (const [k, v] of Object.entries(store.docs)) id.run(k, JSON.stringify(v));
+    db.exec('COMMIT');
+  } catch (e) { db.exec('ROLLBACK'); throw e; }
 }
-
 const hashPw = (pw, salt) => crypto.pbkdf2Sync(pw, salt, 120000, 32, 'sha256').toString('hex');
 function setAccount(u, pw, name, role) {
   const salt = crypto.randomBytes(16).toString('hex');

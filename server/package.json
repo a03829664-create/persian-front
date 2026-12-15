@@ -5,5 +5,5 @@
   "description": "سرور حساب و مدیریت پرشین فرانت",
   "main": "server.js",
   "scripts": { "start": "node server.js", "test": "node --test test/server.test.js" },
-  "engines": { "node": ">=18" }
+  "engines": { "node": ">=22.5" }
 }

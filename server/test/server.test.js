@@ -23,7 +23,7 @@ async function login(u, p) { return call('POST', '/api/login', { body: { usernam
 
 before(async () => {
   proc = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
-    env: { ...process.env, PORT: String(PORT), OWNER_USER: OWNER, OWNER_PASS: OWNER_PW, DATA_FILE: path.join(DIR, 'data.json') },
+    env: { ...process.env, PORT: String(PORT), OWNER_USER: OWNER, OWNER_PASS: OWNER_PW, DATA_FILE: path.join(DIR, 'data.sqlite') },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   for (let i = 0; i < 50; i++) {
@@ -144,4 +144,20 @@ test('admin cannot be created with a name that is taken or is the owner', async 
   const owner = (await login(OWNER, OWNER_PW)).json.token;
   assert.equal((await call('POST', '/api/admin/add', { token: owner, body: { username: OWNER, password: 'abcdef', name: 'ab' } })).status, 409);
   assert.equal((await call('POST', '/api/admin/add', { token: owner, body: { username: 'player1', password: 'abcdef', name: 'ab' } })).status, 409);
+});
+
+test('accounts and admins survive a server restart', async () => {
+  const owner = (await login(OWNER, OWNER_PW)).json.token;
+  const add = await call('POST', '/api/admin/add', { token: owner, body: { username: 'persist1', password: 'persist-pass', name: 'ماندگار' } });
+  assert.equal(add.status, 200);
+  proc.kill(); await new Promise(r => proc.once('exit', r));
+  proc = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
+    env: { ...process.env, PORT: String(PORT), OWNER_USER: OWNER, OWNER_PASS: OWNER_PW, DATA_FILE: path.join(DIR, 'data.sqlite') },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  for (let i = 0; i < 50; i++) { try { if ((await fetch(BASE + '/api/health')).ok) break; } catch (e) {} await new Promise(r => setTimeout(r, 100)); }
+  const adminLogin = await login('persist1', 'persist-pass');
+  assert.equal(adminLogin.status, 200);
+  assert.equal(adminLogin.json.admin, true);
+  assert.equal((await login(OWNER, OWNER_PW)).json.owner, true);
 });

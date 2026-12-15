@@ -1,3 +1,4 @@
 node_modules/
+data.sqlite
+data.sqlite-*
 data.json
-data.json.tmp
