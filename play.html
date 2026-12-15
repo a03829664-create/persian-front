@@ -56,7 +56,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۶۸.۰</h1>
+<header><h1>پرشین فرانت ۵.۶۹.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -507,6 +507,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.69.0','۱. راه‌اندازی خودکار مالک: اولین بار که سرور اجرا می‌شود، یک کد راه‌اندازی یک‌بارمصرف در لاگ سرور چاپ می‌شود. با آن در سایت، یک نام کاربری و رمز تصادفی ساخته و فقط یک بار نشان داده می‌شود.\n۲. بعد از ساخته شدن مالک، راه‌اندازی برای همیشه بسته است؛ ثبت‌نام عمومی هم هرگز مالک نمی‌سازد.\n۳. مالک و مدیران در پایگاه داده‌ی سرور ذخیره می‌شوند و روی همه‌ی مرورگرها یکسان‌اند. رمزها فقط به‌صورت هش ذخیره می‌شوند.\n۴. نیاز به تنظیم دستی متغیرهای محیطی نیست.'],
 ['5.68.0','۱. سرعت شروع: داده‌ی کشورهای نقشه حالا از فایل خود سایت (vendor/worldtopo.js، Natural Earth 110m) خوانده می‌شود، نه از CDN. دیگر بازی منتظر یک سرور خارجی نمی‌ماند؛ در این محیط آزمایش، بارگذاری حدود ۰٫۸ ثانیه شد.\n۲. پیام «در حال آماده‌سازی نقشه…» تا آماده شدن بازی دیده می‌شود، به‌جای صفحه‌ی سیاه.\n۳. در نسخه‌ی قبلی، کشورها در صورت قطع CDN خالی می‌ماندند و بازیکن زمین نمی‌گرفت؛ حالا نقشه همیشه کامل است.\n۴. نقشه‌ی کشورها کمی با نسخه‌ی قبلی فرق دارد (داده‌ی Natural Earth 110m به جای داده‌ی CDN).\n۵. فونت‌های سایت به‌صورت غیرمسدودکننده بارگذاری می‌شوند؛ سایت بدون فونت هم کار می‌کند.'],
 ['5.67.0','۱. مالک بازی روی سرور تعیین می‌شود و برای همه‌ی مرورگرها یکی است؛ رمز مالک هرگز در کد بازی یا مرورگر ذخیره نمی‌شود.\n۲. مالک می‌تواند در پنل حساب مدیر اضافه و حذف کند. مدیرها گزارش‌ها را می‌بینند ولی نمی‌توانند مدیر تعیین کنند.\n۳. نشست ورود فقط در حافظه‌ی صفحه نگه داشته می‌شود و بعد از بارگذاری دوباره صفحه باید دوباره وارد شد.\n۴. گرفتن مالکیت از داخل بازی در نسخه‌ی آنلاین حذف شد، چون مالک از تنظیمات سرور تعیین می‌شود.\n۵. برای فعال شدن، آدرس سرور در بازی تنظیم می‌شود (ثابت PF_API).'],
 ['5.66.0','۱. حساب کاربری: اگر حساب محلی ساخته‌شده بود، در صفحه‌ی زنده هم بارگذاری می‌شود. قبلاً در سایت‌های ثابت (مثل GitHub Pages) به‌دلیل یک بررسی سرور، حساب نادیده گرفته می‌شد و گرفتن مالکیت کار نمی‌کرد.\n۲. گرفتن مالکیت روی همان مرورگر کار می‌کند؛ بعد از ریلود، وضعیت مدیر دیده می‌شود.\n۳. حساب‌های ساخته‌شده روی لینک‌های دیگر (مثل پیش‌نمایش آرتیفکت) به این سایت منتقل نمی‌شوند؛ هر آدرس داده‌ی جدا دارد.\n۴. تست‌ها: حساب و مالکیت در مرورگر آزمایش شد؛ بقیه‌ی بازی بدون تغییر.'],
@@ -699,7 +700,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.68.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
+const VER="5.69.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -725,6 +726,12 @@ function fbOpen(){if(state==='pick')$('over').hidden=true;
   showMyReplies()};
  showMyReplies()}
 const pwHash=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(36)+(h1>>>0).toString(36)};
+async function setupBox(){const el=$('psetup'),base=SRVBASE();if(!el||!base)return;
+ let j={};try{j=await (await fetch(base+'/api/owner-status',{cache:'no-store'})).json()}catch(e){return}
+ if(!j.setupOpen)return;
+ el.innerHTML='<div style="margin-top:12px;border-top:1px solid #2a4a6a;padding-top:8px"><b>👑 راه‌اندازی مالک بازی</b><p style="font-size:12px">کد راه‌اندازی را از لاگ سرور (Render ‹ Logs) کپی کن. با آن یک نام کاربری و رمز تصادفی ساخته می‌شود که فقط یک بار نشان داده می‌شود.</p><input id="psc" dir="ltr" placeholder="کد راه‌اندازی" style="width:90%"><div style="margin-top:6px"><button id="psb">ساخت حساب مالک</button></div><div id="psm" style="font-size:12px;margin-top:6px"></div></div>';
+ $('psb').onclick=async()=>{const r=await fetch(base+'/api/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('psc').value.trim()})});const k=await r.json().catch(()=>({}));if(!r.ok)return $('psm').textContent=k.error||'خطا';el.innerHTML='<div style="margin-top:12px;border-top:1px solid #2a4a6a;padding-top:8px"><b>✅ حساب مالک ساخته شد</b><p style="font-size:12px">این اطلاعات فقط همین یک بار نشان داده می‌شود. همین حالا یادداشت کن:</p><div dir="ltr" style="font-family:monospace;background:#0b1622;padding:8px;border-radius:6px;user-select:all">نام کاربری: '+esc(k.username)+'<br>رمز: '+esc(k.password)+'</div><p style="font-size:12px">حالا با همین نام کاربری و رمز از فرم بالا وارد شو.</p></div>'}
+}
 async function refreshAccount(){const base=SRVBASE();if(!base||!PF_TOKEN){UID=null;OWNER=false;ADMIN=false;return}
  const r=await fetch(base+'/api/me',{headers:{Authorization:'Bearer '+PF_TOKEN}});
  if(!r.ok){PF_TOKEN='';UID=null;OWNER=false;ADMIN=false;return}
@@ -751,12 +758,13 @@ function authPanel(){if(state==='pick')$('over').hidden=true;
    '<div style="margin-top:8px"><input id="pau" dir="ltr" maxlength="16" placeholder="نام کاربری (انگلیسی)" style="width:90%"></div>'+
    '<div style="margin-top:4px"><input id="pap" type="password" maxlength="60" placeholder="رمز (حداقل ۶ حرف)" style="width:90%"></div>'+
    '<div style="margin-top:4px"><input id="pan" maxlength="20" placeholder="نام نمایشی (فقط برای حساب جدید)" style="width:90%"></div>'+
-   '<div style="margin-top:8px"><button id="pgo">ورود / ساخت حساب</button></div>';
+   '<div style="margin-top:8px"><button id="pgo">ورود / ساخت حساب</button></div><div id="psetup"></div>';
  }
  if(OWNER&&HTTPMODE)h+='<div id="padm" style="margin-top:10px;border-top:1px solid #2a4a6a;padding-top:8px"></div>';
  h+='<div id="pam" style="font-size:12px;margin-top:6px"></div></div>';
  pnl(h);
  if(OWNER&&HTTPMODE)adminBox();
+ if(webHost&&!UID)setupBox();
  if($('plo'))$('plo').onclick=()=>{try{PF_TOKEN='';localStorage.removeItem('pf-local');sessionStorage.removeItem('pf-ownok')}catch(e){}location.reload()};
  if($('pcb'))$('pcb').onclick=claimOwner;
  if($('pgo'))$('pgo').onclick=authGo;

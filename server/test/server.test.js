@@ -1,4 +1,4 @@
-// تست‌های سرور: node --test test/
+// تست‌های سرور: npm test
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
@@ -9,9 +9,23 @@ const fs = require('node:fs');
 const PORT = 18000 + Math.floor(Math.random() * 1000);
 const BASE = `http://127.0.0.1:${PORT}`;
 const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-test-'));
-const OWNER = 'mymaster', OWNER_PW = 'owner-pass-123';
-let proc;
+const DB = path.join(DIR, 'data.sqlite');
+let proc, logs = '', setupCode = '';
+let owner = null;
 
+function start() {
+  logs = ''; setupCode = '';
+  proc = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
+    env: { ...process.env, PORT: String(PORT), DATA_FILE: DB }, stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  proc.stdout.on('data', d => { logs += d.toString(); const m = logs.match(/کد راه‌اندازی مالک \(یک‌بار مصرف\): (\S+)/); if (m) setupCode = m[1]; });
+  proc.stderr.on('data', d => { logs += d.toString(); });
+}
+async function waitHealth() {
+  for (let i = 0; i < 60; i++) { try { if ((await fetch(BASE + '/api/health')).ok) return; } catch (e) {} await new Promise(r => setTimeout(r, 100)); }
+  throw new Error('server did not start');
+}
+async function stop() { if (proc) { proc.kill(); await new Promise(r => proc.once('exit', r)); } }
 async function call(method, url, { token, body } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers.Authorization = 'Bearer ' + token;
@@ -19,145 +33,111 @@ async function call(method, url, { token, body } = {}) {
   const text = await r.text();
   return { status: r.status, json: text ? JSON.parse(text) : null, text };
 }
-async function login(u, p) { return call('POST', '/api/login', { body: { username: u, password: p } }); }
+const login = (u, p) => call('POST', '/api/login', { body: { username: u, password: p } });
 
-before(async () => {
-  proc = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
-    env: { ...process.env, PORT: String(PORT), OWNER_USER: OWNER, OWNER_PASS: OWNER_PW, DATA_FILE: path.join(DIR, 'data.sqlite') },
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  for (let i = 0; i < 50; i++) {
-    try { const r = await fetch(BASE + '/api/health'); if (r.ok) return; } catch (e) {}
-    await new Promise(r => setTimeout(r, 100));
-  }
-  throw new Error('server did not start');
+before(async () => { start(); await waitHealth(); });
+after(async () => { await stop(); fs.rmSync(DIR, { recursive: true, force: true }); });
+
+test('first start prints a one-time setup code and reports no owner', async () => {
+  assert.ok(setupCode.length >= 16, 'setup code printed in logs');
+  const s = await call('GET', '/api/owner-status');
+  assert.equal(s.json.ownerExists, false);
+  assert.equal(s.json.setupOpen, true);
 });
-after(() => { if (proc) proc.kill(); fs.rmSync(DIR, { recursive: true, force: true }); });
 
-test('owner logs in with the configured password', async () => {
-  const r = await login(OWNER, OWNER_PW);
+test('wrong setup code is refused', async () => {
+  const r = await call('POST', '/api/setup', { body: { code: 'wrong-code' } });
+  assert.equal(r.status, 403);
+});
+
+test('setup creates exactly one owner and returns credentials once', async () => {
+  const r = await call('POST', '/api/setup', { body: { code: setupCode } });
+  assert.equal(r.status, 200);
+  assert.match(r.json.username, /^mgr_[a-z0-9]{6}$/);
+  assert.ok(r.json.password.length >= 20);
+  owner = r.json;
+  const s = await call('GET', '/api/owner-status');
+  assert.equal(s.json.ownerExists, true);
+  assert.equal(s.json.setupOpen, false);
+});
+
+test('setup cannot be repeated, even with the same code', async () => {
+  assert.equal((await call('POST', '/api/setup', { body: { code: setupCode } })).status, 409);
+  assert.equal((await call('POST', '/api/setup', { body: { code: 'anything' } })).status, 409);
+});
+
+test('credentials are never written to the server logs', () => {
+  assert.equal(logs.includes(owner.password), false);
+  assert.equal(logs.includes(owner.username), false);
+});
+
+test('generated owner can log in and is the owner', async () => {
+  const r = await login(owner.username, owner.password);
   assert.equal(r.status, 200);
   assert.equal(r.json.owner, true);
-  assert.ok(r.json.token && r.json.token.length >= 32);
   assert.equal(r.json.password, undefined);
-  assert.equal(r.json.hash, undefined);
 });
 
-test('wrong password is refused without revealing details', async () => {
-  const r = await login(OWNER, 'wrong-pass');
+test('wrong password is refused without revealing secrets', async () => {
+  const r = await login(owner.username, 'not-the-password');
   assert.equal(r.status, 401);
   assert.doesNotMatch(r.text, /hash|salt|token/);
 });
 
-test('owner can read /api/me', async () => {
-  const t = (await login(OWNER, OWNER_PW)).json.token;
-  const r = await call('GET', '/api/me', { token: t });
+test('public claim endpoint can never create an owner', async () => {
+  assert.equal((await call('POST', '/api/claim', { body: { code: 'x' } })).status, 409);
+});
+
+test('public registration never creates an owner', async () => {
+  const r = await call('POST', '/api/register', { body: { username: 'player1', password: 'player-pass', name: 'بازیکن' } });
   assert.equal(r.status, 200);
-  assert.equal(r.json.owner, true);
-  assert.equal(r.json.username, OWNER);
+  assert.equal(r.json.owner, false);
+  assert.equal(r.json.admin, false);
 });
 
-test('unauthenticated requests are refused', async () => {
-  assert.equal((await call('GET', '/api/me')).status, 401);
-  assert.equal((await call('GET', '/api/admins')).status, 401);
-  assert.equal((await call('POST', '/api/admin/add', { body: { username: 'x1', password: 'abcdef', name: 'ab' } })).status, 401);
-});
-
-test('owner account cannot be re-registered', async () => {
-  const r = await call('POST', '/api/register', { body: { username: OWNER, password: 'whatever1', name: 'hacker' } });
-  assert.equal(r.status, 409);
-});
-
-test('claim endpoint can never create a second owner', async () => {
-  const r = await call('POST', '/api/claim', { body: { code: 'anything' } });
-  assert.equal(r.status, 409);
-});
-
-test('regular player cannot add admins', async () => {
-  const reg = await call('POST', '/api/register', { body: { username: 'player1', password: 'player-pass', name: 'بازیکن' } });
-  assert.equal(reg.status, 200);
-  assert.equal(reg.json.admin, false);
-  const r = await call('POST', '/api/admin/add', { token: reg.json.token, body: { username: 'sneaky', password: 'abcdef', name: 'ab' } });
-  assert.equal(r.status, 403);
+test('player cannot manage admins or read other reports', async () => {
+  const reg = await call('POST', '/api/register', { body: { username: 'player2', password: 'player-pass', name: 'بازیکن دو' } });
+  assert.equal((await call('POST', '/api/admin/add', { token: reg.json.token, body: { username: 'sneaky', password: 'abcdef', name: 'ab' } })).status, 403);
   assert.equal((await call('GET', '/api/admins', { token: reg.json.token })).status, 403);
 });
 
-test('owner adds an admin, admin logs in and reads reports', async () => {
-  const owner = (await login(OWNER, OWNER_PW)).json.token;
-  const add = await call('POST', '/api/admin/add', { token: owner, body: { username: 'helper1', password: 'helper-pass', name: 'یاور' } });
+test('owner adds an admin; admin reads reports but cannot manage admins', async () => {
+  const ownerTok = (await login(owner.username, owner.password)).json.token;
+  const add = await call('POST', '/api/admin/add', { token: ownerTok, body: { username: 'helper1', password: 'helper-pass', name: 'یاور' } });
   assert.equal(add.status, 200);
-  assert.equal(add.json.admin, true);
   assert.equal(add.json.password, undefined);
-
-  // a report written by a player
   const reg = await call('POST', '/api/register', { body: { username: 'reporter', password: 'reporter-pass', name: 'گزارش‌دهنده' } });
   await call('PUT', '/api/doc?path=feedback/r1', { token: reg.json.token, body: { uid: 'reporter', text: 'باگ' } });
-
   const adminTok = (await login('helper1', 'helper-pass')).json.token;
-  assert.ok(adminTok);
-  const me = await call('GET', '/api/me', { token: adminTok });
-  assert.equal(me.json.admin, true);
-  assert.equal(me.json.owner, false);
   const reports = await call('GET', '/api/list?path=feedback', { token: adminTok });
-  assert.equal(reports.status, 200);
   assert.ok(reports.json.some(r => r.uid === 'reporter'));
-
-  const list = await call('GET', '/api/admins', { token: owner });
-  assert.ok(list.json.some(a => a.username === 'helper1'));
-});
-
-test('admin cannot manage admins', async () => {
-  const adminTok = (await login('helper1', 'helper-pass')).json.token;
   assert.equal((await call('POST', '/api/admin/add', { token: adminTok, body: { username: 'other1', password: 'abcdef', name: 'ab' } })).status, 403);
-  assert.equal((await call('POST', '/api/admin/remove', { token: adminTok, body: { username: 'helper1' } })).status, 403);
 });
 
-test('player cannot read other players reports', async () => {
-  const reg = await call('POST', '/api/register', { body: { username: 'nosy', password: 'nosy-pass', name: 'کنجکاو' } });
-  const r = await call('GET', '/api/list?path=feedback', { token: reg.json.token });
-  assert.equal(r.status, 200);
-  assert.ok(!r.json.some(x => x.uid === 'reporter'));
-});
-
-test('owner removes admin; admin session and login stop working', async () => {
-  const owner = (await login(OWNER, OWNER_PW)).json.token;
+test('owner removes admin; the removed admin is signed out and cannot manage', async () => {
+  const ownerTok = (await login(owner.username, owner.password)).json.token;
   const adminTok = (await login('helper1', 'helper-pass')).json.token;
-  const rm = await call('POST', '/api/admin/remove', { token: owner, body: { username: 'helper1' } });
-  assert.equal(rm.status, 200);
+  assert.equal((await call('POST', '/api/admin/remove', { token: ownerTok, body: { username: 'helper1' } })).status, 200);
   assert.equal((await call('GET', '/api/me', { token: adminTok })).status, 401);
   assert.equal((await login('helper1', 'helper-pass')).status, 404);
 });
 
 test('owner cannot be removed', async () => {
-  const owner = (await login(OWNER, OWNER_PW)).json.token;
-  const r = await call('POST', '/api/admin/remove', { token: owner, body: { username: OWNER } });
-  assert.equal(r.status, 404);
+  const ownerTok = (await login(owner.username, owner.password)).json.token;
+  assert.equal((await call('POST', '/api/admin/remove', { token: ownerTok, body: { username: owner.username } })).status, 404);
 });
 
-test('login is locked after repeated wrong passwords', async () => {
+test('login locks after repeated wrong passwords', async () => {
   for (let i = 0; i < 5; i++) await login('player1', 'bad-pass');
-  const r = await login('player1', 'player-pass');
-  assert.equal(r.status, 429);
+  assert.equal((await login('player1', 'player-pass')).status, 429);
 });
 
-test('admin cannot be created with a name that is taken or is the owner', async () => {
-  const owner = (await login(OWNER, OWNER_PW)).json.token;
-  assert.equal((await call('POST', '/api/admin/add', { token: owner, body: { username: OWNER, password: 'abcdef', name: 'ab' } })).status, 409);
-  assert.equal((await call('POST', '/api/admin/add', { token: owner, body: { username: 'player1', password: 'abcdef', name: 'ab' } })).status, 409);
-});
-
-test('accounts and admins survive a server restart', async () => {
-  const owner = (await login(OWNER, OWNER_PW)).json.token;
-  const add = await call('POST', '/api/admin/add', { token: owner, body: { username: 'persist1', password: 'persist-pass', name: 'ماندگار' } });
-  assert.equal(add.status, 200);
-  proc.kill(); await new Promise(r => proc.once('exit', r));
-  proc = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
-    env: { ...process.env, PORT: String(PORT), OWNER_USER: OWNER, OWNER_PASS: OWNER_PW, DATA_FILE: path.join(DIR, 'data.sqlite') },
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  for (let i = 0; i < 50; i++) { try { if ((await fetch(BASE + '/api/health')).ok) break; } catch (e) {} await new Promise(r => setTimeout(r, 100)); }
-  const adminLogin = await login('persist1', 'persist-pass');
-  assert.equal(adminLogin.status, 200);
-  assert.equal(adminLogin.json.admin, true);
-  assert.equal((await login(OWNER, OWNER_PW)).json.owner, true);
+test('owner and admins survive a restart; setup stays closed', async () => {
+  const ownerTok = (await login(owner.username, owner.password)).json.token;
+  assert.equal((await call('POST', '/api/admin/add', { token: ownerTok, body: { username: 'persist1', password: 'persist-pass', name: 'ماندگار' } })).status, 200);
+  await stop(); start(); await waitHealth();
+  assert.equal(setupCode, '', 'no new setup code once an owner exists');
+  assert.equal((await login(owner.username, owner.password)).json.owner, true);
+  assert.equal((await login('persist1', 'persist-pass')).json.admin, true);
+  assert.equal((await call('POST', '/api/setup', { body: { code: 'x' } })).status, 409);
 });

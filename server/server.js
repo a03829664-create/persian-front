@@ -1,28 +1,27 @@
 // پرشین فرانت — سرور حساب و مدیریت
-// اجرا: OWNER_USER=مالک OWNER_PASS=رمز_قوی node server.js
-// فقط یک مالک دائمی دارد (از متغیر محیطی). مالک می‌تواند مدیر اضافه و حذف کند.
+// اجرا: node server.js
+// مالک در اولین راه‌اندازی ساخته می‌شود: یک کد راه‌اندازی یک‌بارمصرف در لاگ سرور چاپ می‌شود.
+// با آن کد، سایت یک نام کاربری و رمز تصادفی نشان می‌دهد (فقط یک بار). بعد از آن راه‌اندازی برای همیشه بسته است.
 const http = require('http'), path = require('path'), crypto = require('crypto');
 const { DatabaseSync } = require('node:sqlite');
 const PORT = process.env.PORT || 8080;
 const DATA = process.env.DATA_FILE || path.join(__dirname, 'data.sqlite');
-const OWNER_USER = (process.env.OWNER_USER || '').toLowerCase();
-const OWNER_PASS = process.env.OWNER_PASS || '';
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 const MAX_BODY = 1024 * 1024;
 const SESSION_MS = 7 * 24 * 3600 * 1000;
 const MAX_FAILS = 5, LOCK_MS = 15 * 60 * 1000;
-
-if (!/^[a-z0-9_]{3,16}$/.test(OWNER_USER) || OWNER_PASS.length < 8) {
-  console.error('تنظیم مالک ناقص است: OWNER_USER (۳ تا ۱۶ حرف انگلیسی، عدد یا _) و OWNER_PASS (حداقل ۸ حرف) لازم است.');
-  process.exit(1);
-}
+const ALNUM = 'abcdefghijklmnopqrstuvwxyz0123456789';
 
 const db = new DatabaseSync(DATA);
-db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS accounts (username TEXT PRIMARY KEY, salt TEXT, hash TEXT, name TEXT, owner INTEGER, admin INTEGER); CREATE TABLE IF NOT EXISTS docs (path TEXT PRIMARY KEY, value TEXT);');
+db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS accounts (username TEXT PRIMARY KEY, salt TEXT, hash TEXT, name TEXT, owner INTEGER, admin INTEGER); CREATE TABLE IF NOT EXISTS docs (path TEXT PRIMARY KEY, value TEXT); CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);');
 const store = { docs: {}, accounts: {} };
 for (const r of db.prepare('SELECT * FROM accounts').all()) store.accounts[r.username] = { salt: r.salt, hash: r.hash, name: r.name, owner: !!r.owner, admin: !!r.admin };
 for (const r of db.prepare('SELECT * FROM docs').all()) store.docs[r.path] = JSON.parse(r.value);
-// هر تغییر در یک تراکنش ذخیره می‌شود؛ حساب‌ها و داده‌ها بعد از ری‌استارت باقی می‌مانند
+const metaGet = k => { const r = db.prepare('SELECT value FROM meta WHERE key=?').get(k); return r ? r.value : null; };
+const metaSet = (k, v) => db.prepare('INSERT INTO meta (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(k, v);
+const metaDel = k => db.prepare('DELETE FROM meta WHERE key=?').run(k);
+
+// هر تغییر در یک تراکنش ذخیره می‌شود
 function save() {
   db.exec('BEGIN');
   try {
@@ -34,17 +33,31 @@ function save() {
     db.exec('COMMIT');
   } catch (e) { db.exec('ROLLBACK'); throw e; }
 }
+
 const hashPw = (pw, salt) => crypto.pbkdf2Sync(pw, salt, 120000, 32, 'sha256').toString('hex');
+const sha = s => crypto.createHash('sha256').update(s).digest('hex');
+const randStr = (n, alpha = ALNUM) => { let o = ''; while (o.length < n) { const b = crypto.randomBytes(1)[0]; if (b < 256 - (256 % alpha.length)) o += alpha[b % alpha.length]; } return o; };
 function setAccount(u, pw, name, role) {
   const salt = crypto.randomBytes(16).toString('hex');
   store.accounts[u] = { salt, hash: hashPw(pw, salt), name, owner: role === 'owner', admin: role === 'admin' };
 }
-// مالک دائمی: هر بار که سرور اجرا می‌شود از متغیرهای محیطی ساخته می‌شود
-setAccount(OWNER_USER, OWNER_PASS, 'مدیر', 'owner');
-save();
+const ownerExists = () => Object.values(store.accounts).some(a => a.owner);
+let setupCodeHash = null;
+if (!ownerExists()) {
+  // کد راه‌اندازی فقط برای مالک است و فقط در لاگ چاپ می‌شود؛ هش آن ذخیره می‌شود
+  const code = randStr(20);
+  setupCodeHash = sha(code);
+  metaSet('setup_code_hash', setupCodeHash);
+  console.log('==============================================');
+  console.log('کد راه‌اندازی مالک (یک‌بار مصرف): ' + code);
+  console.log('این کد را فقط برای خودت نگه دار. با آن در سایت، مالک ساخته می‌شود.');
+  console.log('==============================================');
+} else {
+  metaDel('setup_code_hash');
+}
 
-const sessions = new Map(); // token -> { u, exp }
-const fails = new Map();    // username -> { n, until }
+const sessions = new Map(); // token -> { u, exp }  (فقط در حافظه‌ی سرور)
+const fails = new Map();    // کلید -> { n, until }
 
 function userOf(req) {
   const t = (req.headers.authorization || '').replace(/^Bearer /, '');
@@ -61,6 +74,12 @@ function newSession(u) {
   return token;
 }
 function dropSessions(u) { for (const [t, s] of sessions) if (s.u === u) sessions.delete(t); }
+function lockedOut(key) { const f = fails.get(key); return f && f.until > Date.now(); }
+function failed(key) {
+  const f = fails.get(key);
+  const base = f && !(f.until && f.until <= Date.now()) ? f.n : 0, n = base + 1;
+  fails.set(key, { n, until: n >= MAX_FAILS ? Date.now() + LOCK_MS : 0 });
+}
 function validPath(p) { return typeof p === 'string' && p.length < 300 && /^[A-Za-z0-9_\-.\/]+$/.test(p) && !p.includes('..') && !p.startsWith('/') && !p.endsWith('/'); }
 function canRead(user, p) {
   if (p === 'scores' || p.startsWith('scores/') || p === 'profiles' || p.startsWith('profiles/')) return true;
@@ -97,6 +116,7 @@ function send(res, code, obj) {
 }
 const clean = u => String(u || '').toLowerCase().trim();
 const publicAcc = (u) => { const a = store.accounts[u]; return { username: u, name: a.name, owner: !!a.owner, admin: !!a.admin }; };
+const ipOf = req => (req.socket && req.socket.remoteAddress) || 'x';
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -104,12 +124,25 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') return send(res, 204);
   try {
     if (url.pathname === '/api/health') return send(res, 200, { ok: true });
+    if (url.pathname === '/api/owner-status') return send(res, 200, { ownerExists: ownerExists(), setupOpen: !ownerExists() && !!setupCodeHash });
+
+    // راه‌اندازی مالک: فقط وقتی مالکی وجود ندارد و کد درست داده شود؛ اعتبارنامه فقط یک بار برگردانده می‌شود
+    if (url.pathname === '/api/setup' && req.method === 'POST') {
+      if (ownerExists() || !setupCodeHash) return send(res, 409, { error: 'مالک قبلاً ساخته شده و راه‌اندازی بسته است' });
+      const key = 'setup:' + ipOf(req);
+      if (lockedOut(key)) return send(res, 429, { error: 'چند بار کد اشتباه وارد شد؛ ۱۵ دقیقه بعد دوباره امتحان کن' });
+      const b = await readBody(req);
+      if (sha(String(b.code || '').trim()) !== setupCodeHash) { failed(key); return send(res, 403, { error: 'کد راه‌اندازی درست نیست' }); }
+      const username = 'mgr_' + randStr(6), password = randStr(20);
+      setAccount(username, password, 'مدیر', 'owner'); save();
+      setupCodeHash = null; metaDel('setup_code_hash');
+      return send(res, 200, { username, password, note: 'این اطلاعات فقط یک بار نشان داده می‌شود. آن را ذخیره کن.' });
+    }
 
     if (url.pathname === '/api/register' && req.method === 'POST') {
       const b = await readBody(req);
       const u = clean(b.username), pw = String(b.password || ''), name = String(b.name || '').trim().slice(0, 20);
       if (!/^[a-z0-9_]{3,16}$/.test(u)) return send(res, 400, { error: 'نام کاربری فقط حروف انگلیسی، عدد و _ با ۳ تا ۱۶ حرف' });
-      if (u === OWNER_USER) return send(res, 409, { error: 'این نام کاربری گرفته شده' });
       if (pw.length < 6) return send(res, 400, { error: 'رمز حداقل ۶ حرف باشد' });
       if (name.length < 2) return send(res, 400, { error: 'نام نمایشی کوتاه است' });
       if (store.accounts[u]) return send(res, 409, { error: 'این نام کاربری گرفته شده' });
@@ -120,15 +153,10 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/login' && req.method === 'POST') {
       const b = await readBody(req);
       const u = clean(b.username), acc = store.accounts[u];
-      const f = fails.get(u);
-      if (f && f.until > Date.now()) return send(res, 429, { error: 'چند بار رمز اشتباه وارد شد؛ ۱۵ دقیقه بعد دوباره امتحان کن' });
+      if (lockedOut('login:' + u)) return send(res, 429, { error: 'چند بار رمز اشتباه وارد شد؛ ۱۵ دقیقه بعد دوباره امتحان کن' });
       if (!acc) return send(res, 404, { error: 'این حساب وجود ندارد' });
-      if (hashPw(String(b.password || ''), acc.salt) !== acc.hash) {
-        const base = f && !(f.until && f.until <= Date.now()) ? f.n : 0, n = base + 1;
-        fails.set(u, { n, until: n >= MAX_FAILS ? Date.now() + LOCK_MS : 0 });
-        return send(res, 401, { error: 'نام کاربری یا رمز اشتباه است' });
-      }
-      fails.delete(u);
+      if (hashPw(String(b.password || ''), acc.salt) !== acc.hash) { failed('login:' + u); return send(res, 401, { error: 'نام کاربری یا رمز اشتباه است' }); }
+      fails.delete('login:' + u);
       return send(res, 200, { token: newSession(u), ...publicAcc(u) });
     }
 
@@ -136,9 +164,8 @@ const server = http.createServer(async (req, res) => {
       const user = userOf(req); if (!user) return send(res, 401, { error: 'وارد نشده‌ای' });
       return send(res, 200, publicAcc(user.username));
     }
-
     if (url.pathname === '/api/logout' && req.method === 'POST') {
-      const t = (req.headers.authorization || '').replace(/^Bearer /, ''); sessions.delete(t);
+      sessions.delete((req.headers.authorization || '').replace(/^Bearer /, ''));
       return send(res, 200, { ok: true });
     }
 
@@ -154,7 +181,6 @@ const server = http.createServer(async (req, res) => {
         const b = await readBody(req);
         const u = clean(b.username), pw = String(b.password || ''), name = String(b.name || '').trim().slice(0, 20);
         if (!/^[a-z0-9_]{3,16}$/.test(u)) return send(res, 400, { error: 'نام کاربری فقط حروف انگلیسی، عدد و _ با ۳ تا ۱۶ حرف' });
-        if (u === OWNER_USER) return send(res, 409, { error: 'این حساب مالک است' });
         if (pw.length < 6) return send(res, 400, { error: 'رمز حداقل ۶ حرف باشد' });
         if (name.length < 2) return send(res, 400, { error: 'نام نمایشی کوتاه است' });
         if (store.accounts[u]) return send(res, 409, { error: 'این نام کاربری گرفته شده' });
@@ -172,8 +198,9 @@ const server = http.createServer(async (req, res) => {
       return send(res, 404, { error: 'پیدا نشد' });
     }
 
+    // مالک و مدیر فقط از راه‌اندازی یا پنل مدیر ساخته می‌شوند؛ ثبت مالکیت عمومی وجود ندارد
     if (url.pathname === '/api/claim' && req.method === 'POST') {
-      return send(res, 409, { error: 'مالک از تنظیمات سرور تعیین شده و قابل تغییر نیست' });
+      return send(res, 409, { error: 'مالکیت فقط از راه‌اندازی اولیه ساخته می‌شود' });
     }
 
     if (url.pathname === '/api/doc') {

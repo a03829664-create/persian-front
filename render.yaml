@@ -1,0 +1,14 @@
+# نقشه‌ی دیپلوی سرور حساب پرشین فرانت روی Render
+# در Render: New › Blueprint › این مخزن را انتخاب کن.
+services:
+  - type: web
+    name: persian-front-api
+    runtime: node
+    rootDir: server
+    buildCommand: "true"
+    startCommand: node server.js
+    envVars:
+      - key: CORS_ORIGIN
+        value: https://a03829664-create.github.io
+      - key: NODE_VERSION
+        value: "22"
