@@ -56,7 +56,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۶۹.۰</h1>
+<header><h1>پرشین فرانت ۵.۷۰.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -464,7 +464,7 @@ function propa(p,i){const o=enemyCell(p,i);if(!o)return;if(p.gold<T.propaganda.g
 function cyber(p,i){const o=enemyCell(p,i);if(!o)return;if(p.gold<T.cyber.g)return p.id===MY&&say('طلای کافی نداری: '+fa(T.cyber.g));p.gold-=T.cyber.g;if(P[o].tech.cyberdef&&rng()<.25*P[o].tech.cyberdef){if(p.id===MY)say('🔐 حمله‌ی سایبری دفع شد');return}P[o].gold=Math.max(0,P[o].gold-400);hostile.add(o);if(p.id===MY)say('💻 ۴۰۰ طلای دشمن از بین رفت')}
 function coup(p,i){const o=enemyCell(p,i);if(!o)return;if(p.gold<T.coup.g)return p.id===MY&&say('طلای کافی نداری: '+fa(T.coup.g));p.gold-=T.coup.g;let n=0;for(const j of LANDS)if(owner[j]===o&&dist(j,i)<=3&&n<15){setOwner(j,p.id);n++}hostile.add(o);if(p.id===MY)say('🎭 کودتا: '+fa(n)+' خانه گرفته شد')}
 let DB=null,UID=null,OWNER=false,HTTPMODE=false,ADMIN=false,PF_TOKEN='',CLAIMABLE=false,UNAME='',OWNERUID=null,OWNERNAME='',OWNERPW=null;
-const PF_API='';
+const PF_API='https://persian-front-api-yfbi.onrender.com';
 function SRVBASE(){return /^https?:/.test(location.protocol)?PF_API:null}
 function httpDB(base){const H=()=>{const t=PF_TOKEN;const h={'Content-Type':'application/json'};if(t)h.Authorization='Bearer '+t;return h};
  const api=async(m,u,b)=>{const r=await fetch(base+u,{method:m,headers:H(),body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error(String(r.status));return r.status===204?null:r.json()};
@@ -507,7 +507,8 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
-['5.69.0','۱. راه‌اندازی خودکار مالک: اولین بار که سرور اجرا می‌شود، یک کد راه‌اندازی یک‌بارمصرف در لاگ سرور چاپ می‌شود. با آن در سایت، یک نام کاربری و رمز تصادفی ساخته و فقط یک بار نشان داده می‌شود.\n۲. بعد از ساخته شدن مالک، راه‌اندازی برای همیشه بسته است؛ ثبت‌نام عمومی هم هرگز مالک نمی‌سازد.\n۳. مالک و مدیران در پایگاه داده‌ی سرور ذخیره می‌شوند و روی همه‌ی مرورگرها یکسان‌اند. رمزها فقط به‌صورت هش ذخیره می‌شوند.\n۴. نیاز به تنظیم دستی متغیرهای محیطی نیست.'],
+['5.70.0','۱. سرور حساب به سرویس آنلاین Render (طرح رایگان، پایگاه داده‌ی Postgres) وصل شد. آدرس سرور در بازی تنظیم شده است.\n۲. راه‌اندازی مالک همان است: کد راه‌اندازی در لاگ سرور، سپس ساخت حساب مالک با یک نام کاربری و رمز تصادفی که فقط یک بار نشان داده می‌شود.'],
+['5.69.0',۱. راه‌اندازی خودکار مالک: اولین بار که سرور اجرا می‌شود، یک کد راه‌اندازی یک‌بارمصرف در لاگ سرور چاپ می‌شود. با آن در سایت، یک نام کاربری و رمز تصادفی ساخته و فقط یک بار نشان داده می‌شود.\n۲. بعد از ساخته شدن مالک، راه‌اندازی برای همیشه بسته است؛ ثبت‌نام عمومی هم هرگز مالک نمی‌سازد.\n۳. مالک و مدیران در پایگاه داده‌ی سرور ذخیره می‌شوند و روی همه‌ی مرورگرها یکسان‌اند. رمزها فقط به‌صورت هش ذخیره می‌شوند.\n۴. نیاز به تنظیم دستی متغیرهای محیطی نیست.'],
 ['5.68.0','۱. سرعت شروع: داده‌ی کشورهای نقشه حالا از فایل خود سایت (vendor/worldtopo.js، Natural Earth 110m) خوانده می‌شود، نه از CDN. دیگر بازی منتظر یک سرور خارجی نمی‌ماند؛ در این محیط آزمایش، بارگذاری حدود ۰٫۸ ثانیه شد.\n۲. پیام «در حال آماده‌سازی نقشه…» تا آماده شدن بازی دیده می‌شود، به‌جای صفحه‌ی سیاه.\n۳. در نسخه‌ی قبلی، کشورها در صورت قطع CDN خالی می‌ماندند و بازیکن زمین نمی‌گرفت؛ حالا نقشه همیشه کامل است.\n۴. نقشه‌ی کشورها کمی با نسخه‌ی قبلی فرق دارد (داده‌ی Natural Earth 110m به جای داده‌ی CDN).\n۵. فونت‌های سایت به‌صورت غیرمسدودکننده بارگذاری می‌شوند؛ سایت بدون فونت هم کار می‌کند.'],
 ['5.67.0','۱. مالک بازی روی سرور تعیین می‌شود و برای همه‌ی مرورگرها یکی است؛ رمز مالک هرگز در کد بازی یا مرورگر ذخیره نمی‌شود.\n۲. مالک می‌تواند در پنل حساب مدیر اضافه و حذف کند. مدیرها گزارش‌ها را می‌بینند ولی نمی‌توانند مدیر تعیین کنند.\n۳. نشست ورود فقط در حافظه‌ی صفحه نگه داشته می‌شود و بعد از بارگذاری دوباره صفحه باید دوباره وارد شد.\n۴. گرفتن مالکیت از داخل بازی در نسخه‌ی آنلاین حذف شد، چون مالک از تنظیمات سرور تعیین می‌شود.\n۵. برای فعال شدن، آدرس سرور در بازی تنظیم می‌شود (ثابت PF_API).'],
 ['5.66.0','۱. حساب کاربری: اگر حساب محلی ساخته‌شده بود، در صفحه‌ی زنده هم بارگذاری می‌شود. قبلاً در سایت‌های ثابت (مثل GitHub Pages) به‌دلیل یک بررسی سرور، حساب نادیده گرفته می‌شد و گرفتن مالکیت کار نمی‌کرد.\n۲. گرفتن مالکیت روی همان مرورگر کار می‌کند؛ بعد از ریلود، وضعیت مدیر دیده می‌شود.\n۳. حساب‌های ساخته‌شده روی لینک‌های دیگر (مثل پیش‌نمایش آرتیفکت) به این سایت منتقل نمی‌شوند؛ هر آدرس داده‌ی جدا دارد.\n۴. تست‌ها: حساب و مالکیت در مرورگر آزمایش شد؛ بقیه‌ی بازی بدون تغییر.'],
@@ -700,7 +701,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.69.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
+const VER="5.70.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
