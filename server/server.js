@@ -3,35 +3,66 @@
 // مالک در اولین راه‌اندازی ساخته می‌شود: یک کد راه‌اندازی یک‌بارمصرف در لاگ سرور چاپ می‌شود.
 // با آن کد، سایت یک نام کاربری و رمز تصادفی نشان می‌دهد (فقط یک بار). بعد از آن راه‌اندازی برای همیشه بسته است.
 const http = require('http'), path = require('path'), crypto = require('crypto');
-const { DatabaseSync } = require('node:sqlite');
-const PORT = process.env.PORT || 8080;
+const DATABASE_URL = process.env.DATABASE_URL || '';
 const DATA = process.env.DATA_FILE || path.join(__dirname, 'data.sqlite');
+const { DatabaseSync } = DATABASE_URL ? { DatabaseSync: null } : require('node:sqlite');
+const PORT = process.env.PORT || 8080;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || '*';
 const MAX_BODY = 1024 * 1024;
 const SESSION_MS = 7 * 24 * 3600 * 1000;
 const MAX_FAILS = 5, LOCK_MS = 15 * 60 * 1000;
 const ALNUM = 'abcdefghijklmnopqrstuvwxyz0123456789';
 
-const db = new DatabaseSync(DATA);
-db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS accounts (username TEXT PRIMARY KEY, salt TEXT, hash TEXT, name TEXT, owner INTEGER, admin INTEGER); CREATE TABLE IF NOT EXISTS docs (path TEXT PRIMARY KEY, value TEXT); CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);');
-const store = { docs: {}, accounts: {} };
-for (const r of db.prepare('SELECT * FROM accounts').all()) store.accounts[r.username] = { salt: r.salt, hash: r.hash, name: r.name, owner: !!r.owner, admin: !!r.admin };
-for (const r of db.prepare('SELECT * FROM docs').all()) store.docs[r.path] = JSON.parse(r.value);
-const metaGet = k => { const r = db.prepare('SELECT value FROM meta WHERE key=?').get(k); return r ? r.value : null; };
-const metaSet = (k, v) => db.prepare('INSERT INTO meta (key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(k, v);
-const metaDel = k => db.prepare('DELETE FROM meta WHERE key=?').run(k);
-
-// هر تغییر در یک تراکنش ذخیره می‌شود
+const store = { docs: {}, accounts: {}, meta: {} };
+let pool = null, sqlite = null;
+async function openStore() {
+  if (DATABASE_URL) {
+    const { Pool } = require('pg');
+    const local = /localhost|127\.0\.0\.1/.test(DATABASE_URL);
+    pool = new Pool({ connectionString: DATABASE_URL, max: 3, ssl: local ? false : { rejectUnauthorized: false } });
+    await pool.query('CREATE TABLE IF NOT EXISTS accounts (username TEXT PRIMARY KEY, salt TEXT, hash TEXT, name TEXT, owner BOOLEAN, admin BOOLEAN); CREATE TABLE IF NOT EXISTS docs (path TEXT PRIMARY KEY, value TEXT); CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);');
+    for (const r of (await pool.query('SELECT * FROM accounts')).rows) store.accounts[r.username] = { salt: r.salt, hash: r.hash, name: r.name, owner: !!r.owner, admin: !!r.admin };
+    for (const r of (await pool.query('SELECT * FROM docs')).rows) store.docs[r.path] = JSON.parse(r.value);
+    for (const r of (await pool.query('SELECT * FROM meta')).rows) store.meta[r.key] = r.value;
+  } else {
+    sqlite = new DatabaseSync(DATA);
+    sqlite.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS accounts (username TEXT PRIMARY KEY, salt TEXT, hash TEXT, name TEXT, owner INTEGER, admin INTEGER); CREATE TABLE IF NOT EXISTS docs (path TEXT PRIMARY KEY, value TEXT); CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);');
+    for (const r of sqlite.prepare('SELECT * FROM accounts').all()) store.accounts[r.username] = { salt: r.salt, hash: r.hash, name: r.name, owner: !!r.owner, admin: !!r.admin };
+    for (const r of sqlite.prepare('SELECT * FROM docs').all()) store.docs[r.path] = JSON.parse(r.value);
+    for (const r of sqlite.prepare('SELECT * FROM meta').all()) store.meta[r.key] = r.value;
+  }
+}
+// هر تغییر کامل و در یک تراکنش نوشته می‌شود؛ نوشتن‌ها به ترتیب انجام می‌شوند
+let writeChain = Promise.resolve();
 function save() {
-  db.exec('BEGIN');
+  writeChain = writeChain.then(writeAll).catch(e => console.error('خطا در ذخیره‌سازی:', e.message));
+  return writeChain;
+}
+async function writeAll() {
+  const acc = Object.entries(store.accounts), docs = Object.entries(store.docs), meta = Object.entries(store.meta);
+  if (pool) {
+    const c = await pool.connect();
+    try {
+      await c.query('BEGIN');
+      await c.query('DELETE FROM accounts; DELETE FROM docs; DELETE FROM meta;');
+      for (const [u, a] of acc) await c.query('INSERT INTO accounts VALUES ($1,$2,$3,$4,$5,$6)', [u, a.salt, a.hash, a.name, !!a.owner, !!a.admin]);
+      for (const [k, v] of docs) await c.query('INSERT INTO docs VALUES ($1,$2)', [k, JSON.stringify(v)]);
+      for (const [k, v] of meta) await c.query('INSERT INTO meta VALUES ($1,$2)', [k, v]);
+      await c.query('COMMIT');
+    } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e; } finally { c.release(); }
+    return;
+  }
+  sqlite.exec('BEGIN');
   try {
-    db.exec('DELETE FROM accounts; DELETE FROM docs;');
-    const ia = db.prepare('INSERT INTO accounts (username, salt, hash, name, owner, admin) VALUES (?,?,?,?,?,?)');
-    for (const [u, a] of Object.entries(store.accounts)) ia.run(u, a.salt, a.hash, a.name, a.owner ? 1 : 0, a.admin ? 1 : 0);
-    const id = db.prepare('INSERT INTO docs (path, value) VALUES (?,?)');
-    for (const [k, v] of Object.entries(store.docs)) id.run(k, JSON.stringify(v));
-    db.exec('COMMIT');
-  } catch (e) { db.exec('ROLLBACK'); throw e; }
+    sqlite.exec('DELETE FROM accounts; DELETE FROM docs; DELETE FROM meta;');
+    const ia = sqlite.prepare('INSERT INTO accounts (username, salt, hash, name, owner, admin) VALUES (?,?,?,?,?,?)');
+    for (const [u, a] of acc) ia.run(u, a.salt, a.hash, a.name, a.owner ? 1 : 0, a.admin ? 1 : 0);
+    const id = sqlite.prepare('INSERT INTO docs (path, value) VALUES (?,?)');
+    for (const [k, v] of docs) id.run(k, JSON.stringify(v));
+    const im = sqlite.prepare('INSERT INTO meta (key, value) VALUES (?,?)');
+    for (const [k, v] of meta) im.run(k, v);
+    sqlite.exec('COMMIT');
+  } catch (e) { sqlite.exec('ROLLBACK'); throw e; }
 }
 
 const hashPw = (pw, salt) => crypto.pbkdf2Sync(pw, salt, 120000, 32, 'sha256').toString('hex');
@@ -43,17 +74,19 @@ function setAccount(u, pw, name, role) {
 }
 const ownerExists = () => Object.values(store.accounts).some(a => a.owner);
 let setupCodeHash = null;
+function bootstrap() {
 if (!ownerExists()) {
   // کد راه‌اندازی فقط برای مالک است و فقط در لاگ چاپ می‌شود؛ هش آن ذخیره می‌شود
   const code = randStr(20);
   setupCodeHash = sha(code);
-  metaSet('setup_code_hash', setupCodeHash);
+  store.meta.setup_code_hash = setupCodeHash; save();
   console.log('==============================================');
   console.log('کد راه‌اندازی مالک (یک‌بار مصرف): ' + code);
   console.log('این کد را فقط برای خودت نگه دار. با آن در سایت، مالک ساخته می‌شود.');
   console.log('==============================================');
 } else {
-  metaDel('setup_code_hash');
+  if (store.meta.setup_code_hash) { delete store.meta.setup_code_hash; save(); }
+}
 }
 
 const sessions = new Map(); // token -> { u, exp }  (فقط در حافظه‌ی سرور)
@@ -134,8 +167,8 @@ const server = http.createServer(async (req, res) => {
       const b = await readBody(req);
       if (sha(String(b.code || '').trim()) !== setupCodeHash) { failed(key); return send(res, 403, { error: 'کد راه‌اندازی درست نیست' }); }
       const username = 'mgr_' + randStr(6), password = randStr(20);
-      setAccount(username, password, 'مدیر', 'owner'); save();
-      setupCodeHash = null; metaDel('setup_code_hash');
+      setAccount(username, password, 'مدیر', 'owner'); await save();
+      setupCodeHash = null; delete store.meta.setup_code_hash;
       return send(res, 200, { username, password, note: 'این اطلاعات فقط یک بار نشان داده می‌شود. آن را ذخیره کن.' });
     }
 
@@ -146,7 +179,7 @@ const server = http.createServer(async (req, res) => {
       if (pw.length < 6) return send(res, 400, { error: 'رمز حداقل ۶ حرف باشد' });
       if (name.length < 2) return send(res, 400, { error: 'نام نمایشی کوتاه است' });
       if (store.accounts[u]) return send(res, 409, { error: 'این نام کاربری گرفته شده' });
-      setAccount(u, pw, name, 'player'); store.docs['profiles/' + u] = { uid: u, name, username: u, at: Date.now() }; save();
+      setAccount(u, pw, name, 'player'); store.docs['profiles/' + u] = { uid: u, name, username: u, at: Date.now() }; await save();
       return send(res, 200, { token: newSession(u), ...publicAcc(u) });
     }
 
@@ -184,7 +217,7 @@ const server = http.createServer(async (req, res) => {
         if (pw.length < 6) return send(res, 400, { error: 'رمز حداقل ۶ حرف باشد' });
         if (name.length < 2) return send(res, 400, { error: 'نام نمایشی کوتاه است' });
         if (store.accounts[u]) return send(res, 409, { error: 'این نام کاربری گرفته شده' });
-        setAccount(u, pw, name, 'admin'); save();
+        setAccount(u, pw, name, 'admin'); await save();
         return send(res, 200, publicAcc(u));
       }
       if (url.pathname === '/api/admin/remove' && req.method === 'POST') {
@@ -192,7 +225,7 @@ const server = http.createServer(async (req, res) => {
         const u = clean(b.username), acc = store.accounts[u];
         if (!acc || !acc.admin) return send(res, 404, { error: 'این مدیر پیدا نشد' });
         if (acc.owner) return send(res, 403, { error: 'مالک را نمی‌توان حذف کرد' });
-        delete store.accounts[u]; dropSessions(u); save();
+        delete store.accounts[u]; dropSessions(u); await save();
         return send(res, 200, { ok: true });
       }
       return send(res, 404, { error: 'پیدا نشد' });
@@ -212,12 +245,12 @@ const server = http.createServer(async (req, res) => {
       }
       if (req.method === 'PUT') {
         if (!canWrite(user, p, store.docs[p])) return send(res, 403, { error: 'دسترسی نداری' });
-        store.docs[p] = await readBody(req); save();
+        store.docs[p] = await readBody(req); await save();
         return send(res, 200, { ok: true });
       }
       if (req.method === 'DELETE') {
         if (!canWrite(user, p, store.docs[p] || {})) return send(res, 403, { error: 'دسترسی نداری' });
-        delete store.docs[p]; save();
+        delete store.docs[p]; await save();
         return send(res, 200, { ok: true });
       }
     }
@@ -235,4 +268,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 module.exports = { server };
-if (require.main === module) server.listen(PORT, () => console.log('سرور پرشین فرانت روی پورت ' + PORT + ' اجرا شد'));
+if (require.main === module) {
+  openStore().then(() => { bootstrap(); server.listen(PORT, () => console.log('سرور پرشین فرانت روی پورت ' + PORT + ' اجرا شد')); })
+    .catch(e => { console.error('راه‌اندازی پایگاه داده ناموفق بود:', e.message); process.exit(1); });
+}

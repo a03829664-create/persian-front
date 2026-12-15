@@ -1,14 +1,24 @@
-# نقشه‌ی دیپلوی سرور حساب پرشین فرانت روی Render
-# در Render: New › Blueprint › این مخزن را انتخاب کن.
+# نقشه‌ی دیپلوی سرور حساب پرشین فرانت روی Render (طرح رایگان)
+databases:
+  - name: persian-front-db
+    databaseName: persian_front
+    user: pfapp
+    plan: free
 services:
   - type: web
     name: persian-front-api
     runtime: node
+    plan: free
     rootDir: server
-    buildCommand: "true"
+    buildCommand: npm install --omit=dev
     startCommand: node server.js
+    healthCheckPath: /api/health
     envVars:
-      - key: CORS_ORIGIN
-        value: https://a03829664-create.github.io
       - key: NODE_VERSION
         value: "22"
+      - key: CORS_ORIGIN
+        value: https://a03829664-create.github.io
+      - key: DATABASE_URL
+        fromDatabase:
+          name: persian-front-db
+          property: connectionString
