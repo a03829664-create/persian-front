@@ -148,6 +148,10 @@ function send(res, code, obj) {
   res.end(obj === undefined ? '' : JSON.stringify(obj));
 }
 const clean = u => String(u || '').toLowerCase().trim();
+// نام نمایشی: ۲ تا ۲۰ کاراکتر (فارسی یا انگلیسی)، عدد، فاصله و _ ؛ فاصله‌های اضافی حذف می‌شوند
+const cleanName = v => String(v || '').replace(/\s+/g, ' ').trim();
+const NAME_RE = /^[\p{L}\p{N}\u200c _]{2,20}$/u;
+const nameError = n => NAME_RE.test(n) ? null : 'نام نمایشی باید ۲ تا ۲۰ کاراکتر باشد و فقط شامل حروف فارسی یا انگلیسی، عدد، فاصله و _ باشد';
 const publicAcc = (u) => { const a = store.accounts[u]; return { username: u, name: a.name, owner: !!a.owner, admin: !!a.admin }; };
 const ipOf = req => (req.socket && req.socket.remoteAddress) || 'x';
 
@@ -174,10 +178,10 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname === '/api/register' && req.method === 'POST') {
       const b = await readBody(req);
-      const u = clean(b.username), pw = String(b.password || ''), name = String(b.name || '').trim().slice(0, 20);
+      const u = clean(b.username), pw = String(b.password || ''), name = cleanName(b.name);
       if (!/^[a-z0-9_]{3,16}$/.test(u)) return send(res, 400, { error: 'نام کاربری فقط حروف انگلیسی، عدد و _ با ۳ تا ۱۶ حرف' });
       if (pw.length < 6) return send(res, 400, { error: 'رمز حداقل ۶ حرف باشد' });
-      if (name.length < 2) return send(res, 400, { error: 'نام نمایشی کوتاه است' });
+      if (nameError(name)) return send(res, 400, { error: nameError(name) });
       if (store.accounts[u]) return send(res, 409, { error: 'این نام کاربری گرفته شده' });
       setAccount(u, pw, name, 'player'); store.docs['profiles/' + u] = { uid: u, name, username: u, at: Date.now() }; await save();
       return send(res, 200, { token: newSession(u), ...publicAcc(u) });
@@ -212,10 +216,10 @@ const server = http.createServer(async (req, res) => {
       }
       if (url.pathname === '/api/admin/add' && req.method === 'POST') {
         const b = await readBody(req);
-        const u = clean(b.username), pw = String(b.password || ''), name = String(b.name || '').trim().slice(0, 20);
+        const u = clean(b.username), pw = String(b.password || ''), name = cleanName(b.name);
         if (!/^[a-z0-9_]{3,16}$/.test(u)) return send(res, 400, { error: 'نام کاربری فقط حروف انگلیسی، عدد و _ با ۳ تا ۱۶ حرف' });
         if (pw.length < 6) return send(res, 400, { error: 'رمز حداقل ۶ حرف باشد' });
-        if (name.length < 2) return send(res, 400, { error: 'نام نمایشی کوتاه است' });
+        if (nameError(name)) return send(res, 400, { error: nameError(name) });
         if (store.accounts[u]) return send(res, 409, { error: 'این نام کاربری گرفته شده' });
         setAccount(u, pw, name, 'admin'); await save();
         return send(res, 200, publicAcc(u));

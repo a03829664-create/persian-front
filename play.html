@@ -55,7 +55,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۷۱.۰</h1>
+<header><h1>پرشین فرانت ۵.۷۲.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -506,6 +506,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.72.0','۱. ساخت حساب: اگر نام کاربری جدید بود، پیام روشن‌تری نشان داده می‌شود و کادر «نام نمایشی» خودکار فعال می‌شود.\n۲. نام نمایشی: ۲ تا ۲۰ کاراکتر؛ حروف فارسی یا انگلیسی، عدد، فاصله و _ مجازند. فاصله‌های اضافی حذف می‌شوند و نیم‌فاصله‌ی فارسی پذیرفته می‌شود. قانون در بازی و سرور یکسان است.\n۳. نام کاربری (۳ تا ۱۶ حرف انگلیسی، عدد یا _) و رمز (حداقل ۶ حرف) پیش از ارسال بررسی می‌شوند.\n۴. تست‌ها: ثبت‌نام، ورود، راه‌اندازی مالک و پنل مدیر روی موبایل و دسکتاپ اجرا شد.'],
 ['5.71.0','۱. صفحه‌ی سیاه بعد از ۵.۷۰ رفع شد: در فهرست تغییرات یک علامت نقل‌قول جا افتاده بود و کل بازی متوقف می‌شد. حالا همه‌ی بخش‌های بازی بدون خطا اجرا می‌شوند.\n۲. نقشه‌ی استان‌ها: تقسیمات شهرستانی، بخشی و شهرداری‌ها حذف شدند، جایی که استان یا ایالت در همان کشور وجود دارد. (در ۲۸ کشور، از جمله آذربایجان، فقط داده‌ی شهرستانی در منبع هست و همان‌ها باقی مانده‌اند.)\n۳. نام استان‌ها هنگام بزرگ‌نمایی خواناتر شده و برچسب‌ها روی هم نمی‌افتند؛ نام کشورها هنگام بزرگ‌نمایی جای خود را به نام استان‌ها می‌دهد.\n۴. عدد نیروی استان‌های خودی و استان انتخاب‌شده همیشه دیده می‌شود، حتی وقتی نقشه شلوغ است.\n۵. دکمه‌ی صفحه‌ی اصلی به منوی بازی منتقل شد تا روی عنوان بالای صفحه نیفتد.'],
 ['5.70.0','۱. سرور حساب به سرویس آنلاین Render (طرح رایگان، پایگاه داده‌ی Postgres) وصل شد. آدرس سرور در بازی تنظیم شده است.\n۲. راه‌اندازی مالک همان است: کد راه‌اندازی در لاگ سرور، سپس ساخت حساب مالک با یک نام کاربری و رمز تصادفی که فقط یک بار نشان داده می‌شود.'],
 ['5.69.0','۱. راه‌اندازی خودکار مالک: اولین بار که سرور اجرا می‌شود، یک کد راه‌اندازی یک‌بارمصرف در لاگ سرور چاپ می‌شود. با آن در سایت، یک نام کاربری و رمز تصادفی ساخته و فقط یک بار نشان داده می‌شود.\n۲. بعد از ساخته شدن مالک، راه‌اندازی برای همیشه بسته است؛ ثبت‌نام عمومی هم هرگز مالک نمی‌سازد.\n۳. مالک و مدیران در پایگاه داده‌ی سرور ذخیره می‌شوند و روی همه‌ی مرورگرها یکسان‌اند. رمزها فقط به‌صورت هش ذخیره می‌شوند.\n۴. نیاز به تنظیم دستی متغیرهای محیطی نیست.'],
@@ -701,7 +702,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.71.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
+const VER="5.72.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -786,15 +787,20 @@ function claimLocal(){const pw=claimPwCheck();if(!pw)return;
 async function claimOwner(){if(!HTTPMODE&&DB)return claimDB();if(!HTTPMODE)return claimLocal();
  const base=SRVBASE()||'';const tok=PF_TOKEN;
  try{const r=await fetch(base+'/api/claim',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({code:$('pcc').value.trim()})});const j=await r.json();if(!r.ok)return $('pam').textContent=j.error||'خطا';location.reload()}catch(e){$('pam').textContent='سرور در دسترس نیست'}}
+const PF_NAME_RE=/^[\p{L}\p{N}\u200c _]{2,20}$/u;
+function pfCleanName(v){return String(v||'').replace(/\s+/g,' ').trim()}
+function pfNameError(n){return PF_NAME_RE.test(n)?'':'نام نمایشی باید ۲ تا ۲۰ کاراکتر باشد (حروف فارسی یا انگلیسی، عدد، فاصله و _)'}
 async function authGo(){const base=SRVBASE();if(base===null)return $('pam').textContent='این بخش فقط در نسخه‌ی آنلاین کار می‌کند';if(!base)return $('pam').textContent='سرور حساب هنوز تنظیم نشده است';
- const u=$('pau').value.trim().toLowerCase(),pw=$('pap').value,nm=$('pan')?$('pan').value.trim():'';
+ const u=$('pau').value.trim().toLowerCase(),pw=$('pap').value,nm=pfCleanName($('pan')?$('pan').value:'');
  if(!u||!pw)return $('pam').textContent='نام کاربری و رمز را بنویس';
+ if(!/^[a-z0-9_]{3,16}$/.test(u))return $('pam').textContent='نام کاربری: ۳ تا ۱۶ حرف انگلیسی، عدد یا _';
+ if(pw.length<6)return $('pam').textContent='رمز حداقل ۶ حرف باشد';
  $('pam').textContent='در حال انجام...';
  const send=async(kind)=>{const r=await fetch(base+'/api/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:pw,name:nm})});return {r,j:await r.json().catch(()=>({}))}};
  try{
   let {r,j}=await send('login');
   if(r.status===404){
-   if(nm.length<2)return $('pam').textContent='این حساب جدید است؛ یک نام نمایشی (حداقل ۲ حرف) هم بنویس';
+   const ne=pfNameError(nm);if(ne){if($('pan'))$('pan').focus();return $('pam').textContent='این نام کاربری هنوز ساخته نشده است. در کادر «نام نمایشی» (پایین‌تر) یک نام بنویس و دوباره بزن. '+ne}
    ({r,j}=await send('register'));
   }
   if(!r.ok)return $('pam').textContent=j.error||'خطا';

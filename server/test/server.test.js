@@ -141,3 +141,21 @@ test('owner and admins survive a restart; setup stays closed', async () => {
   assert.equal((await login('persist1', 'persist-pass')).json.admin, true);
   assert.equal((await call('POST', '/api/setup', { body: { code: 'x' } })).status, 409);
 });
+
+test('display names: valid English and Persian names are accepted, invalid ones refused with Persian messages', async () => {
+  const cases = [
+    ['Mohamad_Good', true], ['محمد', true], ['علی رضا', true], ['گزارش‌دهنده', true], ['Ali 2', true], ['  spaced   name  ', true],
+    ['a', false], ['', false], ['   ', false], ['x'.repeat(21), false], ['<script>', false], ['name;drop', false],
+  ];
+  for (const [name, ok] of cases) {
+    const u = 'nm' + Math.random().toString(36).slice(2, 8);
+    const r = await call('POST', '/api/register', { body: { username: u, password: 'name-pass-1', name } });
+    if (ok) {
+      assert.equal(r.status, 200, `accepts ${JSON.stringify(name)}`);
+      assert.equal(r.json.name, name.replace(/\s+/g, ' ').trim(), 'name is trimmed');
+    } else {
+      assert.equal(r.status, 400, `refuses ${JSON.stringify(name)}`);
+      assert.match(r.json.error, /نام نمایشی/);
+    }
+  }
+});
