@@ -702,7 +702,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.72.0";const CLAIM_CODE='PF-OWNER-2027';let FRM=0,FRC=0,ERRL=[];
+const VER="5.72.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
