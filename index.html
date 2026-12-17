@@ -14,14 +14,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="site.css">
+<style>
+/* صفحه‌ی اصلی: فقط همین صفحه؛ بقیه‌ی صفحات از site.css استفاده می‌کنند */
+.home .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,6vw,64px)}
+.home .hero h1{color:#f5e6c0}
+.home .badge{display:inline-block;padding:4px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.home .btn.primary{font-size:1.12rem;padding:16px 32px;box-shadow:0 10px 28px #e0b25c3d}
+.home .hero-map{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 20px 56px #0009;background:var(--surface)}
+.home .hero-map figcaption{padding:10px 14px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.home .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:0 48px}
+.home .facts div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center}
+.home .facts b{display:block;font:400 2rem/1.2 var(--display);color:var(--gold)}
+.home .facts span{color:var(--muted);font-size:.95rem}
+.home .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.home .features article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.home .ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:1.4rem;margin-bottom:12px}
+.home section{margin-bottom:48px}
+@media (max-width:820px){.home .hero{grid-template-columns:1fr}}
+@media (max-width:480px){
+  .home .facts{grid-template-columns:1fr 1fr}
+  .home .facts div:last-child{grid-column:1/-1}
+  .home .cta .btn{flex:1 1 100%;justify-content:center}
+}
+</style>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">رفتن به محتوا</a>
 <div class="wrap">
 <header class="top"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="36" height="36">پرشین فرانت</a><button class="burger" aria-expanded="false" aria-controls="site-nav" type="button">منو</button><nav class="nav" id="site-nav" aria-label="اصلی"><a href="index.html" aria-current="page">خانه</a><a href="play.html">بازی</a><a href="help.html" >راهنما</a><a href="news.html" >تغییرات</a></nav></header>
 <main id="main">
 <section class="hero" style="margin:0">
   <div>
+    <span class="badge">اجرا در مرورگر، بدون نصب</span>
     <h1>نقشه‌ی جهان را استان به استان بگیر</h1>
     <p class="lead" style="margin-top:20px">پرشین فرانت یک بازی استراتژی جهانی است که در مرورگر اجرا می‌شود. هر کشور با استان‌های واقعی‌اش روی نقشه است. جنگ از یک استان خودی شروع می‌شود و به استان هم‌مرز دشمن می‌رسد.</p>
     <div class="cta">
@@ -44,17 +68,20 @@
 <section>
   <h2>چه چیزی در بازی هست</h2>
   <div class="features">
-    <article><h3>نقشه‌ی واقعی</h3><p>مرز کشورها و استان‌ها از داده‌ی Natural Earth است. نام استان‌ها فارسی است، از جمله «استان کردستان».</p></article>
-    <article><h3>جنگ استان به استان</h3><p>برای حمله اول یکی از استان‌های خودت را مبدأ انتخاب کن، بعد به استان هم‌مرز دشمن بزن.</p></article>
-    <article><h3>دژ در مرز</h3><p>استان مرزی با دکمه‌ی دژ ۱۰ هزار نیرو می‌گیرد و ۲۰٪ بیشتر دفاع می‌کند. استان داخلی ۶ هزار نیرو می‌گیرد.</p></article>
-    <article><h3>اقتصاد، سیاست و دیپلماسی</h3><p>طلا و درآمد ماهانه، انتخابات، کودتا، جاسوسی، پیمان و روابط با کشورها و سازمان ملل در بازی هست.</p></article>
+    <article><span class="ico" aria-hidden="true">🗺️</span><h3>نقشه‌ی واقعی</h3><p>مرز کشورها و استان‌ها از داده‌ی Natural Earth است. نام استان‌ها فارسی است، از جمله «استان کردستان».</p></article>
+    <article><span class="ico" aria-hidden="true">⚔️</span><h3>جنگ استان به استان</h3><p>برای حمله اول یکی از استان‌های خودت را مبدأ انتخاب کن، بعد به استان هم‌مرز دشمن بزن.</p></article>
+    <article><span class="ico" aria-hidden="true">🏰</span><h3>دژ در مرز</h3><p>استان مرزی با دکمه‌ی دژ ۱۰ هزار نیرو می‌گیرد و ۲۰٪ بیشتر دفاع می‌کند. استان داخلی ۶ هزار نیرو می‌گیرد.</p></article>
+    <article><span class="ico" aria-hidden="true">🏛️</span><h3>اقتصاد، سیاست و دیپلماسی</h3><p>طلا و درآمد ماهانه، انتخابات، کودتا، جاسوسی، پیمان و روابط با کشورها و سازمان ملل در بازی هست.</p></article>
   </div>
 </section>
 
 <section>
   <h2>آخرین تغییرات</h2>
   <ol class="timeline" style="padding:0">
-    <li><span class="ver">5.65.0</span><p>موشک‌های پاکستان (شاهین-۳، غوری و ابابیل) از بازی حذف شدند؛ در جدول موشک‌ها، سرعت، ظاهر و دسته‌بندی.</p></li><li><span class="ver">5.64.0</span><p>موشک‌های اسرائیل (جریکو-۲ و جریکو-۳) از بازی حذف شدند؛ هم در جدول موشک‌ها، هم در دسته‌بندی، ظاهر و صدا.</p></li><li><span class="ver">5.63.0</span><p>اعلان حق‌کپی: در کامنت ابتدای فایل و در بخش راهنما نوشته شده که کپی، بازنشر، ویرایش یا استفاده‌ی تجاری بدون اجازه‌ی کتبی سازنده ممنوع است.</p></li><li><span class="ver">5.62.0</span><p>برچسب نام کشورها دیگر در میانگین مکان استان‌هایشان نیست، در میانه‌ی آن‌هاست. قبلا استان‌های دورافتاده (مثل آلاسکا و جزایر هاوایی برای آمریکا، یا ماورای‌دریای فرانسه) برچسب را از جای اصلی‌اش دور می‌کردند؛ حالا برچسب وسط خشکی اصلی هر کشور است.</p></li>
+    <li><span class="ver">5.77.0</span><p>حساب کاربری: نمایش درست نام کاربری، نام نمایشی، نقش و وضعیت مالکیت؛ امکان تغییر نام نمایشی؛ بارگذاری فهرست مدیران با زمان‌انتظار و پیام خطا؛ ذخیره‌سازی سریع‌تر سرور.</p></li>
+    <li><span class="ver">5.76.0</span><p>نقشه‌ی جهان‌گشا: محدودیت اندازه‌ی نام استان‌ها در بزرگ‌نمایی و جلوگیری از همپوشانی آیکون‌ها با نام‌ها.</p></li>
+    <li><span class="ver">5.75.0</span><p>منوی بازی به بخش‌های روشن تقسیم شد و دکمه‌ها برای لمس روی گوشی بزرگ‌تر شدند.</p></li>
+    <li><span class="ver">5.74.0</span><p>بخش حساب کاربری پیام‌های فارسی روشن‌تری نشان می‌دهد و درخواست‌های بی‌پاسخ را رها نمی‌کند.</p></li>
   </ol>
   <p class="more"><a href="news.html">همه‌ی تغییرات</a></p>
 </section>
@@ -62,7 +89,7 @@
 <footer>
 <div class="wrap" style="padding:0">
 <p>© پرشین فرانت. همه‌ی حقوق محفوظ است. کپی، بازنشر، ویرایش یا استفاده‌ی تجاری بدون اجازه‌ی کتبی سازنده ممنوع است.</p>
-<p>داده‌ی نقشه: Natural Earth (مالکیت عمومی). نسخه‌ی بازی: ' + GAME_VER + '</p>
+<p>داده‌ی نقشه: Natural Earth (مالکیت عمومی). نسخه‌ی بازی: ۵.۷۷.۰</p>
 </div>
 </footer>
 </div>

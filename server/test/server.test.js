@@ -159,3 +159,42 @@ test('display names: valid English and Persian names are accepted, invalid ones 
     }
   }
 });
+
+test('players change display name; username, password, role and data stay the same', async () => {
+  const u = 'chg' + Math.random().toString(36).slice(2, 7), pw = 'chg-pass-1';
+  assert.equal((await call('POST', '/api/register', { body: { username: u, password: pw, name: 'قدیمی' } })).status, 200);
+  const tok = (await login(u, pw)).json.token;
+  const before = (await call('GET', '/api/me', { token: tok })).json;
+  assert.equal(before.name, 'قدیمی');
+  assert.equal((await call('POST', '/api/me/name', { body: { name: 'جدید' } })).status, 401, 'needs a session');
+  assert.equal((await call('POST', '/api/me/name', { token: tok, body: { name: 'a' } })).status, 400);
+  const bad = await call('POST', '/api/me/name', { token: tok, body: { name: '<b>x</b>' } });
+  assert.equal(bad.status, 400); assert.match(bad.json.error, /نام نمایشی/);
+  const ok = await call('POST', '/api/me/name', { token: tok, body: { name: '  نام   جدید  ' } });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.json.name, 'نام جدید');
+  assert.equal(ok.json.username, u, 'login username unchanged');
+  assert.equal(ok.json.owner, false); assert.equal(ok.json.admin, false);
+  assert.equal((await call('POST', '/api/me/name', { token: tok, body: { name: 'سریع' } })).status, 429, 'rapid repeat refused');
+  await new Promise(r => setTimeout(r, 3100));
+  const me = (await call('GET', '/api/me', { token: tok })).json;
+  assert.equal(me.name, 'نام جدید');
+  assert.equal((await login(u, pw)).status, 200, 'password unchanged');
+  await stop(); start(); await waitHealth();
+  const after = (await login(u, pw)).json;
+  assert.equal(after.name, 'نام جدید', 'name survives restart');
+  assert.equal(after.username, u);
+});
+
+test('removed admin and deleted document stay removed after a restart (incremental writes)', async () => {
+  const ownerTok = (await login(owner.username, owner.password)).json.token;
+  assert.equal((await call('POST', '/api/admin/add', { token: ownerTok, body: { username: 'gone1', password: 'gone-pass-1', name: 'حذفی' } })).status, 200);
+  assert.equal((await call('PUT', '/api/doc?path=' + encodeURIComponent('matches/del-doc-1'), { token: ownerTok, body: { v: 1 } })).status, 200);
+  assert.equal((await call('POST', '/api/admin/remove', { token: ownerTok, body: { username: 'gone1' } })).status, 200);
+  assert.equal((await call('DELETE', '/api/doc?path=' + encodeURIComponent('matches/del-doc-1'), { token: ownerTok })).status, 200);
+  await stop(); start(); await waitHealth();
+  assert.notEqual((await login('gone1', 'gone-pass-1')).status, 200, 'removed admin cannot log in');
+  const ownerTok2 = (await login(owner.username, owner.password)).json.token;
+  assert.equal((await call('GET', '/api/doc?path=' + encodeURIComponent('matches/del-doc-1'), { token: ownerTok2 })).json.data, null, 'deleted doc stays deleted');
+  assert.equal((await login(owner.username, owner.password)).json.owner, true, 'owner untouched');
+});

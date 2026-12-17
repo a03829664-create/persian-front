@@ -32,37 +32,66 @@ async function openStore() {
     for (const r of sqlite.prepare('SELECT * FROM meta').all()) store.meta[r.key] = r.value;
   }
 }
-// هر تغییر کامل و در یک تراکنش نوشته می‌شود؛ نوشتن‌ها به ترتیب انجام می‌شوند
+// هر تغییر در صف نوشتن قرار می‌گیرد و به ترتیب انجام می‌شود
 let writeChain = Promise.resolve();
 function save() {
   writeChain = writeChain.then(writeAll).catch(e => console.error('خطا در ذخیره‌سازی:', e.message));
   return writeChain;
 }
+// فقط ردیف‌های تغییرکرده نوشته می‌شوند (upsert)؛ هیچ جدولی به‌طور کامل پاک نمی‌شود
+const persisted = { accounts: new Map(), docs: new Map(), meta: new Map() };
+const fingerprint = v => sha(JSON.stringify(v));
+function snapshotPersisted() {
+  for (const [u, a] of Object.entries(store.accounts)) persisted.accounts.set(u, fingerprint(a));
+  for (const [k, v] of Object.entries(store.docs)) persisted.docs.set(k, fingerprint(v));
+  for (const [k, v] of Object.entries(store.meta)) persisted.meta.set(k, fingerprint(v));
+}
+function diffStore() {
+  const next = { accounts: new Map(), docs: new Map(), meta: new Map() };
+  const up = { accounts: [], docs: [], meta: [] }, del = { accounts: [], docs: [], meta: [] };
+  for (const t of ['accounts', 'docs', 'meta']) {
+    for (const [k, v] of Object.entries(store[t])) {
+      const f = fingerprint(v);
+      next[t].set(k, f);
+      if (persisted[t].get(k) !== f) up[t].push([k, v]);
+    }
+    for (const k of persisted[t].keys()) if (!Object.prototype.hasOwnProperty.call(store[t], k)) del[t].push(k);
+  }
+  return { next, up, del };
+}
 async function writeAll() {
-  const acc = Object.entries(store.accounts), docs = Object.entries(store.docs), meta = Object.entries(store.meta);
+  const { next, up, del } = diffStore();
+  const count = ['accounts', 'docs', 'meta'].reduce((n, t) => n + up[t].length + del[t].length, 0);
+  if (!count) return;
   if (pool) {
     const c = await pool.connect();
     try {
       await c.query('BEGIN');
-      await c.query('DELETE FROM accounts; DELETE FROM docs; DELETE FROM meta;');
-      for (const [u, a] of acc) await c.query('INSERT INTO accounts VALUES ($1,$2,$3,$4,$5,$6)', [u, a.salt, a.hash, a.name, !!a.owner, !!a.admin]);
-      for (const [k, v] of docs) await c.query('INSERT INTO docs VALUES ($1,$2)', [k, JSON.stringify(v)]);
-      for (const [k, v] of meta) await c.query('INSERT INTO meta VALUES ($1,$2)', [k, v]);
+      for (const k of del.accounts) await c.query('DELETE FROM accounts WHERE username=$1', [k]);
+      for (const k of del.docs) await c.query('DELETE FROM docs WHERE path=$1', [k]);
+      for (const k of del.meta) await c.query('DELETE FROM meta WHERE key=$1', [k]);
+      for (const [u, a] of up.accounts) await c.query('INSERT INTO accounts (username,salt,hash,name,owner,admin) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (username) DO UPDATE SET salt=EXCLUDED.salt,hash=EXCLUDED.hash,name=EXCLUDED.name,owner=EXCLUDED.owner,admin=EXCLUDED.admin', [u, a.salt, a.hash, a.name, !!a.owner, !!a.admin]);
+      for (const [k, v] of up.docs) await c.query('INSERT INTO docs (path,value) VALUES ($1,$2) ON CONFLICT (path) DO UPDATE SET value=EXCLUDED.value', [k, JSON.stringify(v)]);
+      for (const [k, v] of up.meta) await c.query('INSERT INTO meta (key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value', [k, v]);
       await c.query('COMMIT');
     } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e; } finally { c.release(); }
-    return;
+  } else {
+    sqlite.exec('BEGIN');
+    try {
+      const da = sqlite.prepare('DELETE FROM accounts WHERE username=?'), dd = sqlite.prepare('DELETE FROM docs WHERE path=?'), dm = sqlite.prepare('DELETE FROM meta WHERE key=?');
+      for (const k of del.accounts) da.run(k);
+      for (const k of del.docs) dd.run(k);
+      for (const k of del.meta) dm.run(k);
+      const ia = sqlite.prepare('INSERT OR REPLACE INTO accounts (username, salt, hash, name, owner, admin) VALUES (?,?,?,?,?,?)');
+      for (const [u, a] of up.accounts) ia.run(u, a.salt, a.hash, a.name, a.owner ? 1 : 0, a.admin ? 1 : 0);
+      const id = sqlite.prepare('INSERT OR REPLACE INTO docs (path, value) VALUES (?,?)');
+      for (const [k, v] of up.docs) id.run(k, JSON.stringify(v));
+      const im = sqlite.prepare('INSERT OR REPLACE INTO meta (key, value) VALUES (?,?)');
+      for (const [k, v] of up.meta) im.run(k, v);
+      sqlite.exec('COMMIT');
+    } catch (e) { sqlite.exec('ROLLBACK'); throw e; }
   }
-  sqlite.exec('BEGIN');
-  try {
-    sqlite.exec('DELETE FROM accounts; DELETE FROM docs; DELETE FROM meta;');
-    const ia = sqlite.prepare('INSERT INTO accounts (username, salt, hash, name, owner, admin) VALUES (?,?,?,?,?,?)');
-    for (const [u, a] of acc) ia.run(u, a.salt, a.hash, a.name, a.owner ? 1 : 0, a.admin ? 1 : 0);
-    const id = sqlite.prepare('INSERT INTO docs (path, value) VALUES (?,?)');
-    for (const [k, v] of docs) id.run(k, JSON.stringify(v));
-    const im = sqlite.prepare('INSERT INTO meta (key, value) VALUES (?,?)');
-    for (const [k, v] of meta) im.run(k, v);
-    sqlite.exec('COMMIT');
-  } catch (e) { sqlite.exec('ROLLBACK'); throw e; }
+  for (const t of ['accounts', 'docs', 'meta']) persisted[t] = next[t];
 }
 
 const hashPw = (pw, salt) => crypto.pbkdf2Sync(pw, salt, 120000, 32, 'sha256').toString('hex');
@@ -150,6 +179,7 @@ function send(res, code, obj) {
 const clean = u => String(u || '').toLowerCase().trim();
 // نام نمایشی: ۲ تا ۲۰ کاراکتر (فارسی یا انگلیسی)، عدد، فاصله و _ ؛ فاصله‌های اضافی حذف می‌شوند
 const cleanName = v => String(v || '').replace(/\s+/g, ' ').trim();
+const nameChangedAt = new Map();
 const NAME_RE = /^[\p{L}\p{N}\u200c _]{2,20}$/u;
 const nameError = n => NAME_RE.test(n) ? null : 'نام نمایشی باید ۲ تا ۲۰ کاراکتر باشد و فقط شامل حروف فارسی یا انگلیسی، عدد، فاصله و _ باشد';
 const publicAcc = (u) => { const a = store.accounts[u]; return { username: u, name: a.name, owner: !!a.owner, admin: !!a.admin }; };
@@ -199,6 +229,20 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname === '/api/me') {
       const user = userOf(req); if (!user) return send(res, 401, { error: 'وارد نشده‌ای' });
+      return send(res, 200, publicAcc(user.username));
+    }
+    // تغییر نام نمایشی: فقط نام نمایشی عوض می‌شود؛ نام کاربری، رمز، نقش و داده‌ها دست نمی‌خورند
+    if (url.pathname === '/api/me/name' && req.method === 'POST') {
+      const user = userOf(req); if (!user) return send(res, 401, { error: 'اول وارد شو' });
+      const now = Date.now(), last = nameChangedAt.get(user.username) || 0;
+      if (now - last < 3000) return send(res, 429, { error: 'چند ثانیه صبر کن و دوباره بفرست' });
+      const b = await readBody(req);
+      const name = cleanName(b.name);
+      const err = nameError(name); if (err) return send(res, 400, { error: err });
+      const acc = store.accounts[user.username];
+      if (!acc) return send(res, 404, { error: 'این حساب وجود ندارد' });
+      nameChangedAt.set(user.username, now);
+      if (acc.name !== name) { acc.name = name; await save(); }
       return send(res, 200, publicAcc(user.username));
     }
     if (url.pathname === '/api/logout' && req.method === 'POST') {
@@ -273,6 +317,6 @@ const server = http.createServer(async (req, res) => {
 });
 module.exports = { server };
 if (require.main === module) {
-  openStore().then(() => { bootstrap(); server.listen(PORT, () => console.log('سرور پرشین فرانت روی پورت ' + PORT + ' اجرا شد')); })
+  openStore().then(() => { snapshotPersisted(); bootstrap(); server.listen(PORT, () => console.log('سرور پرشین فرانت روی پورت ' + PORT + ' اجرا شد')); })
     .catch(e => { console.error('راه‌اندازی پایگاه داده ناموفق بود:', e.message); process.exit(1); });
 }
