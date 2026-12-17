@@ -55,7 +55,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۷۴.۰</h1>
+<header><h1>پرشین فرانت ۵.۷۵.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -506,6 +506,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.75.0','۱. منوی بازی به بخش‌های روشن تقسیم شد: بازی، اطلاعات، سیاست و دیپلماسی، حساب و ارتباط و مدیریت (فقط برای مالک)؛ همه‌ی گزینه‌ها همان کارکرد قبلی را دارند؛ ۲. دکمه‌ها در گوشی‌های لمسی ارتفاع حداقل ۴۰ تا ۴۴ پیکسل دارند تا لمس راحت‌تر شود؛ ۳. دکمه‌ی بستن پنل‌ها هنگام اسکرول بالای پنل می‌ماند و آخرین ردیف پنل‌های بلند زیر نوار پایین پنهان نمی‌شود؛ ۴. با باز شدن فرم پیشنهاد و گزارش خطا، منوی باز پشت آن بسته می‌شود؛ ۵. هیچ داده‌ی حساب، مالک، مدیر، ذخیره یا رکوردی تغییر نکرده و منطق بازی و API بدون تغییر مانده است.'],
 ['5.74.0','۱. بازنویسی بخش حساب کاربری: دکمه‌های ورود، ثبت‌نام، ساخت حساب مالک و مدیریت مدیران حالا در همه‌ی حالت‌ها پیام فارسی روشن می‌دهند؛ ۲. اگر سرور در دسترس نباشد یا پاسخ دیر برسد، بعد از مهلت مشخص پیام خطای زمان‌بندی نمایش داده می‌شود و دکمه‌ها دوباره فعال می‌شوند؛ ۳. اگر بررسی وضعیت مالک یا فهرست مدیران با خطا روبه‌رو شود، پیام خطا همراه با دکمه‌ی «تلاش دوباره» نمایش داده می‌شود؛ ۴. دکمه‌ی قدیمی «ادعای مالکیت» دیگر درخواست بی‌فایده‌ای به سرور نمی‌فرستد و به‌جای آن راهنمای فرم راه‌اندازی مالک را نشان می‌دهد؛ ۵. اگر آدرس سرور اشتباه باشد و پاسخ HTML بیاید، پیام مشخص «آدرس سرور اشتباه است» نمایش داده می‌شود و درخواست ثبت‌نام فرستاده نمی‌شود؛ ۶. حساب ناشناس فقط وقتی نام نمایشی می‌خواهد که واقعاً ساخته نشده باشد؛ خطای رمز اشتباه و قفل موقت جدا نشان داده می‌شوند؛ ۷. هیچ تغییری در داده‌ها، حساب مالک، مدیران یا جدول‌های پایگاه داده ایجاد نشده است.'],
 ['5.73.0','۱. بخش حساب کاربری: دکمه‌های ورود، ثبت‌نام، ساخت حساب مالک، افزودن و حذف مدیر، در حین ارسال غیرفعال می‌شوند و بعد از پایان دوباره فعال می‌شوند؛ کلیک‌های تکراری یک درخواست بیشتر نمی‌فرستند.\n۲. پیام‌های روشن: کد اشتباه، کد ناقص، سرور دیر جواب داد (بیش از ۶۰ ثانیه)، و اتصال برقرار نشد.\n۳. در بار اول بیدار شدن سرویس رایگان، پیام «در حال ارسال» تا زمان پاسخ نمایش داده می‌شود.\n۴. تست‌ها: ۱۸ آزمون مرورگری (موبایل و دسکتاپ) روی سرور محلی گذشت.'],
 ['5.72.0','۱. ساخت حساب: اگر نام کاربری جدید بود، پیام روشن‌تری نشان داده می‌شود و کادر «نام نمایشی» خودکار فعال می‌شود.\n۲. نام نمایشی: ۲ تا ۲۰ کاراکتر؛ حروف فارسی یا انگلیسی، عدد، فاصله و _ مجازند. فاصله‌های اضافی حذف می‌شوند و نیم‌فاصله‌ی فارسی پذیرفته می‌شود. قانون در بازی و سرور یکسان است.\n۳. نام کاربری (۳ تا ۱۶ حرف انگلیسی، عدد یا _) و رمز (حداقل ۶ حرف) پیش از ارسال بررسی می‌شوند.\n۴. تست‌ها: ثبت‌نام، ورود، راه‌اندازی مالک و پنل مدیر روی موبایل و دسکتاپ اجرا شد.'],
@@ -590,7 +591,17 @@ function changelog(){pnl('<div class="nat"><b>📜 تغییرات نسخه‌ه�
 function timeOpen(){if(sandbox)return say('حالت آزاد زمان ندارد');
  const d=pnl('<div class="nat"><b>⏱ زمان بازی</b><p style="font-size:12px">'+(isFinite(endTick)?'مدت کل: '+fa(Math.round(endTick/600))+' دقیقه · گذشته: '+fa(Math.floor(tick/600))+' دقیقه':'این بازی زمان ندارد')+'</p><div id="tmo" style="display:flex;flex-wrap:wrap;gap:6px"></div><div id="tmm" style="font-size:12px;margin-top:6px"></div></div>');
  const box=d.querySelector('#tmo');[10,20,40,60,120].forEach(m=>{const b=document.createElement('button');b.textContent=fa(m)+' دقیقه';b.onclick=()=>{if(m*600<=tick)return d.querySelector('#tmm').textContent='این مدت از زمان گذشته کمتر است';endTick=m*600;d.querySelector('#tmm').textContent='زمان روی '+fa(m)+' دقیقه تنظیم شد';hud()};box.append(b)})}
-function openMenu(){const d=pnl('<div class="nat"><b>☰ منو</b><div style="margin-top:6px"><a href="index.html" style="display:inline-block;padding:6px 10px;border:1px solid #2a4a6a;border-radius:8px;color:#e7ecf2;text-decoration:none;margin:0 0 6px">⌂ صفحه‌ی اصلی سایت</a><br><button data-a>🏆 رتبه‌بندی</button> <button data-b>💬 نظرات و گزارش خطا</button> <button data-c>📜 تغییرات نسخه‌ها</button> <button data-e>👤 حساب بازی</button> <button data-f>🇺🇳 سازمان ملل</button> <button id="hst2">📜 تاریخچه و قیمت‌ها</button> <button id="hlp2">❓ راهنما</button> <button id="pol2">🏛️ سیاست داخلی</button> <button id="mis2">🎯 ماموریت‌ها</button> <button id="sav2">💾 ذخیره</button> <button id="lod2">📂 بارگذاری</button> <button id="tim2">⏱ زمان بازی</button>'+(OWNER?' <button data-d>📥 گزارش‌ها (مدیر)</button>':'')+'</div></div>');
+function openMenu(){
+const sec=(t,items)=>'<section class="msec"><h3>'+t+'</h3><div class="mgrid">'+items.join('')+'</div></section>';
+const B=(attr,label)=>'<button '+attr+' class="mi">'+label+'</button>';
+const d=pnl('<div class="nat mnu"><b>☰ منو</b>'+
+'<a class="mhome" href="index.html">⌂ صفحه‌ی اصلی سایت</a>'+
+sec('🎮 بازی',[B('id="sav2"','💾 ذخیره'),B('id="lod2"','📂 بارگذاری'),B('id="tim2"','⏱ زمان بازی'),B('id="mis2"','🎯 ماموریت‌ها')])+
+sec('📊 اطلاعات',[B('data-a','🏆 رتبه‌بندی'),B('id="hst2"','📜 تاریخچه و قیمت‌ها'),B('data-c','📜 تغییرات نسخه‌ها'),B('id="hlp2"','❓ راهنما')])+
+sec('🌍 سیاست و دیپلماسی',[B('id="pol2"','🏛️ سیاست داخلی'),B('data-f','🇺🇳 سازمان ملل')])+
+sec('👤 حساب و ارتباط',[B('data-e','👤 حساب بازی'),B('data-b','💬 نظرات و گزارش خطا')])+
+(OWNER?sec('🛠 مدیریت',[B('data-d','📥 گزارش‌ها (مدیر)')]):'')+
+'</div>');
  d.querySelector('[data-a]').onclick=showRank;d.querySelector('[data-b]').onclick=fbOpen;d.querySelector('[data-c]').onclick=changelog;d.querySelector('[data-e]').onclick=profileOpen;d.querySelector('[data-f]').onclick=unOpen;d.querySelector('#tim2').onclick=timeOpen;if(OWNER)d.querySelector('[data-d]').onclick=reportsOpen}
 function ownUnlocked(){try{return !OWNERPW||sessionStorage.getItem('pf-ownok')===OWNERPW}catch(e){return false}}
 function ownLock(){pnl('<div class="nat"><b>🔒 پنل مدیر</b><p style="font-size:12px">رمز مالکیت را وارد کن.</p><input id="pop" type="password" style="width:70%"> <button id="pou">ورود</button><div id="pom" style="font-size:12px;margin-top:6px"></div></div>');
@@ -704,7 +715,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.74.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.75.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -712,7 +723,7 @@ function diag(){return['نسخه: '+VER,'صفحه: '+innerWidth+'×'+innerHeight
 function outboxAdd(rec){try{const a=JSON.parse(localStorage.getItem('pf-outbox')||'[]');a.push(rec);localStorage.setItem('pf-outbox',JSON.stringify(a))}catch(e){}}
 async function outboxFlush(){if(!DB)return;let a=[];try{a=JSON.parse(localStorage.getItem('pf-outbox')||'[]')}catch(e){}
  const left=[];for(const r of a){if(!await mSet(`feedback/${r.id}`,r))left.push(r)}try{localStorage.setItem('pf-outbox',JSON.stringify(left))}catch(e){}}
-function fbOpen(){if(state==='pick')$('over').hidden=true;
+function fbOpen(){if(state==='pick')$('over').hidden=true;$('dip').hidden=true;
  let d=$('fbp');if(!d){d=document.createElement('div');d.id='fbp';d.className='nat';document.body.append(d)}
  d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:60;max-height:78vh;overflow:auto;background:#0f2138;border:1px solid #2a4a6a;border-radius:12px;padding:12px;box-shadow:0 8px 30px #000a';
  d.hidden=false;
@@ -1370,6 +1381,17 @@ window.addEventListener('pagehide',()=>{if(state==='play'&&!MP)saveGame(AUTOK)})
 .jgGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 .jgCard h3{margin:0 0 8px;color:#ff8a8a}
 .jgCard .acts{display:flex;gap:8px;justify-content:center;margin-top:12px}
+
+/* v5.75 menu & touch */
+.mnu .mhome{display:block;margin:8px 0 2px;padding:10px;border:1px solid #2a4a6a;border-radius:12px;color:var(--ink);text-decoration:none;text-align:center;min-height:44px;box-sizing:border-box;font-weight:600}
+.msec{flex-basis:100%;width:100%;margin-top:10px}
+.msec h3{margin:0 0 6px;font-size:12px;color:var(--dim);font-weight:700}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mi{min-height:44px;width:100%;text-align:start;font-size:13px;padding:8px 10px;white-space:normal;line-height:1.5;box-sizing:border-box}
+#dip{padding-bottom:28px}
+#dip>[data-x]{position:sticky;top:0;z-index:1;display:block;margin-inline-start:auto;min-height:40px;background:#0f2138}
+@media (max-width:340px){.mgrid{grid-template-columns:1fr}}
+@media (pointer:coarse){button{min-height:40px}}
 </style>
 <div class="jgTop"><b id="jgDate"></b><span id="jgStats"></span></div>
 <div class="jgCtl">
