@@ -55,7 +55,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۷۳.۰</h1>
+<header><h1>پرشین فرانت ۵.۷۴.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -506,6 +506,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.74.0','۱. بازنویسی بخش حساب کاربری: دکمه‌های ورود، ثبت‌نام، ساخت حساب مالک و مدیریت مدیران حالا در همه‌ی حالت‌ها پیام فارسی روشن می‌دهند؛ ۲. اگر سرور در دسترس نباشد یا پاسخ دیر برسد، بعد از مهلت مشخص پیام خطای زمان‌بندی نمایش داده می‌شود و دکمه‌ها دوباره فعال می‌شوند؛ ۳. اگر بررسی وضعیت مالک یا فهرست مدیران با خطا روبه‌رو شود، پیام خطا همراه با دکمه‌ی «تلاش دوباره» نمایش داده می‌شود؛ ۴. دکمه‌ی قدیمی «ادعای مالکیت» دیگر درخواست بی‌فایده‌ای به سرور نمی‌فرستد و به‌جای آن راهنمای فرم راه‌اندازی مالک را نشان می‌دهد؛ ۵. اگر آدرس سرور اشتباه باشد و پاسخ HTML بیاید، پیام مشخص «آدرس سرور اشتباه است» نمایش داده می‌شود و درخواست ثبت‌نام فرستاده نمی‌شود؛ ۶. حساب ناشناس فقط وقتی نام نمایشی می‌خواهد که واقعاً ساخته نشده باشد؛ خطای رمز اشتباه و قفل موقت جدا نشان داده می‌شوند؛ ۷. هیچ تغییری در داده‌ها، حساب مالک، مدیران یا جدول‌های پایگاه داده ایجاد نشده است.'],
 ['5.73.0','۱. بخش حساب کاربری: دکمه‌های ورود، ثبت‌نام، ساخت حساب مالک، افزودن و حذف مدیر، در حین ارسال غیرفعال می‌شوند و بعد از پایان دوباره فعال می‌شوند؛ کلیک‌های تکراری یک درخواست بیشتر نمی‌فرستند.\n۲. پیام‌های روشن: کد اشتباه، کد ناقص، سرور دیر جواب داد (بیش از ۶۰ ثانیه)، و اتصال برقرار نشد.\n۳. در بار اول بیدار شدن سرویس رایگان، پیام «در حال ارسال» تا زمان پاسخ نمایش داده می‌شود.\n۴. تست‌ها: ۱۸ آزمون مرورگری (موبایل و دسکتاپ) روی سرور محلی گذشت.'],
 ['5.72.0','۱. ساخت حساب: اگر نام کاربری جدید بود، پیام روشن‌تری نشان داده می‌شود و کادر «نام نمایشی» خودکار فعال می‌شود.\n۲. نام نمایشی: ۲ تا ۲۰ کاراکتر؛ حروف فارسی یا انگلیسی، عدد، فاصله و _ مجازند. فاصله‌های اضافی حذف می‌شوند و نیم‌فاصله‌ی فارسی پذیرفته می‌شود. قانون در بازی و سرور یکسان است.\n۳. نام کاربری (۳ تا ۱۶ حرف انگلیسی، عدد یا _) و رمز (حداقل ۶ حرف) پیش از ارسال بررسی می‌شوند.\n۴. تست‌ها: ثبت‌نام، ورود، راه‌اندازی مالک و پنل مدیر روی موبایل و دسکتاپ اجرا شد.'],
 ['5.71.0','۱. صفحه‌ی سیاه بعد از ۵.۷۰ رفع شد: در فهرست تغییرات یک علامت نقل‌قول جا افتاده بود و کل بازی متوقف می‌شد. حالا همه‌ی بخش‌های بازی بدون خطا اجرا می‌شوند.\n۲. نقشه‌ی استان‌ها: تقسیمات شهرستانی، بخشی و شهرداری‌ها حذف شدند، جایی که استان یا ایالت در همان کشور وجود دارد. (در ۲۸ کشور، از جمله آذربایجان، فقط داده‌ی شهرستانی در منبع هست و همان‌ها باقی مانده‌اند.)\n۳. نام استان‌ها هنگام بزرگ‌نمایی خواناتر شده و برچسب‌ها روی هم نمی‌افتند؛ نام کشورها هنگام بزرگ‌نمایی جای خود را به نام استان‌ها می‌دهد.\n۴. عدد نیروی استان‌های خودی و استان انتخاب‌شده همیشه دیده می‌شود، حتی وقتی نقشه شلوغ است.\n۵. دکمه‌ی صفحه‌ی اصلی به منوی بازی منتقل شد تا روی عنوان بالای صفحه نیفتد.'],
@@ -703,7 +704,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.73.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.74.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -731,16 +732,20 @@ function fbOpen(){if(state==='pick')$('over').hidden=true;
 const pwHash=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(36)+(h1>>>0).toString(36)};
 async function setupBox(){
  const el=$('psetup'),base=SRVBASE();if(!el||!base)return;
- let j={};try{const r=await fetch(base+'/api/owner-status',{cache:'no-store'});j=await r.json()}catch(e){return}
- if(!j.setupOpen)return;
+ const st=await pfFetch(base+'/api/owner-status',{cache:'no-store'});
+ if(!st.ok){
+  el.innerHTML='<div style="margin-top:12px;border-top:1px solid #2a4a6a;padding-top:8px"><b>👑 وضعیت مالک بازی</b><p role="alert" style="font-size:12px;color:#f0b4b4">'+esc(pfMsg(st,'وضعیت مالک بررسی نشد'))+'</p><button id="psr">تلاش دوباره</button></div>';
+  $('psr').onclick=()=>setupBox();
+  return;
+ }
+ if(!st.json||!st.json.setupOpen){el.innerHTML='';return}
  el.innerHTML='<div style="margin-top:12px;border-top:1px solid #2a4a6a;padding-top:8px"><b>👑 راه‌اندازی مالک بازی</b><p style="font-size:12px">کد راه‌اندازی را از لاگ سرور (Render ‹ Logs) کپی کن. با آن یک نام کاربری و رمز تصادفی ساخته می‌شود که فقط یک بار نشان داده می‌شود.</p><input id="psc" dir="ltr" autocomplete="off" placeholder="کد راه‌اندازی" style="width:90%"><div style="margin-top:6px"><button id="psb">ساخت حساب مالک</button></div><div id="psm" role="status" style="font-size:12px;margin-top:6px"></div></div>';
  $('psb').onclick=async()=>{
   const code=$('psc').value.trim(), m=$('psm');
   if(code.length<10)return m.textContent='کد راه‌اندازی را کامل وارد کن';
   const res=await pfReq(base+'/api/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})},$('psb'),'در حال ساخت حساب مالک…');
   if(res.busy)return;
-  if(res.net)return m.textContent=pfNetMsg(res);
-  if(!res.ok)return m.textContent=(res.json&&res.json.error)||'خطا در ساخت حساب مالک (کد '+res.status+')';
+  if(!res.ok)return m.textContent=pfMsg(res,'خطا در ساخت حساب مالک');
   el.innerHTML='<div style="margin-top:12px;border-top:1px solid #2a4a6a;padding-top:8px"><b>✅ حساب مالک ساخته شد</b><p style="font-size:12px">این اطلاعات فقط همین یک بار نشان داده می‌شود. همین حالا یادداشت کن:</p><div dir="ltr" style="font-family:monospace;background:#0b1622;padding:8px;border-radius:6px;user-select:all">نام کاربری: '+esc(res.json.username)+'<br>رمز: '+esc(res.json.password)+'</div><p style="font-size:12px">حالا با همین نام کاربری و رمز از فرم بالا وارد شو.</p></div>';
  };
 }
@@ -751,10 +756,13 @@ async function refreshAccount(){const base=SRVBASE();if(!base||!PF_TOKEN){UID=nu
 async function adminBox(){
  const el=$('padm'),base=SRVBASE();if(!el||!base)return;
  const H={'Content-Type':'application/json',Authorization:'Bearer '+PF_TOKEN};
- let L=[];try{const r=await fetch(base+'/api/admins',{headers:H});if(r.ok)L=await r.json()}catch(e){}
+ el.innerHTML='<b>🛡️ مدیران بازی</b><p style="font-size:12px">در حال بارگذاری فهرست مدیران…</p>';
+ const lst=await pfFetch(base+'/api/admins',{headers:H});
+ if(!lst.ok){el.innerHTML='<b>🛡️ مدیران بازی</b><p role="alert" style="font-size:12px;color:#f0b4b4">'+esc(pfMsg(lst,'فهرست مدیران بارگذاری نشد'))+'</p><button id="adr">تلاش دوباره</button>';$('adr').onclick=()=>adminBox();return}
+ const L=lst.json||[];
  el.innerHTML='<b>🛡️ مدیران بازی</b>'+(L.length?L.map(a=>'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:13px"><span>'+esc(a.name||a.username)+' ('+esc(a.username)+')</span><button data-rm="'+esc(a.username)+'">حذف</button></div>').join(''):'<p style="font-size:12px">هنوز مدیری تعیین نشده است.</p>')+
   '<div style="margin-top:8px"><input id="adu" dir="ltr" maxlength="16" placeholder="نام کاربری مدیر" style="width:90%"></div><div style="margin-top:4px"><input id="adp" type="password" maxlength="60" placeholder="رمز (حداقل ۶ حرف)" style="width:90%"></div><div style="margin-top:4px"><input id="adn" maxlength="20" placeholder="نام نمایشی" style="width:90%"></div><div style="margin-top:6px"><button id="adb">افزودن مدیر</button></div><div id="adm" role="status" style="font-size:12px;margin-top:4px"></div>';
- const act=async(url,body,btn,busy)=>{const res=await pfReq(base+url,{method:'POST',headers:H,body:JSON.stringify(body)},btn,busy);if(res.busy)return;if(res.net)return $('adm').textContent=pfNetMsg(res);if(!res.ok)return $('adm').textContent=(res.json&&res.json.error)||'خطا (کد '+res.status+')';adminBox()};
+ const act=async(url,body,btn,busy)=>{const res=await pfReq(base+url,{method:'POST',headers:H,body:JSON.stringify(body)},btn,busy);if(res.busy)return;if(!res.ok)return $('adm').textContent=pfMsg(res,'خطا در انجام کار');adminBox()};
  el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>act('/api/admin/remove',{username:b.dataset.rm},b,'در حال حذف…'));
  $('adb').onclick=()=>{const u=$('adu').value.trim().toLowerCase(),pw=$('adp').value,n=pfCleanName($('adn').value);if(!/^[a-z0-9_]{3,16}$/.test(u))return $('adm').textContent='نام کاربری مدیر: ۳ تا ۱۶ حرف انگلیسی، عدد یا _';if(pw.length<6)return $('adm').textContent='رمز مدیر حداقل ۶ حرف باشد';const ne=pfNameError(n);if(ne)return $('adm').textContent=ne;act('/api/admin/add',{username:u,password:pw,name:n},$('adb'),'در حال افزودن…')};
 }
@@ -798,27 +806,36 @@ async function claimDB(){const pw=claimPwCheck();if(!pw)return;
 function claimLocal(){const pw=claimPwCheck();if(!pw)return;
  try{if(localStorage.getItem('pf-owner'))return $('pam').textContent='مالکیت قبلاً گرفته شده است';localStorage.setItem('pf-owner',JSON.stringify({u:UNAME,name:pname||UNAME,pw:pwHash(pw)}));location.reload()}catch(e){$('pam').textContent='ذخیره نشد'}}
 async function claimOwner(){if(!HTTPMODE&&DB)return claimDB();if(!HTTPMODE)return claimLocal();
- const base=SRVBASE()||'';const tok=PF_TOKEN;
- try{const r=await fetch(base+'/api/claim',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({code:$('pcc').value.trim()})});const j=await r.json();if(!r.ok)return $('pam').textContent=j.error||'خطا';location.reload()}catch(e){$('pam').textContent='سرور در دسترس نیست'}}
-/* درخواست‌های حساب: زمان‌انتظار ۶۰ ثانیه، پیام در حال ارسال، و جلوگیری از کلیک‌های تکراری */
+ $('pam').textContent='مالک فقط با کد راه‌اندازی یک‌بارمصرف ساخته می‌شود. کادر «راه‌اندازی مالک بازی» را ببین.';
+}
+/* لایه‌ی درخواست حساب: زمان‌انتظار، نگاشت خطا به پیام فارسی، و جلوگیری از ارسال تکراری */
 let PF_BUSY=false;
+async function pfFetch(url,opts){
+ const ac=new AbortController(), ms=window.__pfTimeoutMs||60000, tm=setTimeout(()=>ac.abort(),ms);
+ try{
+  const r=await fetch(url,Object.assign({signal:ac.signal},opts||{}));
+  const j=await r.json().catch(()=>null);
+  return {ok:r.ok,status:r.status,json:j,code:(j&&j.code)||'',net:false};
+ }catch(e){
+  return {net:true,timeout:!!(e&&e.name==='AbortError')};
+ }finally{clearTimeout(tm)}
+}
 async function pfReq(url,opts,btn,busyText){
  if(PF_BUSY)return {busy:true};
  PF_BUSY=true; const old=btn?btn.textContent:'';
  if(btn){btn.disabled=true;btn.textContent=busyText||'در حال ارسال…'}
- const ac=new AbortController(); const tm=setTimeout(()=>ac.abort(),60000);
- try{
-  const r=await fetch(url,Object.assign({signal:ac.signal},opts||{}));
-  const j=await r.json().catch(()=>({}));
-  return {ok:r.ok,status:r.status,json:j};
- }catch(e){
-  return {net:true,timeout:e&&e.name==='AbortError'};
- }finally{
-  clearTimeout(tm); PF_BUSY=false;
-  if(btn){btn.disabled=false;btn.textContent=old}
- }
+ try{return await pfFetch(url,opts)}
+ finally{PF_BUSY=false; if(btn){btn.disabled=false;btn.textContent=old}}
 }
-function pfNetMsg(res){return res.timeout?'سرور دیر جواب داد (بیش از ۶۰ ثانیه). اگر سرویس خواب بوده، چند لحظه صبر کن و دوباره بزن.':'اتصال به سرور برقرار نشد. اینترنت یا آدرس سرور را بررسی کن و دوباره بزن.'}
+/* پیام فارسی برای هر نوع خطا؛ 404 بدون پاسخ JSON یعنی آدرس سرور اشتباه است، نه نبودن حساب */
+function pfMsg(res,fallback){
+ if(res.net)return res.timeout?'سرور دیر جواب داد (بیش از ۶۰ ثانیه). اگر سرویس خواب بوده، چند لحظه صبر کن و دوباره بزن.':'اتصال به سرور برقرار نشد. اینترنت یا آدرس سرور را بررسی کن.';
+ if(res.status===401)return (res.json&&res.json.error)||'نشست تو تمام شده؛ دوباره وارد شو';
+ if(res.status===403)return (res.json&&res.json.error)||'دسترسی نداری';
+ if(res.status===404&&!res.json)return 'آدرس سرور درست نیست یا سرور این بخش را ندارد (خطای ۴۰۴). آدرس سرور در بازی را بررسی کن.';
+ if(res.status>=500)return 'خطای سرور (کد '+res.status+'). چند لحظه بعد دوباره امتحان کن.';
+ return (res.json&&res.json.error)||fallback||('خطا (کد '+res.status+')');
+}
 const PF_NAME_RE=/^[\p{L}\p{N}\u200c _]{2,20}$/u;
 function pfCleanName(v){return String(v||'').replace(/\s+/g,' ').trim()}
 function pfNameError(n){return PF_NAME_RE.test(n)?'':'نام نمایشی باید ۲ تا ۲۰ کاراکتر باشد (حروف فارسی یا انگلیسی، عدد، فاصله و _)'}
@@ -834,15 +851,14 @@ async function authGo(){
  msg.textContent='در حال انجام…';
  let res=await post('login');
  if(res.busy)return;
- if(res.net)return msg.textContent=pfNetMsg(res);
- if(res.status===404){
+ const unknown=res.status===404&&res.json&&res.json.error==='این حساب وجود ندارد';
+ if(unknown){
   const ne=pfNameError(nm);
   if(ne){if($('pan'))$('pan').focus();return msg.textContent='این نام کاربری هنوز ساخته نشده است. در کادر «نام نمایشی» (پایین‌تر) یک نام بنویس و دوباره بزن. '+ne}
   res=await post('register');
   if(res.busy)return;
-  if(res.net)return msg.textContent=pfNetMsg(res);
  }
- if(!res.ok)return msg.textContent=(res.json&&res.json.error)||'خطا در ورود یا ساخت حساب (کد '+res.status+')';
+ if(!res.ok)return msg.textContent=pfMsg(res,'خطا در ورود یا ساخت حساب');
  PF_TOKEN=res.json.token; msg.textContent='ورود انجام شد';
  await refreshAccount(); authPanel(); if($('ownb0'))$('ownb0').hidden=!(OWNER||ADMIN);
 }
