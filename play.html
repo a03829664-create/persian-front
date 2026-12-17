@@ -55,7 +55,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۷۵.۰</h1>
+<header><h1>پرشین فرانت ۵.۷۶.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -506,6 +506,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.76.0','۱. نقشه‌ی جهان‌گشا: اندازه‌ی نام استان‌ها در بزرگ‌نمایی زیاد محدود شد تا روی گوشی‌ها و صفحه‌های بزرگ بیش‌ازحد درشت نشود؛ ۲. آیکون‌های پایتخت و نیروهای ویژه حالا قبل از قرار گرفتن روی نام استان‌ها و آیکون‌های دیگر بررسی می‌شوند و در صورت برخورد، به موقعیت کناری منتقل می‌شوند یا کنار گذاشته می‌شوند؛ ۳. محدوده‌ی نقشه و اندازه‌ی آن بدون کشیدگی حفظ شده است؛ ۴. با باز شدن فرم پیشنهاد، منوی باز پشت آن بسته می‌شود؛ ۵. هیچ‌یک از داده‌های مرزها، مالکیت، کشورها، مکانیک بازی یا حساب‌ها تغییر نکرده‌اند.'],
 ['5.75.0','۱. منوی بازی به بخش‌های روشن تقسیم شد: بازی، اطلاعات، سیاست و دیپلماسی، حساب و ارتباط و مدیریت (فقط برای مالک)؛ همه‌ی گزینه‌ها همان کارکرد قبلی را دارند؛ ۲. دکمه‌ها در گوشی‌های لمسی ارتفاع حداقل ۴۰ تا ۴۴ پیکسل دارند تا لمس راحت‌تر شود؛ ۳. دکمه‌ی بستن پنل‌ها هنگام اسکرول بالای پنل می‌ماند و آخرین ردیف پنل‌های بلند زیر نوار پایین پنهان نمی‌شود؛ ۴. با باز شدن فرم پیشنهاد و گزارش خطا، منوی باز پشت آن بسته می‌شود؛ ۵. هیچ داده‌ی حساب، مالک، مدیر، ذخیره یا رکوردی تغییر نکرده و منطق بازی و API بدون تغییر مانده است.'],
 ['5.74.0','۱. بازنویسی بخش حساب کاربری: دکمه‌های ورود، ثبت‌نام، ساخت حساب مالک و مدیریت مدیران حالا در همه‌ی حالت‌ها پیام فارسی روشن می‌دهند؛ ۲. اگر سرور در دسترس نباشد یا پاسخ دیر برسد، بعد از مهلت مشخص پیام خطای زمان‌بندی نمایش داده می‌شود و دکمه‌ها دوباره فعال می‌شوند؛ ۳. اگر بررسی وضعیت مالک یا فهرست مدیران با خطا روبه‌رو شود، پیام خطا همراه با دکمه‌ی «تلاش دوباره» نمایش داده می‌شود؛ ۴. دکمه‌ی قدیمی «ادعای مالکیت» دیگر درخواست بی‌فایده‌ای به سرور نمی‌فرستد و به‌جای آن راهنمای فرم راه‌اندازی مالک را نشان می‌دهد؛ ۵. اگر آدرس سرور اشتباه باشد و پاسخ HTML بیاید، پیام مشخص «آدرس سرور اشتباه است» نمایش داده می‌شود و درخواست ثبت‌نام فرستاده نمی‌شود؛ ۶. حساب ناشناس فقط وقتی نام نمایشی می‌خواهد که واقعاً ساخته نشده باشد؛ خطای رمز اشتباه و قفل موقت جدا نشان داده می‌شوند؛ ۷. هیچ تغییری در داده‌ها، حساب مالک، مدیران یا جدول‌های پایگاه داده ایجاد نشده است.'],
 ['5.73.0','۱. بخش حساب کاربری: دکمه‌های ورود، ثبت‌نام، ساخت حساب مالک، افزودن و حذف مدیر، در حین ارسال غیرفعال می‌شوند و بعد از پایان دوباره فعال می‌شوند؛ کلیک‌های تکراری یک درخواست بیشتر نمی‌فرستند.\n۲. پیام‌های روشن: کد اشتباه، کد ناقص، سرور دیر جواب داد (بیش از ۶۰ ثانیه)، و اتصال برقرار نشد.\n۳. در بار اول بیدار شدن سرویس رایگان، پیام «در حال ارسال» تا زمان پاسخ نمایش داده می‌شود.\n۴. تست‌ها: ۱۸ آزمون مرورگری (موبایل و دسکتاپ) روی سرور محلی گذشت.'],
@@ -715,7 +716,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.75.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.76.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -2035,7 +2036,7 @@ function drawMap(){
  const cw=cv.width,ch=cv.height,V=VIEW,k=cw/(V.w*SC);
  g.clearRect(0,0,cw,ch);
  g.drawImage(bc,V.x0*SC,V.y0*SC,V.w*SC,V.h*SC,0,0,cw,ch);
- const zoomed=V.w<CW*.6,deep=V.w<CW*.2,fs=zoomed?Math.max(10,Math.round(12*ch/360)):Math.max(8,Math.round(9*ch/360));
+ const zoomed=V.w<CW*.6,deep=V.w<CW*.2,fs=Math.min(30,zoomed?Math.max(10,Math.round(12*ch/360)):Math.max(8,Math.round(9*ch/360)));
  g.font='bold '+fs+'px Vazirmatn,Tahoma,sans-serif';g.textAlign='center';g.textBaseline='middle';
  const placed=[];const fits=(a,b,c,d)=>{for(const r of placed){if(a<r[2]&&c>r[0]&&b<r[3]&&d>r[1])return false}return true};
  const vis=[];
@@ -2059,7 +2060,7 @@ function drawMap(){
    if(zoomed&&BRD[p]){g.beginPath();g.arc(a-fs*.5,y+fs*.5,fs*.22,0,6.3);g.fillStyle='#ff5a5a';g.fill()}
   }
  }
- if(!LITE){if(!zoomed)drawCountryNames(V,k);drawArrows(k,V);drawIcons(k,V)}
+ if(!LITE){if(!zoomed)drawCountryNames(V,k);drawArrows(k,V);drawIcons(k,V,placed)}
 }
 const BSP=new Map();
 function badgeSprite(rc,fs){const key=rc[0]+','+rc[1]+','+rc[2]+'|'+fs;let c=BSP.get(key);if(c)return c;
@@ -2081,9 +2082,12 @@ function drawArrows(k,V){
   g.strokeStyle=col;g.fillStyle=col;g.setLineDash(e.kind==='mis'?[]:[6,4]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
   g.setLineDash([]);g.beginPath();g.arc(x2,y2,cv.width/110,0,6.3);g.fill()}
  g.restore()}
-function drawIcons(k,V){
- const fs=Math.max(10,Math.round(14*(cv.height/360)));g.font=fs+'px sans-serif';g.textAlign='center';g.textBaseline='middle';
- const put=(p,ic)=>{const x=(CX[p]-V.x0*SC)*k,y=(CY[p]-V.y0*SC)*k-fs*1.1;if(x<-20||y<-20||x>cv.width+20||y>cv.height+20)return;g.fillText(ic,x,y)};
+function drawIcons(k,V,placed){
+ const fs=Math.min(28,Math.max(10,Math.round(14*(cv.height/360))));g.font=fs+'px sans-serif';g.textAlign='center';g.textBaseline='middle';
+ const hw=fs*.6;
+ const free=(a,b,c,d)=>!placed.some(r=>a<r[2]&&c>r[0]&&b<r[3]&&d>r[1]);
+ const put=(p,ic)=>{const x=(CX[p]-V.x0*SC)*k,y0=(CY[p]-V.y0*SC)*k;if(x<-20||y0<-20||x>cv.width+20||y0>cv.height+20)return;
+  for(const dy of [-fs*1.1,-fs*2.3,fs*1.2]){const y=y0+dy,a=x-hw,b=y-hw,c=x+hw,d=y+hw;if(free(a,b,c,d)){placed.push([a,b,c,d]);g.fillText(ic,x,y);return}}};
  if(CAPU&&V.w<CW*.6)for(let c=0;c<NC;c++){const p=CAPU[c];if(p!=null&&p>=0&&p<NP)put(p,'🏛️')}
  for(let p=0;p<NP;p++)if(S.own[p]===ME&&S.tr[p]>=S.capB[ORD[ME]]*1.5)put(p,'🏰');
 }
