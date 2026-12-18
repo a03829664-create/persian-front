@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a03829664-create.github.io/persian-front/sitemap.xml

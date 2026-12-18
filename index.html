@@ -4,12 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>پرشین فرانت: بازی استراتژی جهانی با نقشه‌ی واقعی</title>
-<meta name="description" content="بازی استراتژی جهانی در مرورگر با ۲۵۱ کشور و ۴٬۵۹۶ استان واقعی. جنگ از استان‌ها شروع می‌شود.">
+<meta name="description" content="بازی استراتژی جهانی در مرورگر با ۲۵۱ کشور و ۴٬۵۹۶ استان واقعی. جنگ از استان‌ها شروع می‌شود و در نقشه‌ی واقعی جهان گسترش می‌یابد. بدون نصب و رایگان.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://a03829664-create.github.io/persian-front/">
 <meta name="theme-color" content="#0c1826">
 <meta property="og:site_name" content="پرشین فرانت">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
-<meta property="og:image" content="assets/preview.jpg">
+<meta property="og:title" content="پرشین فرانت: بازی استراتژی جهانی">
+<meta property="og:description" content="نقشه‌ی جهان را استان به استان بگیر. بازی در مرورگر، بدون نصب.">
+<meta property="og:url" content="https://a03829664-create.github.io/persian-front/">
+<meta property="og:image" content="https://a03829664-create.github.io/persian-front/assets/preview.jpg">
+<meta property="og:image:alt" content="نقشه‌ی بازی با استان‌های کشورها روی جهان">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"پرشین فرانت","url":"https://a03829664-create.github.io/persian-front/","description":"بازی استراتژی جهانی در مرورگر با نقشه‌ی واقعی کشورها و استان‌ها","genre":"Strategy","gamePlatform":"Web browser","inLanguage":"fa","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
@@ -36,6 +44,19 @@
   .home .facts div:last-child{grid-column:1/-1}
   .home .cta .btn{flex:1 1 100%;justify-content:center}
 }
+
+.home .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.home .gallery figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.home .gallery img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.home .gallery figcaption{padding:10px 14px;color:var(--muted);font-size:.9rem}
+.home .contact-list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.home .contact-list li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;line-height:1.9}
+.home .contact-list a{color:var(--gold)}
+.home a:focus-visible,.home button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+}
 </style>
 </head>
 <body class="home">
@@ -54,19 +75,19 @@
     </div>
   </div>
   <figure class="hero-map" style="margin:0">
-    <img src="assets/preview.jpg" width="1178" height="589" alt="نقشه‌ی بازی با استان‌های کشورها روی جهان">
+    <img src="assets/preview.jpg" width="1178" height="589" fetchpriority="high" alt="نقشه‌ی بازی با استان‌های کشورها روی جهان">
     <figcaption>نمای بازی: نقشه‌ی جهان‌گشا با استان‌های واقعی</figcaption>
   </figure>
 </section>
 
-<div class="facts" aria-label="اعداد بازی">
+<div class="facts rv" aria-label="اعداد بازی">
   <div><b>۲۵۱</b><span>کشور روی نقشه</span></div>
   <div><b>۴٬۵۹۶</b><span>استان واقعی</span></div>
   <div><b>۳</b><span>جای ذخیره‌ی بازی</span></div>
 </div>
 
-<section>
-  <h2>چه چیزی در بازی هست</h2>
+<section id="features" class="rv">
+  <h2>قابلیت‌های بازی</h2>
   <div class="features">
     <article><span class="ico" aria-hidden="true">🗺️</span><h3>نقشه‌ی واقعی</h3><p>مرز کشورها و استان‌ها از داده‌ی Natural Earth است. نام استان‌ها فارسی است، از جمله «استان کردستان».</p></article>
     <article><span class="ico" aria-hidden="true">⚔️</span><h3>جنگ استان به استان</h3><p>برای حمله اول یکی از استان‌های خودت را مبدأ انتخاب کن، بعد به استان هم‌مرز دشمن بزن.</p></article>
@@ -75,21 +96,39 @@
   </div>
 </section>
 
-<section>
-  <h2>آخرین تغییرات</h2>
-  <ol class="timeline" style="padding:0">
-    <li><span class="ver">5.77.0</span><p>حساب کاربری: نمایش درست نام کاربری، نام نمایشی، نقش و وضعیت مالکیت؛ امکان تغییر نام نمایشی؛ بارگذاری فهرست مدیران با زمان‌انتظار و پیام خطا؛ ذخیره‌سازی سریع‌تر سرور.</p></li>
-    <li><span class="ver">5.76.0</span><p>نقشه‌ی جهان‌گشا: محدودیت اندازه‌ی نام استان‌ها در بزرگ‌نمایی و جلوگیری از همپوشانی آیکون‌ها با نام‌ها.</p></li>
-    <li><span class="ver">5.75.0</span><p>منوی بازی به بخش‌های روشن تقسیم شد و دکمه‌ها برای لمس روی گوشی بزرگ‌تر شدند.</p></li>
-    <li><span class="ver">5.74.0</span><p>بخش حساب کاربری پیام‌های فارسی روشن‌تری نشان می‌دهد و درخواست‌های بی‌پاسخ را رها نمی‌کند.</p></li>
-  </ol>
+<section id="gallery" class="rv" aria-labelledby="gal-h">
+  <h2 id="gal-h">نمونه‌ها از بازی</h2>
+  <div class="gallery">
+    <figure>
+      <img src="assets/shot-map.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="نقشه‌ی جهان‌گشا با استان‌های رنگی و نام‌های فارسی">
+      <figcaption>نقشه‌ی جهان‌گشا: استان‌های هر کشور با رنگ مالک‌شان</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/shot-settings.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="پنل تنظیمات و دکمه‌های بازی روی نقشه">
+      <figcaption>پنل تنظیمات و دکمه‌های بازی</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="versions" class="rv" aria-labelledby="ver-h">
+  <h2 id="ver-h">آخرین نسخه‌ها</h2>
+  <ol class="timeline" style="padding:0"><li><span class="ver">5.81.0</span><p>ساخت حساب و ورود سریع‌تر شد: حساب بلافاصله بعد از جواب سرور نشان داده می‌شود و دیگر به درخواست دوم وابسته نیست. وقتی سرور خواب بوده، پیام «سرور در حال بیدار شدن است» نمایش داده می‌شود. منوی «مدیریت» برای مالک و مدیران بلافاصله بعد از ورود ظ…</p></li><li><span class="ver">5.80.0</span><p>بخش «پیام‌های کاربران» به حساب مالک و مدیران اضافه شد: پیام‌ها را فیلتر و جستجو می‌کنی، پاسخ می‌دهی و موردها را حل‌شده علامت می‌زنی. پاسخ‌ها برای کاربر در حساب نشان داده می‌شود. پروفایل عمومی در تنظیمات حساب: آواتار و معرفی کوتاه. اشکال حل …</p></li><li><span class="ver">5.79.0</span><p>دکمه‌ی «ناو جنگی» وقتی ۱۰ ناو دارید دیگر طلا کم نمی‌کند و پیام «حداکثر ۱۰ ناو جنگی دارید» نشان داده می‌شود؛ قبلاً هزینه گرفته می‌شد و ناو اضافه نمی‌شد. در صفحه‌ی نقشه‌ی جهان‌گشا برای گوشی‌ها، ستون ابزارها روی نقشه نمی‌افتد؛ با دکمه‌ی «🧰 ابز…</p></li><li><span class="ver">5.78.0</span><p>نشان پایتخت هر کشور حالا در محل واقعی پایتخت همان کشور روی نقشه‌ی جهان‌گشا قرار می‌گیرد؛ قبلاً بیشتر نشان‌ها در استان‌های اشتباه بودند؛ نقطه‌ی اضافه‌ی کنار نام استان‌ها حذف شد و در بزرگ‌نمایی زیاد، کنار نام هر استان یک نشان 📍 دیده می‌شود؛ ن…</p></li></ol>
   <p class="more"><a href="news.html">همه‌ی تغییرات</a></p>
+</section>
+
+<section id="contact" class="rv" aria-labelledby="con-h">
+  <h2 id="con-h">تماس و گزارش</h2>
+  <ul class="contact-list">
+    <li>🐞 <b>گزارش خطا یا پیشنهاد:</b> داخل بازی، از منوی ☰ گزینه‌ی «💬 نظرات و گزارش خطا» را بزن. پاسخ مدیر در همان بخش دیده می‌شود.</li>
+    <li>🧑‍💻 <b>ثبت مسئله‌ی فنی:</b> <a href="https://github.com/a03829664-create/persian-front/issues" rel="noopener">صفحه‌ی مسائل گیت‌هاب</a></li>
+    <li>❓ <b>سؤال درباره‌ی بازی:</b> <a href="help.html">راهنمای بازی</a> جواب بیشتر سؤال‌های رایج را دارد.</li>
+  </ul>
 </section>
 </main>
 <footer>
 <div class="wrap" style="padding:0">
 <p>© پرشین فرانت. همه‌ی حقوق محفوظ است. کپی، بازنشر، ویرایش یا استفاده‌ی تجاری بدون اجازه‌ی کتبی سازنده ممنوع است.</p>
-<p>داده‌ی نقشه: Natural Earth (مالکیت عمومی). نسخه‌ی بازی: ۵.۷۸.۰</p>
+<p>داده‌ی نقشه: Natural Earth (مالکیت عمومی). نسخه‌ی بازی: ۵.۸۱.۰</p>
 </div>
 </footer>
 </div>
