@@ -55,7 +55,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۷۹.۰</h1>
+<header><h1>پرشین فرانت ۵.۸۰.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -481,7 +481,7 @@ const DBP=(async()=>{try{const c=window.claude;if(c&&c.use){DB=await c.use('db')
   const tok=PF_TOKEN;
   if(tok){const r=await fetch(base+'/api/me',{headers:{Authorization:'Bearer '+tok}});if(r.ok){const j=await r.json();UID=j.username;UNAME=j.username;pname=j.name||pname;OWNER=!!j.owner;ADMIN=!!j.admin;CLAIMABLE=!!j.claimable}}
   if($('ownb0'))$('ownb0').hidden=!(OWNER||ADMIN)}catch(e){}})();
-DBP.then(async()=>{if(!DB)return;if(UID){const pr=await mGet('profiles/'+UID);if(pr){pname=pr.name||pname;UNAME=pr.username||''}}await outboxFlush()});
+DBP.then(async()=>{if(!DB)return;if(UID&&!HTTPMODE){const pr=await mGet('profiles/'+UID);if(pr){pname=pr.name||pname;UNAME=pr.username||''}}await outboxFlush()});
 async function submitScore(share,won){if(!DB||!UID)return;try{const ref=DB.doc('scores/'+UID);const od=(await ref.get()).data()||{};
  await ref.set({name:pname||'ناشناس',share:Math.max(share,+od.share||0),wins:(+od.wins||0)+(won?1:0),games:(+od.games||0)+1,at:Date.now()})}catch(e){}}
 function actCmd(t,i){if(state!=='play')return;issue('act',{t,i,f:$('ratio').value/100})}
@@ -506,6 +506,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.80.0','۱. بخش «پیام‌های کاربران» به حساب مالک و مدیران اضافه شد: پیام‌ها را فیلتر و جستجو می‌کنی، پاسخ می‌دهی و موردها را حل‌شده علامت می‌زنی. ۲. پاسخ‌ها برای کاربر در حساب نشان داده می‌شود. ۳. پروفایل عمومی در تنظیمات حساب: آواتار و معرفی کوتاه. ۴. اشکال حل شد: بارگذاری پروفایل نام نمایشی حساب را خالی نمی‌کرد. ۵. منوی «مدیریت» برای مدیران هم باز است.'],
 ['5.79.0','۱. دکمه‌ی «ناو جنگی» وقتی ۱۰ ناو دارید دیگر طلا کم نمی‌کند و پیام «حداکثر ۱۰ ناو جنگی دارید» نشان داده می‌شود؛ قبلاً هزینه گرفته می‌شد و ناو اضافه نمی‌شد. ۲. در صفحه‌ی نقشه‌ی جهان‌گشا برای گوشی‌ها، ستون ابزارها روی نقشه نمی‌افتد؛ با دکمه‌ی «🧰 ابزارها» باز و بسته می‌شود و بعد از انتخاب هر گزینه خودش بسته می‌شود.'],
 ['5.78.0','۱. نشان پایتخت هر کشور حالا در محل واقعی پایتخت همان کشور روی نقشه‌ی جهان‌گشا قرار می‌گیرد؛ قبلاً بیشتر نشان‌ها در استان‌های اشتباه بودند؛ ۲. نقطه‌ی اضافه‌ی کنار نام استان‌ها حذف شد و در بزرگ‌نمایی زیاد، کنار نام هر استان یک نشان 📍 دیده می‌شود؛ ۳. نشان پایتخت با حاشیه‌ی طلایی از نشان استان‌ها متمایز است و با زوم و جابه‌جایی نقشه همراه مختصات واقعی خودش حرکت می‌کند؛ ۴. خطای دکمه‌های اقتصادی قبل از شروع بازی (وام، مالیات ویژه، کمک بشردوستانه) برطرف شد؛ ۵. مرزها، مالکیت استان‌ها، همسایگی‌ها و قوانین بازی تغییر نکرده‌اند.'],
 ['5.77.0','۱. بخش حساب کاربری: نام کاربری (برای ورود)، نام نمایشی، نقش و وضعیت مالکیت جدا و درست نشان داده می‌شوند؛ دیگر «مدیر» برای همه‌ی حساب‌ها نمایش داده نمی‌شود؛ ۲. بازیکن می‌تواند در بخش حساب، نام نمایشی خود را تغییر دهد؛ نام کاربری، رمز، نقش و داده‌ها عوض نمی‌شوند و تغییر پس از بارگذاری دوباره صفحه هم باقی می‌ماند؛ ۳. وضعیت مالک و فهرست مدیران با زمان‌انتظار ۲۰ ثانیه بارگذاری می‌شوند؛ در صورت خطا پیام فارسی و دکمه‌ی «تلاش دوباره» نشان داده می‌شود؛ ۴. سرور در هر ذخیره‌سازی دیگر جدول‌ها را پاک و دوباره نمی‌نویسد؛ فقط ردیف‌های تغییرکرده ذخیره می‌شوند و حذف‌ها فقط برای همان رکورد انجام می‌شود؛ ۵. اعلام نام نمایشی تکراری و درخواست‌های پشت‌سرهم در سرور محدود شده‌اند؛ ۶. هیچ حساب، رمز، مالک، مدیر، ذخیره یا رکوردی حذف یا بازنشانی نشده است.'],
@@ -604,23 +605,122 @@ sec('🎮 بازی',[B('id="sav2"','💾 ذخیره'),B('id="lod2"','📂 بار
 sec('📊 اطلاعات',[B('data-a','🏆 رتبه‌بندی'),B('id="hst2"','📜 تاریخچه و قیمت‌ها'),B('data-c','📜 تغییرات نسخه‌ها'),B('id="hlp2"','❓ راهنما')])+
 sec('🌍 سیاست و دیپلماسی',[B('id="pol2"','🏛️ سیاست داخلی'),B('data-f','🇺🇳 سازمان ملل')])+
 sec('👤 حساب و ارتباط',[B('data-e','👤 حساب بازی'),B('data-b','💬 نظرات و گزارش خطا')])+
-(OWNER?sec('🛠 مدیریت',[B('data-d','📥 گزارش‌ها (مدیر)')]):'')+
+((OWNER||ADMIN)?sec('🛠 مدیریت',[B('data-d','📥 پیام‌های کاربران')]):'')+
 '</div>');
- d.querySelector('[data-a]').onclick=showRank;d.querySelector('[data-b]').onclick=fbOpen;d.querySelector('[data-c]').onclick=changelog;d.querySelector('[data-e]').onclick=profileOpen;d.querySelector('[data-f]').onclick=unOpen;d.querySelector('#tim2').onclick=timeOpen;if(OWNER)d.querySelector('[data-d]').onclick=reportsOpen}
+ d.querySelector('[data-a]').onclick=showRank;d.querySelector('[data-b]').onclick=fbOpen;d.querySelector('[data-c]').onclick=changelog;d.querySelector('[data-e]').onclick=profileOpen;d.querySelector('[data-f]').onclick=unOpen;d.querySelector('#tim2').onclick=timeOpen;if(OWNER||ADMIN)d.querySelector('[data-d]').onclick=reportsOpen}
 function ownUnlocked(){try{return !OWNERPW||sessionStorage.getItem('pf-ownok')===OWNERPW}catch(e){return false}}
 function ownLock(){pnl('<div class="nat"><b>🔒 پنل مدیر</b><p style="font-size:12px">رمز مالکیت را وارد کن.</p><input id="pop" type="password" style="width:70%"> <button id="pou">ورود</button><div id="pom" style="font-size:12px;margin-top:6px"></div></div>');
  $('pou').onclick=()=>{if(pwHash($('pop').value)===OWNERPW){try{sessionStorage.setItem('pf-ownok',OWNERPW)}catch(e){}reportsOpen()}else $('pom').textContent='رمز درست نیست'}}
-async function reportsOpen(){if(!OWNER)return;if(!ownUnlocked())return ownLock();const d=pnl('<div class="nat"><b>📥 گزارش‌ها و نظرات</b><div id="rp" style="margin-top:6px">در حال بارگذاری…</div></div>');
- const rows=(await mList('feedback')).sort((a,b)=>(b.at||0)-(a.at||0));const box=$('rp');box.textContent='';
- const un=(await mList('unposts')).length;const sm=document.createElement('div');sm.style.fontSize='12px';sm.textContent='تعداد گزارش‌ها: '+rows.length+' | نظرات سازمان ملل: '+un;box.append(sm);
- if(!rows.length){box.textContent='هنوز گزارشی نیامده';box.append(sm);return}
- for(const r of rows){const c=document.createElement('div');c.className='nat';c.style.cssText='margin:8px 0';
-  const h=document.createElement('div');h.textContent=`[${r.kind||''}] ${r.name||'ناشناس'} — ${new Date(r.at||0).toLocaleString('fa-IR')}`;
-  const t=document.createElement('div');t.textContent=r.text||'';
-  const ta=document.createElement('textarea');ta.rows=2;ta.style.width='100%';ta.value=r.reply||'';
-  const btn=document.createElement('button');btn.textContent='ذخیره‌ی پاسخ';
-  btn.onclick=async()=>{const ok=await mSet(`feedback/${r.id}`,{...r,reply:ta.value.trim(),replyAt:Date.now()});btn.textContent=ok?'ذخیره شد ✓':'خطا، دوباره بزن'};
-  c.append(h,t,ta,btn);box.append(c)}}
+const mListE=async path=>{try{return{ok:true,rows:(await DB.collection(path).get()).docs.map(d=>d.data()||{})}}catch(e){return{ok:false,rows:[]}}};
+const AVATARS=['🦁','🦅','🐎','🌙','⚔️','🛡️','🌊','🔥','🏛️','🌹','🧭','🐉'];
+let PROF=null;
+async function loadProfile(){PROF=(UID&&HTTPMODE)?await mGet('profiles/'+UID):null;return PROF}
+function profileBox(){
+ const el=$('pprof');if(!el||!UID)return;
+ el.textContent='';
+ const t=document.createElement('b');t.textContent='🖼️ پروفایل عمومی';
+ const p=document.createElement('p');p.style.fontSize='12px';p.textContent='آواتار و معرفی‌ات برای بازیکن‌های دیگر دیده می‌شود. نام کاربری و نام نمایشی همان‌هایی است که بالاتر تنظیم کرده‌ای.';
+ el.append(t,p);
+ let sel=(PROF&&PROF.avatar)||'';
+ const grid=document.createElement('div');grid.style.cssText='display:flex;flex-wrap:wrap;gap:4px';
+ const paintSel=()=>[...grid.children].forEach(x=>{const on=x.dataset.a===sel;x.setAttribute('aria-pressed',on?'true':'false');x.style.borderColor=on?'#f2b134':''});
+ for(const a of AVATARS){const b=document.createElement('button');b.textContent=a;b.dataset.a=a;b.style.minWidth='44px';b.onclick=()=>{sel=sel===a?'':a;paintSel()};grid.append(b)}
+ el.append(grid);paintSel();
+ const ta=document.createElement('textarea');ta.rows=3;ta.maxLength=160;ta.style.cssText='width:100%;margin-top:6px;box-sizing:border-box';ta.placeholder='چند کلمه درباره‌ی خودت (حداکثر ۱۶۰ حرف)';ta.value=(PROF&&PROF.bio)||'';
+ const msg=document.createElement('div');msg.setAttribute('role','status');msg.style.cssText='font-size:12px;margin-top:4px;min-height:16px';
+ const btn=document.createElement('button');btn.textContent='ذخیره‌ی پروفایل';btn.style.marginTop='6px';
+ btn.onclick=async()=>{
+  if(btn.dataset.busy)return;
+  const bio=ta.value.trim();
+  if(bio.length>160)return msg.textContent='معرفی بیشتر از ۱۶۰ حرف است';
+  btn.dataset.busy='1';btn.textContent='در حال ذخیره…';
+  const rec={uid:UID,avatar:sel,bio,at:Date.now()};
+  const ok=await mSet('profiles/'+UID,rec);
+  delete btn.dataset.busy;btn.textContent='ذخیره‌ی پروفایل';
+  if(ok){PROF=rec;msg.textContent='پروفایل ذخیره شد ✓'}else msg.textContent='ذخیره نشد؛ دوباره امتحان کن';
+ };
+ el.append(ta,btn,msg);
+}
+function myRepliesBox(){
+ const el=$('pmyr');if(!el||!UID)return;
+ el.textContent='در حال بارگذاری پیام‌ها…';
+ mListE('feedback').then(r=>{
+  if(!$('pmyr'))return;
+  el.textContent='';
+  const h=document.createElement('b');h.textContent='📬 پیام‌های من و پاسخ‌ها';el.append(h);
+  if(!r.ok){const e=document.createElement('p');e.setAttribute('role','alert');e.style.cssText='font-size:12px;color:#f0b4b4';e.textContent='پیام‌ها بارگذاری نشد';el.append(e);return}
+  const mine=r.rows.filter(x=>x.uid===UID).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,20);
+  if(!mine.length){const e=document.createElement('p');e.style.fontSize='12px';e.textContent='هنوز پیامی نفرستاده‌ای';el.append(e);return}
+  for(const x of mine){
+   const c=document.createElement('div');c.style.cssText='font-size:12px;margin:6px 0;line-height:1.7';
+   const a=document.createElement('div');a.textContent='• '+(x.text||'').slice(0,160);
+   const s=document.createElement('div');s.style.color='#8fb3ae';
+   s.textContent=x.status==='done'?'✅ حل شد':x.reply?'↩ پاسخ داده شد':'⏳ در انتظار پاسخ';
+   c.append(a,s);
+   if(x.reply){const rp=document.createElement('div');rp.style.cssText='margin-top:2px;color:#f2b134;white-space:pre-wrap';rp.textContent='↩ پاسخ: '+x.reply;c.append(rp)}
+   el.append(c);
+  }
+ });
+}
+function fbStatus(r){return r.status==='done'?'done':(r.reply?'replied':'open')}
+const FBS={open:'⏳ بدون پاسخ',replied:'↩ پاسخ داده شده',done:'✅ حل شد'};
+function fbCard(r,onSaved){
+ const c=document.createElement('div');c.style.cssText='border:1px solid #2a4a6a;border-radius:10px;padding:8px;margin:8px 0';
+ const h=document.createElement('div');h.style.cssText='font-size:12px;color:#8fb3ae';
+ h.textContent='['+(r.kind||'')+'] '+(r.name||'ناشناس')+(r.username?' ('+r.username+')':'')+' — '+new Date(r.at||0).toLocaleString('fa-IR')+' — '+FBS[fbStatus(r)];
+ const t=document.createElement('div');t.style.cssText='font-size:13px;margin:4px 0;white-space:pre-wrap';t.textContent=r.text||'';
+ const ta=document.createElement('textarea');ta.rows=2;ta.maxLength=1000;ta.style.cssText='width:100%;box-sizing:border-box';ta.placeholder='پاسخ به کاربر (حداکثر ۱۰۰۰ حرف)';ta.value=r.reply||'';
+ const msg=document.createElement('div');msg.setAttribute('role','status');msg.style.cssText='font-size:12px;min-height:16px';
+ const bR=document.createElement('button');bR.textContent='ذخیره‌ی پاسخ';
+ const bD=document.createElement('button');bD.textContent=r.status==='done'?'باز کردن دوباره':'علامت حل شده';
+ const run=async(btn,nr)=>{
+  if(btn.dataset.busy)return;
+  btn.dataset.busy='1';const old=btn.textContent;btn.textContent='در حال ذخیره…';
+  const ok=await mSet('feedback/'+r.id,nr);
+  delete btn.dataset.busy;btn.textContent=old;
+  if(ok){onSaved(nr,'ذخیره شد ✓')}else msg.textContent='ذخیره نشد؛ دوباره امتحان کن';
+ };
+ bR.onclick=()=>{const reply=ta.value.trim();if(!reply)return msg.textContent='پاسخ خالی است';run(bR,{...r,reply,replyAt:Date.now(),repliedBy:UNAME||UID,status:'replied'})};
+ bD.onclick=()=>{if(r.status==='done')run(bD,{...r,status:r.reply?'replied':'open'});else run(bD,{...r,status:'done'})};
+ const row=document.createElement('div');row.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-top:6px';
+ row.append(bR,bD);
+ c.append(h,t,ta,row,msg);
+ return c;
+}
+function staffInbox(box){
+ if(!box)return;
+ box.textContent='';
+ const head=document.createElement('b');head.textContent='📥 پیام‌های کاربران';
+ const bar=document.createElement('div');bar.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:6px 0';
+ const f=document.createElement('select');
+ [['all','همه'],['open','بدون پاسخ'],['replied','پاسخ داده شده'],['done','حل شده']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;f.append(o)});
+ const q=document.createElement('input');q.placeholder='جستجو در متن و نام';q.style.cssText='flex:1;min-width:120px';
+ const rf=document.createElement('button');rf.textContent='به‌روزرسانی';
+ bar.append(f,q,rf);
+ const sum=document.createElement('div');sum.style.fontSize='12px';
+ const note=document.createElement('div');note.setAttribute('role','status');note.style.cssText='font-size:12px;min-height:16px;color:#f2b134';
+ const list=document.createElement('div');
+ box.append(head,bar,sum,note,list);
+ let ROWS=[];
+ const paint=()=>{
+  const fv=f.value,qq=q.value.trim().toLowerCase();
+  const cnt={open:0,replied:0,done:0};ROWS.forEach(r=>cnt[fbStatus(r)]++);
+  sum.textContent='کل: '+fa(ROWS.length)+' | بدون پاسخ: '+fa(cnt.open)+' | پاسخ داده شده: '+fa(cnt.replied)+' | حل شده: '+fa(cnt.done);
+  const rows=ROWS.filter(r=>(fv==='all'||fbStatus(r)===fv)&&(!qq||[r.text,r.name,r.username,r.uid,r.kind].join(' ').toLowerCase().includes(qq)));
+  list.textContent='';
+  if(!rows.length){list.textContent='موردی پیدا نشد';return}
+  rows.slice(0,40).forEach(r=>list.append(fbCard(r,(nr,txt)=>{const i=ROWS.findIndex(x=>x.id===nr.id);if(i>=0)ROWS[i]=nr;note.textContent=txt||'';paint()})));
+ };
+ const load=async()=>{
+  list.textContent='در حال بارگذاری…';
+  const r=await mListE('feedback');
+  if(!r.ok){list.textContent='';const e=document.createElement('p');e.setAttribute('role','alert');e.style.cssText='font-size:12px;color:#f0b4b4';e.textContent='فهرست پیام‌ها بارگذاری نشد؛ دوباره تلاش کن';list.append(e);return}
+  ROWS=r.rows.sort((a,b)=>(b.at||0)-(a.at||0));paint();
+ };
+ f.onchange=paint;q.oninput=paint;rf.onclick=load;
+ load();
+}
+async function reportsOpen(){if(!(OWNER||ADMIN))return;if(OWNERPW&&!ownUnlocked())return ownLock();pnl('<div class="nat"><div id="rpbox"></div></div>');staffInbox($('rpbox'))}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const mGet=async path=>{try{return(await DB.doc(path).get()).data()||null}catch(e){return null}};
 const mSet=async(path,data)=>{try{await DB.doc(path).set(data);return true}catch(e){return false}};
@@ -719,7 +819,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.79.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.80.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -787,9 +887,9 @@ function authPanel(){if(state==='pick')$('over').hidden=true;
  let h='<div class="nat"><b>👤 حساب بازی</b>';
  if(UID){
   const role=OWNER?'مالک بازی':ADMIN?'مدیر بازی':'بازیکن';
-  h+='<div style="font-size:12px;line-height:1.9"><div>نام کاربری (برای ورود): <b dir="ltr">'+esc(UID)+'</b></div><div>نام نمایشی: <b>'+esc(UNAME||UID)+'</b></div><div>نقش: <b>'+role+'</b></div>'+(HTTPMODE?'<div>وضعیت مالکیت: <b id="pown">'+ownerText()+'</b></div>':'<div>مالک بازی: <b>'+(OWNERUID?esc(OWNERNAME||'ثبت شده'):'هنوز گرفته نشده')+'</b></div>')+'</div>'+(ACCOUNT_ERR?'<p role="alert" style="font-size:12px;color:#f0b4b4">'+esc(ACCOUNT_ERR)+'</p>':'')+
+  h+='<div style="font-size:12px;line-height:1.9"><div>نام کاربری (برای ورود): <b dir="ltr">'+esc(UID)+'</b></div><div>نام نمایشی: <b>'+esc(UNAME||UID)+'</b></div><div>نقش: <b>'+role+'</b></div>'+(HTTPMODE?'<div>وضعیت مالکیت: <b id="pown">'+ownerText()+'</b></div>':'<div>مالک بازی: <b>'+(OWNERUID?esc(OWNERNAME||'ثبت شده'):'هنوز گرفته نشده')+'</b></div>')+'</div>'+(HTTPMODE&&UID?'<div id="pprof" style="margin-top:8px;border-top:1px solid #2a4a6a;padding-top:8px"></div><div id="pmyr" style="margin-top:8px;border-top:1px solid #2a4a6a;padding-top:8px"></div>':'')+(ACCOUNT_ERR?'<p role="alert" style="font-size:12px;color:#f0b4b4">'+esc(ACCOUNT_ERR)+'</p>':'')+
    (HTTPMODE?'<div style="margin-top:8px;border-top:1px solid #2a4a6a;padding-top:8px"><b>✏️ تغییر نام نمایشی</b><p style="font-size:12px">نام کاربری و رمز تغییر نمی‌کند.</p><input id="pdn" maxlength="20" value="'+esc(UNAME||'')+'" style="width:90%"><div style="margin-top:6px"><button id="pdb">ذخیره نام نمایشی</button></div><div id="pdm" role="status" style="font-size:12px;margin-top:4px"></div></div>':'')+
-   '<div><button id="plo">خروج از حساب</button></div>';
+   '<div><button id="plo">خروج از حساب</button></div>'+(HTTPMODE&&(OWNER||ADMIN)?'<div id="pstaff" style="margin-top:10px;border-top:1px solid #2a4a6a;padding-top:8px"></div>':'');
   if(!OWNERUID&&!HTTPMODE)h+='<div style="margin-top:10px;border-top:1px solid #2a4a6a;padding-top:8px"><b>👑 گرفتن مالکیت بازی</b><p style="font-size:12px">اولین نفری که مالکیت را بگیرد مالک می‌شود و این بخش برای همه بسته می‌شود. یک رمز برای پنل مدیر بگذار.</p>'+
    (HTTPMODE?'<input id="pcc" dir="ltr" placeholder="کد مالکیت" style="width:60%"> ':'<input id="pcp" type="password" placeholder="رمز (حداقل ۶ حرف)" style="width:90%"><input id="pcp2" type="password" placeholder="تکرار رمز" style="width:90%;margin-top:4px"> ')+
    '<div style="margin-top:6px"><button id="pcb">گرفتن مالکیت</button></div></div>';
@@ -805,6 +905,8 @@ function authPanel(){if(state==='pick')$('over').hidden=true;
  if(OWNER&&HTTPMODE)h+='<div id="padm" style="margin-top:10px;border-top:1px solid #2a4a6a;padding-top:8px"></div>';
  h+='<div id="pam" style="font-size:12px;margin-top:6px"></div></div>';
  pnl(h);
+ if(UID&&HTTPMODE){loadProfile().then(profileBox);myRepliesBox()}
+ if((OWNER||ADMIN)&&HTTPMODE)staffInbox($('pstaff'));
  if(UID&&HTTPMODE)checkOwnerState();
  if(UID&&HTTPMODE&&$('pdb'))$('pdb').onclick=saveDisplayName;
  if(OWNER&&HTTPMODE)adminBox();

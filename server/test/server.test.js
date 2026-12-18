@@ -198,3 +198,34 @@ test('removed admin and deleted document stay removed after a restart (increment
   assert.equal((await call('GET', '/api/doc?path=' + encodeURIComponent('matches/del-doc-1'), { token: ownerTok2 })).json.data, null, 'deleted doc stays deleted');
   assert.equal((await login(owner.username, owner.password)).json.owner, true, 'owner untouched');
 });
+
+test('inbox: owner sees every message and can reply; players see only their own and cannot reply', async () => {
+  const ownerTok = (await login(owner.username, owner.password)).json.token;
+  const a = await call('POST', '/api/register', { body: { username: 'inboxp1', password: 'inbox-pass-1', name: 'نامه‌نگار' } });
+  const b = await call('POST', '/api/register', { body: { username: 'inboxp2', password: 'inbox-pass-2', name: 'دیگری' } });
+  assert.equal(a.status, 200); assert.equal(b.status, 200);
+  assert.equal((await call('PUT', '/api/doc?path=feedback/in-a1', { token: a.json.token, body: { id: 'in-a1', uid: 'inboxp1', text: 'پیام اول', at: 1 } })).status, 200);
+  assert.equal((await call('PUT', '/api/doc?path=feedback/in-b1', { token: b.json.token, body: { id: 'in-b1', uid: 'inboxp2', text: 'پیام دوم', at: 2 } })).status, 200);
+
+  const all = await call('GET', '/api/list?path=feedback', { token: ownerTok });
+  assert.ok(all.json.some(r => r.id === 'in-a1') && all.json.some(r => r.id === 'in-b1'), 'owner sees all messages');
+  const mine = await call('GET', '/api/list?path=feedback', { token: a.json.token });
+  assert.deepEqual(mine.json.map(r => r.id), ['in-a1'], 'player sees only own message');
+
+  // a player cannot edit an existing message, not even their own, to add a reply
+  assert.equal((await call('PUT', '/api/doc?path=feedback/in-a1', { token: a.json.token, body: { id: 'in-a1', uid: 'inboxp1', text: 'پیام اول', reply: 'خودم جواب دادم' } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc?path=feedback/in-a1', { token: b.json.token, body: { id: 'in-a1', uid: 'inboxp1', text: 'x', reply: 'y' } })).status, 403);
+
+  // the owner replies; the player sees the reply
+  const rep = await call('PUT', '/api/doc?path=feedback/in-a1', { token: ownerTok, body: { id: 'in-a1', uid: 'inboxp1', text: 'پیام اول', reply: 'ممنون', status: 'replied', at: 1 } });
+  assert.equal(rep.status, 200);
+  const after = await call('GET', '/api/list?path=feedback', { token: a.json.token });
+  assert.equal(after.json[0].reply, 'ممنون');
+
+  // profiles: anyone signed in can read; only the owner of the profile can write it
+  assert.equal((await call('PUT', '/api/doc?path=profiles/inboxp1', { token: a.json.token, body: { uid: 'inboxp1', avatar: '🦁', bio: 'سلام' } })).status, 200);
+  assert.equal((await call('PUT', '/api/doc?path=profiles/inboxp1', { token: b.json.token, body: { uid: 'inboxp1', bio: 'دستکاری' } })).status, 403);
+  const pr = await call('GET', '/api/doc?path=profiles/inboxp1');
+  assert.equal(pr.json.data.bio, 'سلام');
+  assert.equal(pr.status, 200);
+});
