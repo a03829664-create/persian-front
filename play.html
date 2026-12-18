@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- © پرشین فرانت — همه‌ی حقوق محفوظ است. کپی، بازنشر، ویرایش یا استفاده‌ی تجاری از این بازی بدون اجازه‌ی کتبی سازنده ممنوع است. داده‌ی نقشه: Natural Earth (مالکیت عمومی). -->
-<html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="pf-boot" role="status" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1622;color:#e0b25c;font:700 18px Vazirmatn,Tahoma,sans-serif;z-index:2147483646">در حال آماده‌سازی نقشه…</div>
+<html lang="fa" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050b16"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="pf-boot" role="status" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1622;color:#e0b25c;font:700 18px Vazirmatn,Tahoma,sans-serif;z-index:2147483646">در حال آماده‌سازی نقشه…</div>
 <title>پرشین فرانت</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;900&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -16,7 +16,9 @@ h1{font-size:17px;font-weight:900;margin:0;color:var(--turq)}
 #wrap{flex:1;position:relative;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 button{font:600 12px Vazirmatn,Tahoma,sans-serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button,a,select,input[type=range],summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 button[aria-pressed=true]{background:var(--turq);border-color:var(--turq);color:#05201d}
 button small{display:block;font-weight:400;font-size:10px;opacity:.8}
 #send{display:flex;gap:8px;align-items:center;width:100%;font-size:12px}#send input{flex:1;accent-color:var(--turq)}
@@ -55,11 +57,11 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۸۱.۰</h1>
+<header><h1>پرشین فرانت ۵.۸۲.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
-<div id="wrap"><canvas id="gl"></canvas><canvas id="c" aria-label="کره‌ی زمین"></canvas><div id="msg"></div><div id="feed"></div><div id="side"></div><div id="ring" hidden></div><div id="dip" hidden></div><div id="board" hidden></div>
+<div id="wrap"><canvas id="gl"></canvas><canvas id="c" role="img" aria-label="کره‌ی زمین"></canvas><div id="msg" role="status" aria-live="polite"></div><div id="feed" aria-live="polite"></div><div id="side"></div><div id="ring" hidden></div><div id="dip" hidden></div><div id="board" hidden></div>
 <div class="zoom"><button id="zin" aria-label="بزرگ‌نمایی">＋</button><button id="zout" aria-label="کوچک‌نمایی">－</button><button id="home">خاک من</button></div><div id="over"></div></div>
 <footer><div id="send"><button type="button" id="togT" aria-expanded="true">🧰 ابزارها ▾</button>اعزام نیرو <input id="ratio" type="range" min="5" max="100" value="35"><b id="rv">۳۵٪</b></div><div id="tools"></div></footer>
 </div>
@@ -506,6 +508,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.82.0','۱. دسترسی‌پذیری بهتر شد: دکمه‌های بدون متن (فلش‌های جابجایی و بستن پنل) برچسب خوانا گرفتند و پیام‌های بازی برای صفحه‌خوان‌ها زنده اعلام می‌شوند.\n۲. فیلدهای حساب (نام کاربری، رمز، نام نمایشی) حالا با مرورگر و مدیر رمز هماهنگ‌اند و نام کاربری بدون غلط‌گیر نشان داده می‌شود.\n۳. افکت‌های حرکتی برای کسانی که حرکت کم می‌خواهند خاموش می‌شوند و کشیدن انگشت روی دکمه‌ها روان‌تر شد.\n۴. کادر فوکوس صفحه‌کلید روی همه‌ی کنترل‌ها (لینک، لیست، متن) یکدست شد. منطق بازی تغییری نکرده است.'],
 ['5.81.0','۱. ساخت حساب و ورود سریع‌تر شد: حساب بلافاصله بعد از جواب سرور نشان داده می‌شود و دیگر به درخواست دوم وابسته نیست. ۲. وقتی سرور خواب بوده، پیام «سرور در حال بیدار شدن است» نمایش داده می‌شود. ۳. منوی «مدیریت» برای مالک و مدیران بلافاصله بعد از ورود ظاهر می‌شود. ۴. نام کاربری بعد از خروج یا بارگذاری دوباره پر می‌شود (رمز ذخیره نمی‌شود).'],
 ['5.80.0','۱. بخش «پیام‌های کاربران» به حساب مالک و مدیران اضافه شد: پیام‌ها را فیلتر و جستجو می‌کنی، پاسخ می‌دهی و موردها را حل‌شده علامت می‌زنی. ۲. پاسخ‌ها برای کاربر در حساب نشان داده می‌شود. ۳. پروفایل عمومی در تنظیمات حساب: آواتار و معرفی کوتاه. ۴. اشکال حل شد: بارگذاری پروفایل نام نمایشی حساب را خالی نمی‌کرد. ۵. منوی «مدیریت» برای مدیران هم باز است.'],
 ['5.79.0','۱. دکمه‌ی «ناو جنگی» وقتی ۱۰ ناو دارید دیگر طلا کم نمی‌کند و پیام «حداکثر ۱۰ ناو جنگی دارید» نشان داده می‌شود؛ قبلاً هزینه گرفته می‌شد و ناو اضافه نمی‌شد. ۲. در صفحه‌ی نقشه‌ی جهان‌گشا برای گوشی‌ها، ستون ابزارها روی نقشه نمی‌افتد؛ با دکمه‌ی «🧰 ابزارها» باز و بسته می‌شود و بعد از انتخاب هر گزینه خودش بسته می‌شود.'],
@@ -747,7 +750,7 @@ async function mpLobby(){
  d.innerHTML=`<b>🌐 بازی چندنفره با دوستان</b>
  <p style="font-size:12px">هر بازیکن باید وارد حساب Claude باشد و این صفحه را از منوی Share در اختیارش داشته باشد.</p>
  <button id="lc">🆕 ساخت بازی (میزبان)</button>
- <div style="margin-top:6px">کد بازی: <input id="lcode" maxlength="6" inputmode="numeric" style="width:90px"> <button id="lj">پیوستن</button></div>
+ <div style="margin-top:6px">کد بازی: <input id="lcode" autocomplete="off" maxlength="6" inputmode="numeric" style="width:90px"> <button id="lj">پیوستن</button></div>
  <div id="lh" hidden style="margin-top:8px">نقشه: <select id="lmap">${opts}</select> مدت: <select id="lmins"><option value="10">۱۰ دقیقه</option><option value="20" selected>۲۰ دقیقه</option><option value="40">۴۰ دقیقه</option><option value="120">۱۲۰ دقیقه</option></select> حالت: <select id="lmode"><option value="territory">کسب زمین</option><option value="royale">آخرین کشور</option><option value="variety">تنوع (شیوه‌ی تصرف متفاوت)</option></select></div>
  <div id="lst" style="margin-top:8px;font-size:13px"></div>
  <div style="margin-top:8px"><button id="ls" hidden>▶️ شروع بازی</button> <button id="lx">بستن</button></div>`;
@@ -820,7 +823,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.81.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.82.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -880,7 +883,7 @@ async function adminBox(){
  if(!lst.ok){el.innerHTML='<b>🛡️ مدیران بازی</b><p role="alert" style="font-size:12px;color:#f0b4b4">'+esc(pfMsg(lst,'فهرست مدیران بارگذاری نشد'))+'</p><button id="adr">تلاش دوباره</button>';$('adr').onclick=()=>adminBox();return}
  const L=lst.json||[];
  el.innerHTML='<b>🛡️ مدیران بازی</b>'+(L.length?L.map(a=>'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:13px"><span>'+esc(a.name||a.username)+' ('+esc(a.username)+')</span><button data-rm="'+esc(a.username)+'">حذف</button></div>').join(''):'<p style="font-size:12px">هنوز مدیری تعیین نشده است.</p>')+
-  '<div style="margin-top:8px"><input id="adu" dir="ltr" maxlength="16" placeholder="نام کاربری مدیر" style="width:90%"></div><div style="margin-top:4px"><input id="adp" type="password" maxlength="60" placeholder="رمز (حداقل ۶ حرف)" style="width:90%"></div><div style="margin-top:4px"><input id="adn" maxlength="20" placeholder="نام نمایشی" style="width:90%"></div><div style="margin-top:6px"><button id="adb">افزودن مدیر</button></div><div id="adm" role="status" style="font-size:12px;margin-top:4px"></div>';
+  '<div style="margin-top:8px"><input id="adu" dir="ltr" autocomplete="off" spellcheck="false" maxlength="16" placeholder="نام کاربری مدیر" style="width:90%"></div><div style="margin-top:4px"><input id="adp" type="password" autocomplete="new-password" maxlength="60" placeholder="رمز (حداقل ۶ حرف)" style="width:90%"></div><div style="margin-top:4px"><input id="adn" maxlength="20" placeholder="نام نمایشی" style="width:90%"></div><div style="margin-top:6px"><button id="adb">افزودن مدیر</button></div><div id="adm" role="status" style="font-size:12px;margin-top:4px"></div>';
  const act=async(url,body,btn,busy)=>{const res=await pfReq(base+url,{method:'POST',headers:H,body:JSON.stringify(body)},btn,busy);if(res.busy)return;if(!res.ok)return $('adm').textContent=pfMsg(res,'خطا در انجام کار');adminBox()};
  el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>act('/api/admin/remove',{username:b.dataset.rm},b,'در حال حذف…'));
  $('adb').onclick=()=>{const u=$('adu').value.trim().toLowerCase(),pw=$('adp').value,n=pfCleanName($('adn').value);if(!/^[a-z0-9_]{3,16}$/.test(u))return $('adm').textContent='نام کاربری مدیر: ۳ تا ۱۶ حرف انگلیسی، عدد یا _';if(pw.length<6)return $('adm').textContent='رمز مدیر حداقل ۶ حرف باشد';const ne=pfNameError(n);if(ne)return $('adm').textContent=ne;act('/api/admin/add',{username:u,password:pw,name:n},$('adb'),'در حال افزودن…')};
@@ -891,18 +894,18 @@ function authPanel(){if(state==='pick')$('over').hidden=true;
  if(UID){
   const role=OWNER?'مالک بازی':ADMIN?'مدیر بازی':'بازیکن';
   h+='<div style="font-size:12px;line-height:1.9"><div>نام کاربری (برای ورود): <b dir="ltr">'+esc(UID)+'</b></div><div>نام نمایشی: <b>'+esc(UNAME||UID)+'</b></div><div>نقش: <b>'+role+'</b></div>'+(HTTPMODE?'<div>وضعیت مالکیت: <b id="pown">'+ownerText()+'</b></div>':'<div>مالک بازی: <b>'+(OWNERUID?esc(OWNERNAME||'ثبت شده'):'هنوز گرفته نشده')+'</b></div>')+'</div>'+(HTTPMODE&&UID?'<div id="pprof" style="margin-top:8px;border-top:1px solid #2a4a6a;padding-top:8px"></div><div id="pmyr" style="margin-top:8px;border-top:1px solid #2a4a6a;padding-top:8px"></div>':'')+(ACCOUNT_ERR?'<p role="alert" style="font-size:12px;color:#f0b4b4">'+esc(ACCOUNT_ERR)+'</p>':'')+
-   (HTTPMODE?'<div style="margin-top:8px;border-top:1px solid #2a4a6a;padding-top:8px"><b>✏️ تغییر نام نمایشی</b><p style="font-size:12px">نام کاربری و رمز تغییر نمی‌کند.</p><input id="pdn" maxlength="20" value="'+esc(UNAME||'')+'" style="width:90%"><div style="margin-top:6px"><button id="pdb">ذخیره نام نمایشی</button></div><div id="pdm" role="status" style="font-size:12px;margin-top:4px"></div></div>':'')+
+   (HTTPMODE?'<div style="margin-top:8px;border-top:1px solid #2a4a6a;padding-top:8px"><b>✏️ تغییر نام نمایشی</b><p style="font-size:12px">نام کاربری و رمز تغییر نمی‌کند.</p><input id="pdn" autocomplete="off" maxlength="20" value="'+esc(UNAME||'')+'" style="width:90%"><div style="margin-top:6px"><button id="pdb">ذخیره نام نمایشی</button></div><div id="pdm" role="status" style="font-size:12px;margin-top:4px"></div></div>':'')+
    '<div><button id="plo">خروج از حساب</button></div>'+(HTTPMODE&&(OWNER||ADMIN)?'<div id="pstaff" style="margin-top:10px;border-top:1px solid #2a4a6a;padding-top:8px"></div>':'');
   if(!OWNERUID&&!HTTPMODE)h+='<div style="margin-top:10px;border-top:1px solid #2a4a6a;padding-top:8px"><b>👑 گرفتن مالکیت بازی</b><p style="font-size:12px">اولین نفری که مالکیت را بگیرد مالک می‌شود و این بخش برای همه بسته می‌شود. یک رمز برای پنل مدیر بگذار.</p>'+
-   (HTTPMODE?'<input id="pcc" dir="ltr" placeholder="کد مالکیت" style="width:60%"> ':'<input id="pcp" type="password" placeholder="رمز (حداقل ۶ حرف)" style="width:90%"><input id="pcp2" type="password" placeholder="تکرار رمز" style="width:90%;margin-top:4px"> ')+
+   (HTTPMODE?'<input id="pcc" dir="ltr" placeholder="کد مالکیت" style="width:60%"> ':'<input id="pcp" type="password" autocomplete="new-password" placeholder="رمز (حداقل ۶ حرف)" style="width:90%"><input id="pcp2" type="password" autocomplete="new-password" placeholder="تکرار رمز" style="width:90%;margin-top:4px"> ')+
    '<div style="margin-top:6px"><button id="pcb">گرفتن مالکیت</button></div></div>';
  } else if(!webHost){
-  h+='<p style="font-size:12px">حساب محلی روی همین گوشی ساخته می‌شود.</p><div style="margin-top:6px"><input id="plu" dir="ltr" maxlength="16" placeholder="نام کاربری (انگلیسی)" style="width:90%"></div><div style="margin-top:4px"><input id="pln" maxlength="20" placeholder="نام نمایشی" style="width:90%"></div><div style="margin-top:8px"><button id="plc">ساخت / ورود حساب محلی</button></div>';
+  h+='<p style="font-size:12px">حساب محلی روی همین گوشی ساخته می‌شود.</p><div style="margin-top:6px"><input id="plu" dir="ltr" autocomplete="username" spellcheck="false" maxlength="16" placeholder="نام کاربری (انگلیسی)" style="width:90%"></div><div style="margin-top:4px"><input id="pln" autocomplete="nickname" maxlength="20" placeholder="نام نمایشی" style="width:90%"></div><div style="margin-top:8px"><button id="plc">ساخت / ورود حساب محلی</button></div>';
  } else {
   h+='<p style="font-size:12px">اگر حساب داری وارد شو؛ اگر نداری، همین فرم را با یک نام نمایشی بفرست تا حساب ساخته شود.</p>'+
-   '<div style="margin-top:8px"><input id="pau" dir="ltr" maxlength="16" placeholder="نام کاربری (انگلیسی)" value="'+esc(lastUser())+'" style="width:90%"></div>'+
-   '<div style="margin-top:4px"><input id="pap" type="password" maxlength="60" placeholder="رمز (حداقل ۶ حرف)" style="width:90%"></div>'+
-   '<div style="margin-top:4px"><input id="pan" maxlength="20" placeholder="نام نمایشی (فقط برای حساب جدید)" style="width:90%"></div>'+
+   '<div style="margin-top:8px"><input id="pau" dir="ltr" autocomplete="username" spellcheck="false" maxlength="16" placeholder="نام کاربری (انگلیسی)" value="'+esc(lastUser())+'" style="width:90%"></div>'+
+   '<div style="margin-top:4px"><input id="pap" type="password" autocomplete="current-password" maxlength="60" placeholder="رمز (حداقل ۶ حرف)" style="width:90%"></div>'+
+   '<div style="margin-top:4px"><input id="pan" autocomplete="nickname" maxlength="20" placeholder="نام نمایشی (فقط برای حساب جدید)" style="width:90%"></div>'+
    '<div style="margin-top:8px"><button id="pgo">ورود / ساخت حساب</button></div><div id="psetup"></div>';
  }
  if(OWNER&&HTTPMODE)h+='<div id="padm" style="margin-top:10px;border-top:1px solid #2a4a6a;padding-top:8px"></div>';
@@ -1012,8 +1015,8 @@ async function authGo(){
 }
 function profileOpen(){if(HTTPMODE||!(window.claude&&window.claude.use))return authPanel();if(state==='pick')$('over').hidden=true;
  pnl('<div class="nat"><b>👤 حساب بازی</b><p style="font-size:12px">نام کاربری‌ات را برای دوستانت می‌بینند تا در بازی پیدایت کنند. ورود جداگانه لازم نیست؛ همان حساب Claude استفاده می‌شود.</p>'+
- '<div><label>نام نمایشی <input id="prn" maxlength="20" value="'+(pname||'').replace(/"/g,'')+'"></label></div>'+
- '<div style="margin-top:6px"><label>نام کاربری (انگلیسی، عدد و _) <input id="pru" maxlength="16" dir="ltr" value="'+(UNAME||'')+'"></label></div>'+
+ '<div><label>نام نمایشی <input id="prn" autocomplete="off" maxlength="20" value="'+(pname||'').replace(/"/g,'')+'"></label></div>'+
+ '<div style="margin-top:6px"><label>نام کاربری (انگلیسی، عدد و _) <input id="pru" autocomplete="off" spellcheck="false" maxlength="16" dir="ltr" value="'+(UNAME||'')+'"></label></div>'+
  '<div style="margin-top:8px"><button id="prs">ذخیره</button> <span id="prm" style="font-size:12px"></span></div></div>');
  $('prs').onclick=saveProfile}
 async function saveProfile(){const name=$('prn').value.trim(),un=$('pru').value.trim().toLowerCase();
@@ -1548,7 +1551,7 @@ window.addEventListener('pagehide',()=>{if(state==='play'&&!MP)saveGame(AUTOK)})
  <button data-ctl="fast" id="jgSpd">▶▶ ×۱</button>
  <button data-ctl="save">ذخیره</button><button data-ctl="full" id="jgFull">⛶ تمام‌صفحه</button>
  <button data-ctl="load">بارگذاری</button>
- <button data-ctl="pl">◀</button><button data-ctl="pu">▲</button><button data-ctl="pd">▼</button><button data-ctl="pr">▶</button><button data-ctl="pick">🔄 کشور دیگر</button><button data-ctl="zin">＋ زوم</button><button data-ctl="zout">－ زوم</button><button data-ctl="zall">🌍 کل جهان</button><button data-ctl="close">✕ بستن</button>
+ <button data-ctl="pl" aria-label="چپ">◀</button><button data-ctl="pu" aria-label="بالا">▲</button><button data-ctl="pd" aria-label="پایین">▼</button><button data-ctl="pr" aria-label="راست">▶</button><button data-ctl="pick">🔄 کشور دیگر</button><button data-ctl="zin">＋ زوم</button><button data-ctl="zout">－ زوم</button><button data-ctl="zall">🌍 کل جهان</button><button data-ctl="close">✕ بستن</button>
 </div>
 <div class="jgTicker" id="jgTicker"></div>
 <div class="jgBody"><canvas id="jgCv" width="720" height="360"></canvas><button class="jgSideToggle" id="jgSideTgl" aria-expanded="false" aria-controls="jgSideBar">🧰 ابزارها</button><div class="jgSide" id="jgSideBar">
@@ -2102,7 +2105,7 @@ function isOn(a){if(!S)return false;const i=a.indexOf(':');if(i<0)return false;c
  if(k==='nf')return (S.nf||'all')===v;
  return false}
 const B=(a,l)=>'<button'+(isOn(a)?' class="on"':'')+' data-act="'+a+'">'+l+'</button>';
-function panel(title,html){$('jgPanel').innerHTML='<div class="jgPH"><b>'+title+'</b><button data-act="closep">✕</button></div>'+html;$('jgPanel').hidden=false}
+function panel(title,html){$('jgPanel').innerHTML='<div class="jgPH"><b>'+title+'</b><button data-act="closep" aria-label="بستن">✕</button></div>'+html;$('jgPanel').hidden=false}
 const SIDE={
  saves:()=>{let h='<p>سه جای ذخیره داری. هر کدام کشور، تاریخ بازی و طلا را نگه می‌دارد. بارگذاری یک جای ذخیره، بقیه را تغییر نمی‌دهد.</p>';for(let i=0;i<3;i++){const mt=slotInfo(i);h+='<div class="jgRow"><span>شماره '+(i+1)+': '+(mt?(mt.c||'')+' · '+(mt.y||0)+' '+MN[mt.m||0]+' · ماه '+(mt.mo||0)+' · طلا '+(mt.gold||0):'خالی')+'</span><span>'+B('sv:'+i,'ذخیره')+' '+B('ld:'+i,'بارگذاری')+' '+B('dl:'+i,'حذف')+'</span></div>'}panel('💾 ذخیره‌ها',h)},
  help:()=>{panel('❔ راهنما',`<p style="font-size:.85em;opacity:.8">© پرشین فرانت — همه‌ی حقوق محفوظ است. کپی، بازنشر، ویرایش یا استفاده‌ی تجاری از این بازی بدون اجازه‌ی کتبی سازنده ممنوع است. داده‌ی نقشه: Natural Earth (مالکیت عمومی).</p><p><b>وضعیت داده‌ی استانی:</b> <span id="adm1St">در حال بررسی…</span></p><p><b>نقشه:</b> استان‌های واقعی ۱۸ کشور بازی (Natural Earth، ۶۲۲ استان) روی نقشه‌اند؛ کشورهای دیگر روی نقشه نیستند. استان‌های بسیار کوچک یک خانه در مرکزشان نشان داده می‌شوند.</p><p><b>نقشه:</b> با یک انگشت یا ماوس بکش؛ با دو انگشت یا چرخ ماوس زوم کن. روی استان بزن تا اطلاعاتش را ببینی.</p><p><b>زمان:</b> «ماه بعد» یا «پخش» زمان را جلو می‌برد؛ «توقف» و «×۱» سرعت را کنترل می‌کنند.</p><p><b>تب‌ها:</b> «کشور من» اقتصاد، ارتش، مذهب و سیاست را نشان می‌دهد؛ «سازمان ملل» رأی و قطعنامه دارد؛ «دیپلماسی» با کشورها ارتباط می‌گذارد؛ «کشورها» فهرست کشورها و «اخبار» وقایع را نشان می‌دهد.</p><p><b>جنگ و کشور:</b> برای حمله، ابتدا استان خودی را انتخاب کن (مبدأ)، بعد استان دشمن هم‌مرز را بزن. «📰 نبردها» گزارش جنگ‌هاست و «🎯 تمرکز» تمرکز ملی دارد.</p><p><b>انتخابات و کودتا:</b> در «سیاسی» انتخابات، کمپین و کودتا قرار دارد؛ کودتا هزینه و خطر لو رفتن دارد.</p><p><b>جاسوسی و تحریم:</b> در «اقتصاد» و «سیاسی» جاسوسی، ضدجاسوسی، تحریم و جنگ اقتصادی هست.</p><p><b>مذهب و سیاست داخلی:</b> در «مذهب» سیاست مذهبی و تبلیغ هست؛ در «سیاسی» محبوبیت دولت و اصلاحات.</p><p><b>ذخیره:</b> «ذخیره» بازی را در جای اول می‌گذارد؛ «💾 ذخیره‌ها» تا سه بازی جدا را نگه می‌دارد. پیش از جایگزین شدن ذخیره، تأیید می‌گیرد.</p><p><b>تنظیمات:</b> در «⚙️ تنظیمات» صدا، لرزش صفحه و آژیر حمله را جداگانه روشن یا خاموش کن.</p><p><b>نشانه‌ها:</b> نقطه‌ی قرمز کنار استان یعنی منطقه مرزی است و با کشور دیگری هم‌مرز است. در اطلاعات استان، «دفاع» و «منطقه مرزی» هم دیده می‌شود. استان‌های مرزی آرام‌تر نیرو بازسازی می‌کنند.</p><p><b>تمام‌صفحه:</b> «⛶ تمام‌صفحه» بخش جهان‌گشا را بزرگ می‌کند و برمی‌گرداند؛ اگر مرورگر پشتیبانی نکند، پیام خطا می‌دهد.</p>`);loadAdm1Index().then(ix=>{const e=document.getElementById('adm1St');if(e)e.textContent=ix.length?ix.length+' کشور دارای داده‌ی استانی واقعی':'هنوز هیچ کشوری داده‌ی استانی واقعی ندارد (نبود داده، نه استان جعلی)'})},
