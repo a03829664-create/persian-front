@@ -55,7 +55,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۷۸.۰</h1>
+<header><h1>پرشین فرانت ۵.۷۹.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -506,6 +506,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.79.0','۱. دکمه‌ی «ناو جنگی» وقتی ۱۰ ناو دارید دیگر طلا کم نمی‌کند و پیام «حداکثر ۱۰ ناو جنگی دارید» نشان داده می‌شود؛ قبلاً هزینه گرفته می‌شد و ناو اضافه نمی‌شد. ۲. در صفحه‌ی نقشه‌ی جهان‌گشا برای گوشی‌ها، ستون ابزارها روی نقشه نمی‌افتد؛ با دکمه‌ی «🧰 ابزارها» باز و بسته می‌شود و بعد از انتخاب هر گزینه خودش بسته می‌شود.'],
 ['5.78.0','۱. نشان پایتخت هر کشور حالا در محل واقعی پایتخت همان کشور روی نقشه‌ی جهان‌گشا قرار می‌گیرد؛ قبلاً بیشتر نشان‌ها در استان‌های اشتباه بودند؛ ۲. نقطه‌ی اضافه‌ی کنار نام استان‌ها حذف شد و در بزرگ‌نمایی زیاد، کنار نام هر استان یک نشان 📍 دیده می‌شود؛ ۳. نشان پایتخت با حاشیه‌ی طلایی از نشان استان‌ها متمایز است و با زوم و جابه‌جایی نقشه همراه مختصات واقعی خودش حرکت می‌کند؛ ۴. خطای دکمه‌های اقتصادی قبل از شروع بازی (وام، مالیات ویژه، کمک بشردوستانه) برطرف شد؛ ۵. مرزها، مالکیت استان‌ها، همسایگی‌ها و قوانین بازی تغییر نکرده‌اند.'],
 ['5.77.0','۱. بخش حساب کاربری: نام کاربری (برای ورود)، نام نمایشی، نقش و وضعیت مالکیت جدا و درست نشان داده می‌شوند؛ دیگر «مدیر» برای همه‌ی حساب‌ها نمایش داده نمی‌شود؛ ۲. بازیکن می‌تواند در بخش حساب، نام نمایشی خود را تغییر دهد؛ نام کاربری، رمز، نقش و داده‌ها عوض نمی‌شوند و تغییر پس از بارگذاری دوباره صفحه هم باقی می‌ماند؛ ۳. وضعیت مالک و فهرست مدیران با زمان‌انتظار ۲۰ ثانیه بارگذاری می‌شوند؛ در صورت خطا پیام فارسی و دکمه‌ی «تلاش دوباره» نشان داده می‌شود؛ ۴. سرور در هر ذخیره‌سازی دیگر جدول‌ها را پاک و دوباره نمی‌نویسد؛ فقط ردیف‌های تغییرکرده ذخیره می‌شوند و حذف‌ها فقط برای همان رکورد انجام می‌شود؛ ۵. اعلام نام نمایشی تکراری و درخواست‌های پشت‌سرهم در سرور محدود شده‌اند؛ ۶. هیچ حساب، رمز، مالک، مدیر، ذخیره یا رکوردی حذف یا بازنشانی نشده است.'],
 ['5.76.0','۱. نقشه‌ی جهان‌گشا: اندازه‌ی نام استان‌ها در بزرگ‌نمایی زیاد محدود شد تا روی گوشی‌ها و صفحه‌های بزرگ بیش‌ازحد درشت نشود؛ ۲. آیکون‌های پایتخت و نیروهای ویژه حالا قبل از قرار گرفتن روی نام استان‌ها و آیکون‌های دیگر بررسی می‌شوند و در صورت برخورد، به موقعیت کناری منتقل می‌شوند یا کنار گذاشته می‌شوند؛ ۳. محدوده‌ی نقشه و اندازه‌ی آن بدون کشیدگی حفظ شده است؛ ۴. با باز شدن فرم پیشنهاد، منوی باز پشت آن بسته می‌شود؛ ۵. هیچ‌یک از داده‌های مرزها، مالکیت، کشورها، مکانیک بازی یا حساب‌ها تغییر نکرده‌اند.'],
@@ -718,7 +719,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.78.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.79.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -1416,6 +1417,15 @@ window.addEventListener('pagehide',()=>{if(state==='play'&&!MP)saveGame(AUTOK)})
 #dip>[data-x]{position:sticky;top:0;z-index:1;display:block;margin-inline-start:auto;min-height:40px;background:#0f2138}
 @media (max-width:340px){.mgrid{grid-template-columns:1fr}}
 @media (pointer:coarse){button{min-height:40px}}
+
+/* ستون ابزارهای نقشه: روی گوشی زیر نقشه (بسته‌شونده) تا روی نقشه نیفتد */
+.jgBody .jgSideToggle{display:none}
+@media (max-width:700px){
+ .jgBody .jgSideToggle{display:block;position:absolute;right:6px;top:6px;z-index:6;min-height:40px;padding:6px 10px;background:rgba(15,24,34,.92);border:1px solid #3b5a7a;border-radius:10px;color:#e8eef5;font-size:13px}
+ .jgBody .jgSide{position:absolute;left:0;right:0;bottom:0;top:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px;background:rgba(15,24,34,.97);border-top:1px solid #2a4a6a;max-height:50%;overflow:auto;display:none;z-index:5}
+ .jgBody .jgSide.open{display:flex}
+ .jgBody .jgSide button{min-height:40px;padding:6px 8px;font-size:12px}
+}
 </style>
 <div class="jgTop"><b id="jgDate"></b><span id="jgStats"></span></div>
 <div class="jgCtl">
@@ -1428,7 +1438,7 @@ window.addEventListener('pagehide',()=>{if(state==='play'&&!MP)saveGame(AUTOK)})
  <button data-ctl="pl">◀</button><button data-ctl="pu">▲</button><button data-ctl="pd">▼</button><button data-ctl="pr">▶</button><button data-ctl="pick">🔄 کشور دیگر</button><button data-ctl="zin">＋ زوم</button><button data-ctl="zout">－ زوم</button><button data-ctl="zall">🌍 کل جهان</button><button data-ctl="close">✕ بستن</button>
 </div>
 <div class="jgTicker" id="jgTicker"></div>
-<div class="jgBody"><canvas id="jgCv" width="720" height="360"></canvas><div class="jgSide">
+<div class="jgBody"><canvas id="jgCv" width="720" height="360"></canvas><button class="jgSideToggle" id="jgSideTgl" aria-expanded="false" aria-controls="jgSideBar">🧰 ابزارها</button><div class="jgSide" id="jgSideBar">
  <button data-side="set">⚙️ تنظیمات</button><button data-side="saves">💾 ذخیره‌ها</button><button data-side="help">❔ راهنما</button><button data-side="report">📰 نبردها</button><button data-side="focus">🎯 تمرکز</button><button data-side="rel">🤝 روابط</button>
  <button data-side="army">🪖 ارتش</button>
  <button data-side="eco">💰 اقتصاد</button>
@@ -1857,7 +1867,7 @@ function act(a){
   case 'share':S.share=c/100;return msg('سهم حمله از ارتش ذخیره: '+c+'٪');
   case 'utype':if(!UTYPE[arg])return;S.utype=arg;return msg('نوع نیرو: '+UTYPE[arg].n);
   case 'troops':{const n=c>0?c:10,g=n>=100?800:100;if(!need(g))return;pay(g);S.army+=n;return msg(n+' هزار سرباز به ذخیره اضافه شد')}
-  case 'ship':if(!need(300))return;pay(300);S.fleet=Math.min(10,S.fleet+1);return msg('ناو جنگی آماده شد؛ '+S.fleet+' ناو');
+  case 'ship':if(S.fleet>=10)return msg('حداکثر ۱۰ ناو جنگی دارید');if(!need(300))return;pay(300);S.fleet=Math.min(10,S.fleet+1);return msg('ناو جنگی آماده شد؛ '+S.fleet+' ناو');
   case 'rec':if(!need(300))return;pay(300);S.rec++;return msg('مرکز سربازگیری: هر ماه ۴ هزار سرباز اضافه می‌شود');
   case 'fac':if(!need(500))return;pay(500);S.fac++;return msg('کارخانه‌ی موشک: هر ماه ۳۵ طلا و یک موشک');
   case 'fort':{const p=S.sel;if(p<0||S.own[p]!==ME)return msg('اول یک استان خودی را انتخاب کن');if(!need(60))return;pay(60);const bd=isBorder(p),add=bd?10:6;S.tr[p]+=add;return msg(nm(p)+(bd?' (مرزی)':'')+' مستحکم شد (+'+add+' هزار نیرو'+(bd?'، دفاع ۲۰٪ بیشتر':'')+')')}
@@ -2196,6 +2206,7 @@ function openJG(){
  if(!built)buildMap();
  if(!S)return showPick();
  root.hidden=false;render()}
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('#jgSideTgl');if(t){var bar=document.getElementById('jgSideBar');if(bar){var on=bar.classList.toggle('open');t.setAttribute('aria-expanded',on?'true':'false')}return}var sb=e.target&&e.target.closest&&e.target.closest('.jgSide button');if(sb){var bar2=document.getElementById('jgSideBar');if(bar2)bar2.classList.remove('open');var t2=document.getElementById('jgSideTgl');if(t2)t2.setAttribute('aria-expanded','false')}});
 window.__jgTest={capll:()=>CAPLL,cent:c=>(CENT?CENT[c]:null),cname:c=>CN0[c],lite:()=>LITE,jgreal:()=>JGREAL,loadAdm1:(i)=>loadAdm1(i),loadAdm1Index:()=>loadAdm1Index(),render:()=>render(),get S(){return S},get V(){return VIEW},get NP(){return NP},get CW(){return CW},get CH(){return CH},get SC(){return SC},
  names:()=>UNAME,cn:()=>CN.slice(),pwb:()=>PWB.slice(),acts:()=>ACT,ord:()=>ORD.slice(),pw:c=>PWc(c),
  act:a=>{act(a);render();refreshOpen()},open:(k,n)=>{OPEN={k,n};(k==='side'?SIDE:TAB)[n]()},
