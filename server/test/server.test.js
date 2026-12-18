@@ -274,3 +274,32 @@ test('global chat: signed-in players post and reply; the server sets author and 
   assert.ok(!after.some(m => m.id === 'c1'), 'deleted by staff');
   assert.ok(after.some(m => m.id === 'c5'), 'other messages stay');
 });
+
+test('chat reports: players report once, only staff see and dismiss reports; the reporter is set by the server', async () => {
+  const ownerTok = (await login(owner.username, owner.password)).json.token;
+  const a = await call('POST', '/api/register', { body: { username: 'reportp1', password: 'report-pass-1', name: 'گزارش‌دهنده' } });
+  const b = await call('POST', '/api/register', { body: { username: 'reportp2', password: 'report-pass-2', name: 'گزارش‌شده' } });
+  assert.equal(a.status, 200); assert.equal(b.status, 200);
+  assert.equal((await call('PUT', '/api/doc?path=chat/rc1', { token: b.json.token, body: { text: 'پیام بد' } })).status, 200);
+
+  // anonymous report refused; a report on a missing message is refused
+  assert.equal((await call('PUT', '/api/doc?path=chatreport/rc1--x', { body: { msgId: 'rc1', reason: 'اسپم' } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc?path=chatreport/nope--reportp1', { token: a.json.token, body: { msgId: 'nope', reason: 'اسپم' } })).status, 404);
+
+  // a player reports; the reporter is the signed-in user; an unknown reason becomes «سایر»
+  const r1 = await call('PUT', '/api/doc?path=chatreport/rc1--reportp1', { token: a.json.token, body: { msgId: 'rc1', reason: 'اسپم', uid: 'someone-else' } });
+  assert.equal(r1.status, 200);
+  assert.equal((await call('PUT', '/api/doc?path=chatreport/rc1--reportp1', { token: a.json.token, body: { msgId: 'rc1', reason: 'اسپم' } })).status, 409, 'one report per player');
+  assert.equal((await call('PUT', '/api/doc?path=chatreport/rc1--reportp2', { token: b.json.token, body: { msgId: 'rc1', reason: 'دلخواه' } })).status, 200);
+
+  // players cannot read the report list; staff can
+  assert.deepEqual((await call('GET', '/api/list?path=chatreport', { token: a.json.token })).json, []);
+  const rs = (await call('GET', '/api/list?path=chatreport', { token: ownerTok })).json;
+  const mine = rs.find(r => r.id === 'rc1--reportp1');
+  assert.ok(mine, 'staff sees the report'); assert.equal(mine.uid, 'reportp1'); assert.equal(mine.reason, 'اسپم');
+  assert.equal(rs.find(r => r.id === 'rc1--reportp2').reason, 'سایر');
+
+  // players cannot dismiss reports; staff can
+  assert.equal((await call('DELETE', '/api/doc?path=chatreport/rc1--reportp1', { token: a.json.token })).status, 403);
+  assert.equal((await call('DELETE', '/api/doc?path=chatreport/rc1--reportp1', { token: ownerTok })).status, 200);
+});

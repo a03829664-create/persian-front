@@ -157,6 +157,7 @@ function canWrite(user, p, ex) {
   if (seg[0] === 'feedback' && seg.length === 2) return existing ? user.staff : true;
   if (seg[0] === 'unposts' && seg.length === 2) return existing ? (user.staff || ex.uid === user.username) : true;
   if (seg[0] === 'chat' && seg.length === 2) return existing ? user.staff : true;
+  if (seg[0] === 'chatreport' && seg.length === 2) return existing ? user.staff : true;
   return false;
 }
 const CHAT_MAX = 300, CHAT_COOLDOWN = 2000, CHAT_LIST = 200;
@@ -180,6 +181,7 @@ function listRows(user, p) {
   const rows = Object.keys(store.docs).filter(k => k.startsWith(prefix) && !k.slice(prefix.length).includes('/')).map(k => store.docs[k]);
   if (p === 'feedback' && !(user && user.staff)) return rows.filter(r => user && r.uid === user.username);
   if (p === 'chat') return rows.sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-CHAT_LIST);
+  if (p === 'chatreport') return user && user.staff ? rows.sort((a, b) => (a.at || 0) - (b.at || 0)) : [];
   return rows;
 }
 function readBody(req) {
@@ -310,8 +312,19 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { data: store.docs[p] === undefined ? null : store.docs[p] });
       }
       if (req.method === 'PUT') {
-        if (!canWrite(user, p, store.docs[p])) return send(res, 403, { error: 'دسترسی نداری' });
         const seg = p.split('/');
+        if (user && seg[0] === 'chatreport' && seg.length === 2 && store.docs[p] !== undefined && !user.staff) return send(res, 409, { error: 'قبلاً این پیام را گزارش داده‌ای' });
+        if (!canWrite(user, p, store.docs[p])) return send(res, 403, { error: 'دسترسی نداری' });
+        if (seg[0] === 'chatreport' && seg.length === 2 && store.docs[p] === undefined) {
+          const body = await readBody(req);
+          const mid = String(body.msgId || '').slice(0, 80);
+          if (!mid || !store.docs['chat/' + mid]) return send(res, 404, { error: 'پیام پیدا نشد' });
+          if (store.docs[p]) return send(res, 409, { error: 'قبلاً این پیام را گزارش داده‌ای' });
+          const reason = ['توهین', 'اسپم', 'نامناسب', 'سایر'].includes(body.reason) ? body.reason : 'سایر';
+          const doc = { id: seg[1], msgId: mid, uid: user.username, reason, at: Date.now() };
+          store.docs[p] = doc; await save();
+          return send(res, 200, { ok: true });
+        }
         if (seg[0] === 'chat' && seg.length === 2 && store.docs[p] === undefined) {
           const now = Date.now();
           if (now - (chatLast.get(user.username) || 0) < CHAT_COOLDOWN) return send(res, 429, { error: 'کمی صبر کن و دوباره بفرست' });

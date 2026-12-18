@@ -65,7 +65,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۸۳.۰</h1>
+<header><h1>پرشین فرانت ۵.۸۴.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -516,6 +516,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.84.0','۱. ورود و ساخت حساب وقتی سرور رایگان در حال بیدار شدن است، خودکار دوباره تلاش می‌کند و تعداد تلاش‌ها را نشان می‌دهد؛ دیگر به‌جای «اتصال برقرار نشد» از همان ابتدا رها نمی‌شود.\n۲. وضعیت مالک در حساب کاربری هم همین‌طور صبر می‌کند و بعد از بیدار شدن سرور نشان داده می‌شود.\n۳. چت سراسری پیشرفته‌تر شد: پیام‌های پشت‌سرهم از یک نفر گروه‌بندی می‌شوند، با «⬇ پیام جدید» به پیام‌های تازه می‌پری، و با «↩» روی نقل‌قول می‌توانی به پیام اصلی برگردی.\n۴. بازیکنان می‌توانند پیام نامناسب را با «⚑ گزارش» گزارش کنند. مالک و مدیران فهرست گزارش‌ها را می‌بینند و پیام را حذف یا گزارش را رد می‌کنند.\n۵. هر کاربر فقط یک بار برای هر پیام گزارش می‌دهد. متن پیام‌ها همیشه به‌صورت متن ساده نمایش داده می‌شود.'],
 ['5.83.0','۱. چت سراسری اضافه شد: از منوی ☰ بخش «حساب و ارتباط» بخش «🗨️ چت سراسری» را باز کن. پیام‌ها برای همه‌ی بازیکنان وارد شده دیده می‌شوند؛ می‌توانی به هر پیام «↩ پاسخ» بدهی.\n۲. هر پیام تا ۳۰۰ نویسه است و هر دو ثانیه یک پیام می‌شود فرستاد. نویسنده و زمان پیام را سرور ثبت می‌کند و فقط ۲۰۰ پیام آخر نشان داده می‌شود.\n۳. گفتگو هر ۴ ثانیه به‌روز می‌شود و متن پیام‌ها همیشه به‌صورت متن ساده نمایش داده می‌شود.'],
 ['5.82.0','۱. دسترسی‌پذیری بهتر شد: دکمه‌های بدون متن (فلش‌های جابجایی و بستن پنل) برچسب خوانا گرفتند و پیام‌های بازی برای صفحه‌خوان‌ها زنده اعلام می‌شوند.\n۲. فیلدهای حساب (نام کاربری، رمز، نام نمایشی) حالا با مرورگر و مدیر رمز هماهنگ‌اند و نام کاربری بدون غلط‌گیر نشان داده می‌شود.\n۳. افکت‌های حرکتی برای کسانی که حرکت کم می‌خواهند خاموش می‌شوند و کشیدن انگشت روی دکمه‌ها روان‌تر شد.\n۴. کادر فوکوس صفحه‌کلید روی همه‌ی کنترل‌ها (لینک، لیست، متن) یکدست شد. منطق بازی تغییری نکرده است.'],
 ['5.81.0','۱. ساخت حساب و ورود سریع‌تر شد: حساب بلافاصله بعد از جواب سرور نشان داده می‌شود و دیگر به درخواست دوم وابسته نیست. ۲. وقتی سرور خواب بوده، پیام «سرور در حال بیدار شدن است» نمایش داده می‌شود. ۳. منوی «مدیریت» برای مالک و مدیران بلافاصله بعد از ورود ظاهر می‌شود. ۴. نام کاربری بعد از خروج یا بارگذاری دوباره پر می‌شود (رمز ذخیره نمی‌شود).'],
@@ -609,78 +610,150 @@ function changelog(){pnl('<div class="nat"><b>📜 تغییرات نسخه‌ه�
 function timeOpen(){if(sandbox)return say('حالت آزاد زمان ندارد');
  const d=pnl('<div class="nat"><b>⏱ زمان بازی</b><p style="font-size:12px">'+(isFinite(endTick)?'مدت کل: '+fa(Math.round(endTick/600))+' دقیقه · گذشته: '+fa(Math.floor(tick/600))+' دقیقه':'این بازی زمان ندارد')+'</p><div id="tmo" style="display:flex;flex-wrap:wrap;gap:6px"></div><div id="tmm" style="font-size:12px;margin-top:6px"></div></div>');
  const box=d.querySelector('#tmo');[10,20,40,60,120].forEach(m=>{const b=document.createElement('button');b.textContent=fa(m)+' دقیقه';b.onclick=()=>{if(m*600<=tick)return d.querySelector('#tmm').textContent='این مدت از زمان گذشته کمتر است';endTick=m*600;d.querySelector('#tmm').textContent='زمان روی '+fa(m)+' دقیقه تنظیم شد';hud()};box.append(b)})}
-/* ===== چت سراسری: پیام‌ها روی سرور ذخیره می‌شوند؛ نویسنده و زمان را سرور تعیین می‌کند ===== */
-const CH={timer:null,replyTo:null,ids:'',busy:false};
+/* ===== چت سراسری ===== */
+const CH={timer:null,replyTo:null,busy:false,loading:false,rows:[],reports:[],view:'log',pinned:true,newCount:0,reporting:null,lastKey:'',cool:0,cdT:null,staffNow:false};
+const CH_REASONS=['توهین','اسپم','نامناسب','سایر'];
 function chatTime(at){try{return new Date(at).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
-function chatSetStatus(t){const s=$('chSt');if(s)s.textContent=t||''}
+function chatStatus(t){const s=$('chSt');if(s)s.textContent=t||''}
+function chatCanStaff(){return !!(OWNER||ADMIN)}
 function chatReplyBar(){
  const bar=$('chRp');if(!bar)return;
  if(!CH.replyTo){bar.style.display='none';bar.innerHTML='';return}
- bar.style.display='flex';bar.style.justifyContent='space-between';bar.style.gap='8px';
+ bar.style.display='flex';bar.style.justifyContent='space-between';bar.style.gap='8px';bar.style.alignItems='center';
  bar.innerHTML='<span>↩ پاسخ به <b>'+esc(CH.replyTo.name||'کاربر')+'</b>: '+esc(String(CH.replyTo.text||'').slice(0,60))+'</span><button id="chRpX" aria-label="لغو پاسخ">✕</button>';
  $('chRpX').onclick=()=>{CH.replyTo=null;chatReplyBar()};
 }
-function chatRender(rows){
- const log=$('chLog');if(!log)return;
- const near=log.scrollHeight-log.scrollTop-log.clientHeight<80;
- if(!rows.length){log.innerHTML='<div style="opacity:.7;font-size:13px;text-align:center;margin:auto">هنوز پیامی نیست. اولین نفر باش!</div>';return}
- log.innerHTML=rows.map(m=>{
-  const mine=UID&&m.uid===UID;
-  const quote=m.replyTo?'<div style="font-size:11px;opacity:.85;border-right:3px solid #f2b134;padding:2px 6px;margin-bottom:3px;background:rgba(242,177,52,.08)">↩ '+esc(m.replyTo.name||'')+': '+esc(String(m.replyTo.text||'').slice(0,120))+'</div>':'';
-  return '<div style="align-self:'+(mine?'flex-start':'flex-start')+';max-width:92%;background:'+(mine?'#123a2e':'#14243a')+';border:1px solid '+(mine?'#1f6b52':'#1f3550')+';border-radius:10px;padding:6px 8px">'
-   +'<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:3px"><b style="color:'+(mine?'#7ef0c4':'#f2b134')+'">'+esc(m.name||m.uid||'بازیکن')+(mine?' (تو)':'')+'</b><span style="opacity:.6">'+chatTime(m.at)+'</span></div>'
-   +quote+'<div style="white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7">'+esc(m.text||'')+'</div>'
-   +'<div style="margin-top:4px"><button data-chr="'+esc(m.id)+'" style="font-size:11px;padding:2px 8px">↩ پاسخ</button></div></div>';
- }).join('');
- log.querySelectorAll('[data-chr]').forEach(btn=>btn.onclick=()=>{
-  const m=rows.find(x=>x.id===btn.dataset.chr);if(!m)return;
-  CH.replyTo={id:m.id,name:m.name||m.uid,text:m.text};chatReplyBar();$('chIn').focus();
- });
- if(near)log.scrollTop=log.scrollHeight;
+function chatHead(){
+ const h=$('chHead');if(!h)return;
+ const staff=chatCanStaff();
+ h.innerHTML='<b>🗨️ چت سراسری</b>'+(staff?'<button id="chRepV" style="font-size:12px">⚑ گزارش‌ها'+(CH.reports.length?' ('+CH.reports.length+')':'')+'</button>':'');
+ const rb=$('chRepV');if(rb)rb.onclick=()=>{CH.view=CH.view==='reports'?'log':'reports';CH.reporting=null;chatHead();chatRender(true)};
+}
+function chatBubble(m,prev,mine,staff){
+ const grouped=prev&&prev.uid===m.uid&&!m.replyTo&&(m.at-prev.at<5*60*1000);
+ const quote=m.replyTo?'<button data-jump="'+esc(m.replyTo.id)+'" style="display:block;width:100%;text-align:right;font-size:11px;opacity:.9;border:0;border-right:3px solid #f2b134;padding:2px 6px;margin-bottom:3px;background:rgba(242,177,52,.08);color:inherit;border-radius:4px">↩ '+esc(m.replyTo.name||'')+': '+esc(String(m.replyTo.text||'').slice(0,120))+'</button>':'';
+ const head=grouped?'':'<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:3px"><b style="color:'+(mine?'#7ef0c4':'#f2b134')+'">'+esc(m.name||m.uid||'بازیکن')+(mine?' (تو)':'')+'</b><span style="opacity:.6">'+chatTime(m.at)+'</span></div>';
+ const acts='<div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap"><button data-chr="'+esc(m.id)+'" style="font-size:11px;padding:2px 8px">↩ پاسخ</button>'
+  +(!mine&&!staff?'<button data-chg="'+esc(m.id)+'" style="font-size:11px;padding:2px 8px" aria-label="گزارش این پیام">⚑ گزارش</button>':'')
+  +(staff?'<button data-chd="'+esc(m.id)+'" style="font-size:11px;padding:2px 8px">🗑 حذف</button>':'')+'</div>';
+ const rep=CH.reporting===m.id?'<div style="margin-top:6px;font-size:12px">دلیل گزارش: '+CH_REASONS.map(x=>'<button data-rr="'+esc(m.id)+'|'+esc(x)+'" style="font-size:11px;padding:2px 8px;margin:2px">'+esc(x)+'</button>').join('')+'</div>':'';
+ return '<div style="align-self:flex-start;max-width:92%;background:'+(mine?'#123a2e':'#14243a')+';border:1px solid '+(mine?'#1f6b52':'#1f3550')+';border-radius:10px;padding:6px 8px;margin-top:'+(grouped?'-3px':'0')+'" data-mid="'+esc(m.id)+'">'
+  +head+quote+'<div style="white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7">'+esc(m.text||'')+'</div>'+acts+rep+'</div>';
+}
+function chatLogBox(){return $('chLog')}
+function chatRender(force){
+ const log=chatLogBox();if(!log)return;
+ const staff=chatCanStaff();
+ if(CH.view==='reports'&&staff){
+  if(!CH.reports.length){log.innerHTML='<div style="opacity:.75;text-align:center;margin:auto">گزارشی برای بررسی نیست ✓</div>';return}
+  log.innerHTML=CH.reports.map(r=>{const m=CH.rows.find(x=>x.id===r.msgId);
+   return '<div style="background:#2a1620;border:1px solid #5a2a3a;border-radius:10px;padding:8px;font-size:13px">'
+    +'<div><b>دلیل: '+esc(r.reason||'سایر')+'</b> · گزارش‌دهنده: <span dir="ltr">'+esc(r.uid||'')+'</span> · '+chatTime(r.at)+'</div>'
+    +'<div style="margin:6px 0;white-space:pre-wrap;word-break:break-word">'+(m?esc(m.text):'<i>پیام قبلاً حذف شده</i>')+(m?' <span style="opacity:.6">— '+esc(m.name||m.uid)+'</span>':'')+'</div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap">'+(m?'<button data-rdel="'+esc(m.id)+'">🗑 حذف پیام</button>':'')+'<button data-rdis="'+esc(r.id)+'">✓ رد گزارش</button></div></div>';
+  }).join('');
+  log.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>chatModerate('msg',b.dataset.rdel,b));
+  log.querySelectorAll('[data-rdis]').forEach(b=>b.onclick=()=>chatModerate('rep',b.dataset.rdis,b));
+  return;
+ }
+ const rows=CH.rows;
+ if(!rows.length){log.innerHTML='<div style="opacity:.75;font-size:13px;text-align:center;margin:auto">هنوز پیامی نیست. اولین نفر باش!</div>';return}
+ const html=rows.map((m,i)=>chatBubble(m,rows[i-1],UID&&m.uid===UID,staff)).join('');
+ const keep=log.scrollTop;
+ log.innerHTML=html;
+ if(CH.pinned||force)log.scrollTop=log.scrollHeight;else log.scrollTop=keep;
+ log.querySelectorAll('[data-chr]').forEach(b=>b.onclick=()=>{const m=rows.find(x=>x.id===b.dataset.chr);if(!m)return;CH.replyTo={id:m.id,name:m.name||m.uid,text:m.text};chatReplyBar();$('chIn').focus()});
+ log.querySelectorAll('[data-chg]').forEach(b=>b.onclick=()=>{CH.reporting=CH.reporting===b.dataset.chg?null:b.dataset.chg;chatRender(false)});
+ log.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{const [mid,reason]=b.dataset.rr.split('|');chatReport(mid,reason)});
+ log.querySelectorAll('[data-chd]').forEach(b=>b.onclick=()=>chatModerate('msg',b.dataset.chd,b));
+ log.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=log.querySelector('[data-mid="'+CSS.escape(b.dataset.jump)+'"]');if(t){t.scrollIntoView({block:'center',behavior:'smooth'});t.style.outline='2px solid #f2b134';setTimeout(()=>t.style.outline='',1400)}});
+ const nb=$('chNew');if(nb)nb.hidden=CH.pinned||!CH.newCount;
+}
+function chatNewBtn(){
+ const nb=$('chNew');if(!nb)return;
+ nb.textContent='⬇ '+CH.newCount+' پیام جدید';
+ nb.hidden=CH.pinned||!CH.newCount;
 }
 function chatLocked(msg){
- const log=$('chLog');if(log)log.innerHTML='<div style="font-size:13px;line-height:1.9;text-align:center;margin:auto;max-width:360px">'+msg+'</div>';
+ const log=chatLogBox();if(log)log.innerHTML='<div style="font-size:13px;line-height:1.9;text-align:center;margin:auto;max-width:360px">'+msg+'</div>';
  const i=$('chIn'),s=$('chSend');if(i)i.disabled=true;if(s)s.disabled=true;
 }
+const chatWakeMsg=(n,m)=>chatStatus('سرور در حال بیدار شدن است… تلاش '+n+' از '+m);
 async function chatRefresh(){
- if(CH.busy)return;
+ if(CH.loading||CH.busy)return;
  const base=SRVBASE();
  if(!base){chatLocked('گفتگو فقط وقتی بازی از آدرس سایت باز شده باشد کار می‌کند.');return}
  if(!UID){chatLocked('برای گفتگو اول وارد حساب شو.<br><button id="chLogin" style="margin-top:8px">👤 ورود یا ساخت حساب</button>');const b=$('chLogin');if(b)b.onclick=()=>profileOpen();return}
- const r=await pfFetch(base+'/api/list?path=chat',{headers:{Authorization:'Bearer '+PF_TOKEN},timeout:20000});
- if(r.net){chatSetStatus(pfMsg(r,'گفتگو بارگذاری نشد'));return}
- if(!r.ok){chatLocked(esc(pfMsg(r,'گفتگو بارگذاری نشد'))+'<br><button id="chLogin" style="margin-top:8px">👤 ورود دوباره</button>');const b=$('chLogin');if(b)b.onclick=()=>profileOpen();return}
- const i=$('chIn'),s=$('chSend');if(i)i.disabled=false;if(s)s.disabled=false;
- const rows=(Array.isArray(r.json)?r.json:[]).filter(x=>x&&x.id);
- const key=rows.length+':'+(rows.length?rows[rows.length-1].id:'');
- if(key!==CH.ids){CH.ids=key;chatRender(rows)}
- chatSetStatus('');
+ CH.loading=true;
+ try{
+  const hd={Authorization:'Bearer '+PF_TOKEN};
+  const r=await pfWake(base+'/api/list?path=chat',{headers:hd,timeout:25000},chatWakeMsg);
+  if(r.net){chatStatus(pfMsg(r,'گفتگو بارگذاری نشد'));return}
+  if(!r.ok){chatLocked(esc(pfMsg(r,'گفتگو بارگذاری نشد'))+'<br><button id="chLogin" style="margin-top:8px">👤 ورود دوباره</button>');const b=$('chLogin');if(b)b.onclick=()=>profileOpen();return}
+  const i=$('chIn'),s=$('chSend');if(i)i.disabled=false;if(s&&!CH.cool)s.disabled=false;
+  const rows=(Array.isArray(r.json)?r.json:[]).filter(x=>x&&x.id);
+  if(chatCanStaff()){const rr=await pfFetch(base+'/api/list?path=chatreport',{headers:hd,timeout:20000});if(rr.ok&&Array.isArray(rr.json))CH.reports=rr.json.filter(x=>x&&x.id)}
+  const key=rows.map(x=>x.id).join(',');
+  const changed=key!==CH.lastKey;
+  if(changed){
+   const oldIds=new Set(CH.rows.map(x=>x.id));
+   const added=rows.filter(x=>!oldIds.has(x.id)&&x.uid!==UID).length;
+   CH.rows=rows;CH.lastKey=key;
+   if(!CH.pinned&&added)CH.newCount+=added;
+   chatRender(false);chatNewBtn();
+  }
+  if(chatCanStaff())chatHead();
+  chatStatus('');
+ }finally{CH.loading=false}
 }
 async function chatSend(){
  if(CH.busy)return;
- let sent=false;
+ if(CH.cool){chatStatus('کمی صبر کن و دوباره بفرست');return}
  const i=$('chIn');if(!i)return;
  const text=i.value.replace(/\r/g,'').trim();
- if(!text){chatSetStatus('پیام خالی است');return}
- if([...text].length>300){chatSetStatus('پیام بیش از ۳۰۰ نویسه است');return}
+ if(!text){chatStatus('پیام خالی است');return}
+ if([...text].length>300){chatStatus('پیام بیش از ۳۰۰ نویسه است');return}
  const base=SRVBASE();if(!base||!UID)return;
  const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  CH.busy=true;
  const btn=$('chSend');if(btn){btn.disabled=true;btn.textContent='در حال ارسال…'}
+ let sent=false;
  try{
   const body={text};if(CH.replyTo)body.replyTo={id:CH.replyTo.id,name:CH.replyTo.name,text:CH.replyTo.text};
-  const r=await pfFetch(base+'/api/doc?path=chat/'+encodeURIComponent(id),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+PF_TOKEN},body:JSON.stringify(body),timeout:20000});
-  if(r.ok){i.value='';CH.replyTo=null;chatReplyBar();const c=$('chCnt');if(c)c.textContent='۰ / ۳۰۰';CH.ids='';chatSetStatus('ارسال شد ✓');sent=true}
-  else chatSetStatus(pfMsg(r,'پیام ارسال نشد'));
+  const r=await pfFetch(base+'/api/doc?path=chat/'+encodeURIComponent(id),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+PF_TOKEN},body:JSON.stringify(body),timeout:25000});
+  if(r.ok){i.value='';CH.replyTo=null;chatReplyBar();const c=$('chCnt');if(c)c.textContent='۰ / ۳۰۰';CH.pinned=true;CH.newCount=0;chatStatus('ارسال شد ✓');sent=true}
+  else chatStatus(pfMsg(r,'پیام ارسال نشد؛ متن را نگه داشتم، دوباره بزن'));
  }finally{CH.busy=false;if(btn){btn.disabled=false;btn.textContent='ارسال'}}
- if(sent)await chatRefresh();
+ if(sent){
+  CH.cool=2;let left=2;
+  clearInterval(CH.cdT);CH.cdT=setInterval(()=>{left--;const b=$('chSend');if(left<=0){clearInterval(CH.cdT);CH.cool=0;if(b){b.disabled=false;b.textContent='ارسال'}}else if(b)b.textContent='صبر '+left+'…'},1000);
+  await chatRefresh();
+ }
+}
+async function chatReport(mid,reason){
+ const base=SRVBASE();if(!base||!UID)return;
+ const r=await pfFetch(base+'/api/doc?path=chatreport/'+encodeURIComponent(mid+'--'+UID),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+PF_TOKEN},body:JSON.stringify({msgId:mid,reason}),timeout:20000});
+ CH.reporting=null;
+ if(r.ok)chatStatus('گزارش ثبت شد. مدیر بررسی می‌کند ✓');
+ else if(r.status===409)chatStatus('این پیام را قبلاً گزارش داده‌ای');
+ else chatStatus(pfMsg(r,'گزارش ثبت نشد'));
+ chatRender(false);
+}
+async function chatModerate(kind,id,btn){
+ const base=SRVBASE();if(!base||!UID)return;
+ if(btn&&!btn.dataset.armed){btn.dataset.armed='1';const old=btn.textContent;btn.textContent='مطمئنی؟ دوباره بزن';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.armed;btn.textContent=old}},3000);return}
+ const path=kind==='msg'?'chat/'+id:'chatreport/'+id;
+ const r=await pfFetch(base+'/api/doc?path='+encodeURIComponent(path),{method:'DELETE',headers:{Authorization:'Bearer '+PF_TOKEN},timeout:20000});
+ if(r.ok){chatStatus(kind==='msg'?'پیام حذف شد':'گزارش بسته شد');CH.lastKey='';await chatRefresh()}
+ else chatStatus(pfMsg(r,'عملیات انجام نشد'));
 }
 function chatOpen(){
  if(state==='pick')$('over').hidden=true;
  const d=pnl('<div class="nat" id="chRoot" style="display:flex;flex-direction:column;gap:6px;max-width:600px">'
-  +'<b>🗨️ چت سراسری</b>'
+  +'<div id="chHead" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>🗨️ چت سراسری</b></div>'
   +'<div id="chSt" role="status" style="font-size:12px;opacity:.8;min-height:16px"></div>'
-  +'<div id="chLog" role="log" aria-live="polite" aria-label="پیام‌های گفتگو" style="height:min(50vh,400px);overflow:auto;background:#06101c;border:1px solid #1c3550;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px"></div>'
+  +'<div style="position:relative"><div id="chLog" role="log" aria-live="polite" aria-label="پیام‌های گفتگو" style="height:min(50vh,420px);overflow:auto;background:#06101c;border:1px solid #1c3550;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px"></div>'
+  +'<button id="chNew" hidden style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:12px;box-shadow:0 2px 8px #0008">⬇ پیام جدید</button></div>'
   +'<div id="chRp" style="display:none;font-size:12px;background:#0d2238;border-radius:8px;padding:6px 8px"></div>'
   +'<div style="display:flex;gap:6px;align-items:flex-end"><textarea id="chIn" maxlength="300" rows="2" aria-label="متن پیام" placeholder="پیام بنویس…" style="flex:1;resize:vertical"></textarea><button id="chSend">ارسال</button></div>'
   +'<div style="font-size:11px;opacity:.7;display:flex;justify-content:space-between;gap:8px"><span>Enter = ارسال، Shift+Enter = خط جدید</span><span id="chCnt">۰ / ۳۰۰</span></div>'
@@ -689,7 +762,10 @@ function chatOpen(){
  i.oninput=()=>{const c=$('chCnt');if(c)c.textContent=[...i.value].length+' / ۳۰۰'};
  i.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();chatSend()}};
  $('chSend').onclick=chatSend;
- CH.ids='';chatReplyBar();
+ const log=$('chLog');
+ log.addEventListener('scroll',()=>{CH.pinned=log.scrollHeight-log.scrollTop-log.clientHeight<60;if(CH.pinned){CH.newCount=0;chatNewBtn()}},{passive:true});
+ $('chNew').onclick=()=>{CH.pinned=true;CH.newCount=0;chatNewBtn();log.scrollTop=log.scrollHeight};
+ CH.lastKey='';CH.view='log';CH.reporting=null;CH.pinned=true;CH.newCount=0;chatReplyBar();chatHead();
  clearInterval(CH.timer);
  chatRefresh();
  CH.timer=setInterval(()=>{if(!d.isConnected||d.hidden){clearInterval(CH.timer);CH.timer=null;return}if(document.hidden)return;chatRefresh()},4000);
@@ -917,7 +993,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.83.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.84.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -1050,6 +1126,17 @@ async function pfReq(url,opts,btn,busyText){
  try{return await pfFetch(url,opts)}
  finally{PF_BUSY=false; if(btn){btn.disabled=false;btn.textContent=old}}
 }
+/* سرور رایگان بعد از بیکاری می‌خوابد؛ درخواست‌های ناموفق شبکه‌ای یا ۵۰۲/۵۰۳ را چند بار با فاصله‌ی بیشتر تکرار می‌کنیم */
+async function pfWake(url,opts,onWait){
+ const delays=[2000,3000,4000,6000,8000,10000];
+ let r=await pfFetch(url,opts);
+ for(let i=0;i<delays.length&&(r.net||r.status===502||r.status===503||r.status===504);i++){
+  if(onWait)onWait(i+2,delays.length+1);
+  await new Promise(res=>setTimeout(res,delays[i]));
+  r=await pfFetch(url,opts);
+ }
+ return r;
+}
 /* پیام فارسی برای هر نوع خطا؛ 404 بدون پاسخ JSON یعنی آدرس سرور اشتباه است، نه نبودن حساب */
 function pfMsg(res,fallback){
  if(res.net)return res.timeout?'سرور دیر جواب داد. اگر سرویس خواب بوده، ۳۰ تا ۶۰ ثانیه صبر کن و دوباره تلاش کن.':'اتصال به سرور برقرار نشد. اینترنت یا آدرس سرور را بررسی کن.';
@@ -1065,7 +1152,7 @@ function pfNameError(n){return PF_NAME_RE.test(n)?'':'نام نمایشی بای
 /* وضعیت مالک فقط از سرور (/api/owner-status) خوانده می‌شود؛ undefined = هنوز نپرسیده، null = بررسی نشد */
 let OWNER_STATE=undefined, ACCOUNT_ERR='';
 function ownerText(){return OWNER_STATE===undefined?'در حال بررسی…':OWNER_STATE===null?'بررسی نشد (سرور پاسخ نداد)':OWNER_STATE?'ثبت شده':'هنوز ثبت نشده'}
-async function checkOwnerState(){const base=SRVBASE();if(!base)return;const st=await pfFetch(base+'/api/owner-status',{cache:'no-store',timeout:20000});OWNER_STATE=(st.ok&&st.json)?!!st.json.ownerExists:null;const el=$('pown');if(el)el.textContent=ownerText()}
+async function checkOwnerState(){const base=SRVBASE();if(!base)return;const el=$('pown');const st=await pfWake(base+'/api/owner-status',{cache:'no-store',timeout:20000},(n,m)=>{if(el)el.textContent='سرور در حال بیدار شدن است… تلاش '+n+' از '+m});OWNER_STATE=(st.ok&&st.json)?!!st.json.ownerExists:null;if(el)el.textContent=ownerText()}
 async function saveDisplayName(){const m=$('pdm'),btn=$('pdb');const n=pfCleanName($('pdn').value);const ne=pfNameError(n);
  if(ne)return m.textContent=ne;
  if(n===UNAME)return m.textContent='همین نام الان ثبت شده است';
@@ -1084,7 +1171,9 @@ async function authGo(){
  if(!u||!pw)return msg.textContent='نام کاربری و رمز را بنویس';
  if(!/^[a-z0-9_]{3,16}$/.test(u))return msg.textContent='نام کاربری: ۳ تا ۱۶ حرف انگلیسی، عدد یا _';
  if(pw.length<6)return msg.textContent='رمز حداقل ۶ حرف باشد';
- const post=(kind)=>pfReq(base+'/api/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:pw,name:nm}),timeout:90000},btn,'در حال بررسی…');
+ const post=(kind)=>{if(PF_BUSY)return Promise.resolve({busy:true});PF_BUSY=true;const old=btn.textContent;btn.disabled=true;btn.textContent='در حال بررسی…';
+ return pfWake(base+'/api/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:pw,name:nm}),timeout:45000},(n,m)=>{clearTimeout(slow);msg.textContent='سرور در حال بیدار شدن است… تلاش '+n+' از '+m+' (سرویس رایگان ممکن است تا ۶۰ ثانیه طول بکشد)'})
+  .finally(()=>{PF_BUSY=false;btn.disabled=false;btn.textContent=old})};
  const SLOW=()=>{msg.textContent='سرور در حال بیدار شدن است (سرویس رایگان، گاهی تا ۶۰ ثانیه). صبر کن…'};
  let registered=false;
  msg.textContent='در حال انجام…';
