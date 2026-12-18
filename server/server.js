@@ -156,12 +156,30 @@ function canWrite(user, p, ex) {
   if (seg[0] === 'matches') return true;
   if (seg[0] === 'feedback' && seg.length === 2) return existing ? user.staff : true;
   if (seg[0] === 'unposts' && seg.length === 2) return existing ? (user.staff || ex.uid === user.username) : true;
+  if (seg[0] === 'chat' && seg.length === 2) return existing ? user.staff : true;
   return false;
+}
+const CHAT_MAX = 300, CHAT_COOLDOWN = 2000, CHAT_LIST = 200;
+const chatLast = new Map();
+/* پیام گفتگوی سراسری: نویسنده و زمان را سرور تعیین می‌کند؛ فیلدهای اضافه دور ریخته می‌شوند */
+function chatDoc(user, id, body) {
+  const text = typeof body.text === 'string' ? body.text.replace(/\r/g, '').trim() : '';
+  if (!text) return { error: 'متن پیام خالی است' };
+  if ([...text].length > CHAT_MAX) return { error: 'پیام بیش از ۳۰۰ نویسه است' };
+  let replyTo = null;
+  if (body.replyTo && typeof body.replyTo === 'object') {
+    const r = body.replyTo;
+    const rid = String(r.id || '').slice(0, 80);
+    if (rid) replyTo = { id: rid, name: String(r.name || '').slice(0, 40), text: String(r.text || '').slice(0, 120) };
+  }
+  const acc = store.accounts[user.username] || {};
+  return { doc: { id, uid: user.username, name: String(acc.name || user.username).slice(0, 40), text, replyTo, at: Date.now() } };
 }
 function listRows(user, p) {
   const prefix = p + '/';
   const rows = Object.keys(store.docs).filter(k => k.startsWith(prefix) && !k.slice(prefix.length).includes('/')).map(k => store.docs[k]);
   if (p === 'feedback' && !(user && user.staff)) return rows.filter(r => user && r.uid === user.username);
+  if (p === 'chat') return rows.sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-CHAT_LIST);
   return rows;
 }
 function readBody(req) {
@@ -293,6 +311,16 @@ const server = http.createServer(async (req, res) => {
       }
       if (req.method === 'PUT') {
         if (!canWrite(user, p, store.docs[p])) return send(res, 403, { error: 'دسترسی نداری' });
+        const seg = p.split('/');
+        if (seg[0] === 'chat' && seg.length === 2 && store.docs[p] === undefined) {
+          const now = Date.now();
+          if (now - (chatLast.get(user.username) || 0) < CHAT_COOLDOWN) return send(res, 429, { error: 'کمی صبر کن و دوباره بفرست' });
+          const c = chatDoc(user, seg[1], await readBody(req));
+          if (c.error) return send(res, 400, { error: c.error });
+          chatLast.set(user.username, now);
+          store.docs[p] = c.doc; await save();
+          return send(res, 200, { ok: true, doc: c.doc });
+        }
         store.docs[p] = await readBody(req); await save();
         return send(res, 200, { ok: true });
       }

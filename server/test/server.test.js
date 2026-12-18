@@ -229,3 +229,48 @@ test('inbox: owner sees every message and can reply; players see only their own 
   assert.equal(pr.json.data.bio, 'سلام');
   assert.equal(pr.status, 200);
 });
+
+test('global chat: signed-in players post and reply; the server sets author and time, enforces limits, and only staff change messages', async () => {
+  const ownerTok = (await login(owner.username, owner.password)).json.token;
+  const a = await call('POST', '/api/register', { body: { username: 'chatp1', password: 'chat-pass-1', name: 'گفتگوگر یک' } });
+  const b = await call('POST', '/api/register', { body: { username: 'chatp2', password: 'chat-pass-2', name: 'گفتگوگر دو' } });
+  assert.equal(a.status, 200); assert.equal(b.status, 200);
+
+  // anonymous users cannot post or read
+  assert.equal((await call('PUT', '/api/doc?path=chat/c-anon', { body: { text: 'سلام' } })).status, 403);
+  assert.equal((await call('GET', '/api/list?path=chat')).status, 403);
+
+  // a post is stamped with the real author and name, whatever the body claims
+  const p1 = await call('PUT', '/api/doc?path=chat/c1', { token: a.json.token, body: { text: '  سلام به همه  ', uid: 'someone-else', name: 'جعلی', at: 1 } });
+  assert.equal(p1.status, 200);
+  const list1 = await call('GET', '/api/list?path=chat', { token: b.json.token });
+  const m1 = list1.json.find(m => m.id === 'c1');
+  assert.ok(m1, 'the other player sees the message');
+  assert.equal(m1.uid, 'chatp1'); assert.equal(m1.name, 'گفتگوگر یک'); assert.equal(m1.text, 'سلام به همه');
+  assert.ok(m1.at > 1000, 'time is set by the server');
+
+  // cooldown: an immediate second post is refused
+  const quick = await call('PUT', '/api/doc?path=chat/c2', { token: a.json.token, body: { text: 'زود' } });
+  assert.equal(quick.status, 429);
+  await new Promise(r => setTimeout(r, 2100));
+
+  // empty and too long messages are refused
+  assert.equal((await call('PUT', '/api/doc?path=chat/c3', { token: a.json.token, body: { text: '   ' } })).status, 400);
+  await new Promise(r => setTimeout(r, 2100));
+  assert.equal((await call('PUT', '/api/doc?path=chat/c4', { token: a.json.token, body: { text: 'ا'.repeat(301) } })).status, 400);
+  await new Promise(r => setTimeout(r, 2100));
+
+  // a reply keeps a short quote of the message it answers
+  const rep = await call('PUT', '/api/doc?path=chat/c5', { token: b.json.token, body: { text: 'سلام به تو', replyTo: { id: 'c1', name: 'گفتگوگر یک', text: 'سلام به همه'.repeat(50) } } });
+  assert.equal(rep.status, 200);
+  const m5 = (await call('GET', '/api/list?path=chat', { token: a.json.token })).json.find(m => m.id === 'c5');
+  assert.equal(m5.replyTo.id, 'c1'); assert.ok(m5.replyTo.text.length <= 120);
+
+  // players cannot change or delete an existing message, not even their own; the owner can
+  assert.equal((await call('PUT', '/api/doc?path=chat/c1', { token: a.json.token, body: { text: 'ویرایش' } })).status, 403);
+  assert.equal((await call('DELETE', '/api/doc?path=chat/c1', { token: b.json.token })).status, 403);
+  assert.equal((await call('DELETE', '/api/doc?path=chat/c1', { token: ownerTok })).status, 200);
+  const after = (await call('GET', '/api/list?path=chat', { token: a.json.token })).json;
+  assert.ok(!after.some(m => m.id === 'c1'), 'deleted by staff');
+  assert.ok(after.some(m => m.id === 'c5'), 'other messages stay');
+});
