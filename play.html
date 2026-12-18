@@ -55,7 +55,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۸۰.۰</h1>
+<header><h1>پرشین فرانت ۵.۸۱.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
@@ -506,6 +506,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.81.0','۱. ساخت حساب و ورود سریع‌تر شد: حساب بلافاصله بعد از جواب سرور نشان داده می‌شود و دیگر به درخواست دوم وابسته نیست. ۲. وقتی سرور خواب بوده، پیام «سرور در حال بیدار شدن است» نمایش داده می‌شود. ۳. منوی «مدیریت» برای مالک و مدیران بلافاصله بعد از ورود ظاهر می‌شود. ۴. نام کاربری بعد از خروج یا بارگذاری دوباره پر می‌شود (رمز ذخیره نمی‌شود).'],
 ['5.80.0','۱. بخش «پیام‌های کاربران» به حساب مالک و مدیران اضافه شد: پیام‌ها را فیلتر و جستجو می‌کنی، پاسخ می‌دهی و موردها را حل‌شده علامت می‌زنی. ۲. پاسخ‌ها برای کاربر در حساب نشان داده می‌شود. ۳. پروفایل عمومی در تنظیمات حساب: آواتار و معرفی کوتاه. ۴. اشکال حل شد: بارگذاری پروفایل نام نمایشی حساب را خالی نمی‌کرد. ۵. منوی «مدیریت» برای مدیران هم باز است.'],
 ['5.79.0','۱. دکمه‌ی «ناو جنگی» وقتی ۱۰ ناو دارید دیگر طلا کم نمی‌کند و پیام «حداکثر ۱۰ ناو جنگی دارید» نشان داده می‌شود؛ قبلاً هزینه گرفته می‌شد و ناو اضافه نمی‌شد. ۲. در صفحه‌ی نقشه‌ی جهان‌گشا برای گوشی‌ها، ستون ابزارها روی نقشه نمی‌افتد؛ با دکمه‌ی «🧰 ابزارها» باز و بسته می‌شود و بعد از انتخاب هر گزینه خودش بسته می‌شود.'],
 ['5.78.0','۱. نشان پایتخت هر کشور حالا در محل واقعی پایتخت همان کشور روی نقشه‌ی جهان‌گشا قرار می‌گیرد؛ قبلاً بیشتر نشان‌ها در استان‌های اشتباه بودند؛ ۲. نقطه‌ی اضافه‌ی کنار نام استان‌ها حذف شد و در بزرگ‌نمایی زیاد، کنار نام هر استان یک نشان 📍 دیده می‌شود؛ ۳. نشان پایتخت با حاشیه‌ی طلایی از نشان استان‌ها متمایز است و با زوم و جابه‌جایی نقشه همراه مختصات واقعی خودش حرکت می‌کند؛ ۴. خطای دکمه‌های اقتصادی قبل از شروع بازی (وام، مالیات ویژه، کمک بشردوستانه) برطرف شد؛ ۵. مرزها، مالکیت استان‌ها، همسایگی‌ها و قوانین بازی تغییر نکرده‌اند.'],
@@ -819,7 +820,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.80.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.81.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -864,11 +865,13 @@ async function setupBox(){
   el.innerHTML='<div style="margin-top:12px;border-top:1px solid #2a4a6a;padding-top:8px"><b>✅ حساب مالک ساخته شد</b><p style="font-size:12px">این اطلاعات فقط همین یک بار نشان داده می‌شود. همین حالا یادداشت کن:</p><div dir="ltr" style="font-family:monospace;background:#0b1622;padding:8px;border-radius:6px;user-select:all">نام کاربری: '+esc(res.json.username)+'<br>رمز: '+esc(res.json.password)+'</div><p style="font-size:12px">حالا با همین نام کاربری و رمز از فرم بالا وارد شو.</p></div>';
  };
 }
+function applyAccount(j){UID=j.username||null;UNAME=j.name||j.username||'';pname=UNAME;OWNER=!!j.owner;ADMIN=!!j.admin;CLAIMABLE=false;try{if(UID)localStorage.setItem('pf-user',UID)}catch(e){}}
+function lastUser(){try{return localStorage.getItem('pf-user')||''}catch(e){return ''}}
 async function refreshAccount(){const base=SRVBASE();if(!base||!PF_TOKEN){UID=null;OWNER=false;ADMIN=false;return}
  const r=await pfFetch(base+'/api/me',{headers:{Authorization:'Bearer '+PF_TOKEN},timeout:20000});
  if(r.net){ACCOUNT_ERR=pfMsg(r,'اطلاعات حساب بارگذاری نشد');return}
  if(!r.ok){PF_TOKEN='';UID=null;OWNER=false;ADMIN=false;ACCOUNT_ERR='';return}
- ACCOUNT_ERR='';const j=r.json||{};UID=j.username;UNAME=j.name||j.username;pname=UNAME;OWNER=!!j.owner;ADMIN=!!j.admin;CLAIMABLE=false}
+ ACCOUNT_ERR='';applyAccount(r.json||{})}
 async function adminBox(){
  const el=$('padm'),base=SRVBASE();if(!el||!base)return;
  const H={'Content-Type':'application/json',Authorization:'Bearer '+PF_TOKEN};
@@ -897,7 +900,7 @@ function authPanel(){if(state==='pick')$('over').hidden=true;
   h+='<p style="font-size:12px">حساب محلی روی همین گوشی ساخته می‌شود.</p><div style="margin-top:6px"><input id="plu" dir="ltr" maxlength="16" placeholder="نام کاربری (انگلیسی)" style="width:90%"></div><div style="margin-top:4px"><input id="pln" maxlength="20" placeholder="نام نمایشی" style="width:90%"></div><div style="margin-top:8px"><button id="plc">ساخت / ورود حساب محلی</button></div>';
  } else {
   h+='<p style="font-size:12px">اگر حساب داری وارد شو؛ اگر نداری، همین فرم را با یک نام نمایشی بفرست تا حساب ساخته شود.</p>'+
-   '<div style="margin-top:8px"><input id="pau" dir="ltr" maxlength="16" placeholder="نام کاربری (انگلیسی)" style="width:90%"></div>'+
+   '<div style="margin-top:8px"><input id="pau" dir="ltr" maxlength="16" placeholder="نام کاربری (انگلیسی)" value="'+esc(lastUser())+'" style="width:90%"></div>'+
    '<div style="margin-top:4px"><input id="pap" type="password" maxlength="60" placeholder="رمز (حداقل ۶ حرف)" style="width:90%"></div>'+
    '<div style="margin-top:4px"><input id="pan" maxlength="20" placeholder="نام نمایشی (فقط برای حساب جدید)" style="width:90%"></div>'+
    '<div style="margin-top:8px"><button id="pgo">ورود / ساخت حساب</button></div><div id="psetup"></div>';
@@ -984,20 +987,28 @@ async function authGo(){
  if(!u||!pw)return msg.textContent='نام کاربری و رمز را بنویس';
  if(!/^[a-z0-9_]{3,16}$/.test(u))return msg.textContent='نام کاربری: ۳ تا ۱۶ حرف انگلیسی، عدد یا _';
  if(pw.length<6)return msg.textContent='رمز حداقل ۶ حرف باشد';
- const post=(kind)=>pfReq(base+'/api/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:pw,name:nm})},btn,'در حال بررسی…');
+ const post=(kind)=>pfReq(base+'/api/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:pw,name:nm}),timeout:90000},btn,'در حال بررسی…');
+ const SLOW=()=>{msg.textContent='سرور در حال بیدار شدن است (سرویس رایگان، گاهی تا ۶۰ ثانیه). صبر کن…'};
+ let registered=false;
  msg.textContent='در حال انجام…';
+ let slow=setTimeout(SLOW,2500);
  let res=await post('login');
+ clearTimeout(slow);
  if(res.busy)return;
  const unknown=res.status===404&&res.json&&res.json.error==='این حساب وجود ندارد';
  if(unknown){
   const ne=pfNameError(nm);
   if(ne){if($('pan'))$('pan').focus();return msg.textContent='این نام کاربری هنوز ساخته نشده است. در کادر «نام نمایشی» (پایین‌تر) یک نام بنویس و دوباره بزن. '+ne}
-  res=await post('register');
+  slow=setTimeout(SLOW,2500);
+ res=await post('register');
+ clearTimeout(slow);registered=true;
   if(res.busy)return;
  }
  if(!res.ok)return msg.textContent=pfMsg(res,'خطا در ورود یا ساخت حساب');
- PF_TOKEN=res.json.token; msg.textContent='ورود انجام شد';
- await refreshAccount(); authPanel(); if($('ownb0'))$('ownb0').hidden=!(OWNER||ADMIN);
+ PF_TOKEN=res.json.token; applyAccount(res.json);
+ if($('ownb0'))$('ownb0').hidden=!(OWNER||ADMIN);
+ authPanel();
+ if($('pam'))$('pam').textContent=registered?'حساب ساخته شد و وارد شدی ✓':'وارد شدی ✓';
 }
 function profileOpen(){if(HTTPMODE||!(window.claude&&window.claude.use))return authPanel();if(state==='pick')$('over').hidden=true;
  pnl('<div class="nat"><b>👤 حساب بازی</b><p style="font-size:12px">نام کاربری‌ات را برای دوستانت می‌بینند تا در بازی پیدایت کنند. ورود جداگانه لازم نیست؛ همان حساب Claude استفاده می‌شود.</p>'+
