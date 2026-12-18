@@ -1,0 +1,22 @@
+name: keep-alive
+# پینگ زنده‌نگه‌دار سرور رایگان Render: هر ۱۰ دقیقه سلامت سرور را می‌خواند تا سرور به خواب نرود.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping API health
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /tmp/h.json -w '%{http_code}' --max-time 90 https://persian-front-api-yfbi.onrender.com/api/health || echo 000)
+            echo "attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then cat /tmp/h.json; echo; exit 0; fi
+            sleep 20
+          done
+          echo "server did not answer 200"; exit 1
