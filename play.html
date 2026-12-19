@@ -540,7 +540,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
-['5.88.0','۱. تالار نبردها اضافه شد: از منوی ☰ بخش «🎮 بازی» وضعیت نبرد جاری، تعداد کشورهای زنده و بازیکنان انسانی را می‌بینی. فهرست چند سرور هنوز ساخته نشده است.\n۲. نوار ناوبری پایین صفحه در موبایل: خانه، پیام‌ها، زرادخانه و تنظیمات.\n۳. دکمه‌ی زرادخانه، کاشی‌های موشکی را باز و به گروه موشک‌ها می‌برد.'],['5.87.0','۱. ظاهر دکمه‌ها و منوها بازطراحی شد: کارت‌های شیشه‌ای تیره با حاشیه‌ی فیروزه‌ای و طلایی، و آیکن‌ها در کاشی‌های گرد.\n۲. کارت فرمانده بالای منو اضافه شد؛ نام، طلا و نیروی بازیکن را نشان می‌دهد.\n۳. شماره‌ی ساخت از رابط حذف شد؛ «تغییرات نسخه‌ها» به «تغییرات بازی» تغییر کرد.'],
+['5.88.1','۱. نوار پایین جهان‌گشا به چهار بخش هم‌اندازه‌ی بازی اصلی تبدیل شد و فهرست کشورها در انتخاب کشور خواناتر است.\n۲. منوی سایت به یک کشوی کناری با آیکن، دکمه‌ی بستن، کلید Esc و دکمه‌ی «ورود به بازی» تبدیل شد؛ نوار بالای سایت هنگام اسکرول ثابت است.\n۳. کره‌ی زمین صفحه‌ی اول دیگر نقطه‌ی سرگردان در گوشه‌ی بالا ندارد.'],['5.88.0','۱. تالار نبردها اضافه شد: از منوی ☰ بخش «🎮 بازی» وضعیت نبرد جاری، تعداد کشورهای زنده و بازیکنان انسانی را می‌بینی. فهرست چند سرور هنوز ساخته نشده است.\n۲. نوار ناوبری پایین صفحه در موبایل: خانه، پیام‌ها، زرادخانه و تنظیمات.\n۳. دکمه‌ی زرادخانه، کاشی‌های موشکی را باز و به گروه موشک‌ها می‌برد.'],['5.87.0','۱. ظاهر دکمه‌ها و منوها بازطراحی شد: کارت‌های شیشه‌ای تیره با حاشیه‌ی فیروزه‌ای و طلایی، و آیکن‌ها در کاشی‌های گرد.\n۲. کارت فرمانده بالای منو اضافه شد؛ نام، طلا و نیروی بازیکن را نشان می‌دهد.\n۳. شماره‌ی ساخت از رابط حذف شد؛ «تغییرات نسخه‌ها» به «تغییرات بازی» تغییر کرد.'],
 ['5.86.0','۱. موشک هسته‌ای واقعی‌تر شد: شعاع تخریب کلاهک اتمی حدود دو برابر و کلاهک هیدروژنی و قاره‌پیماها بزرگ‌تر شدند؛ هسته‌ی مرکزی کاملاً از بین می‌رود و تلفات نیرو تا ۹۰٪ می‌رسد. موشک‌های معمولی تغییری نکردند.\n۲. قیمت بمب اتمی از ۷۰۰ به ۱۸۰۰ طلا رسید تا سلاح اقتصادی و بی‌هزینه نباشد.\n۳. چت سراسری سریع‌تر شد: پیام‌های جدید هر ۱٫۵ ثانیه (قبلاً ۴ ثانیه) خوانده می‌شوند.\n۴. سرور رایگان کمتر می‌خوابد: وقتی بازی باز است، هر ۴ دقیقه سلامت سرور خوانده می‌شود و پینگ زنده‌نگه‌دار هر ۵ دقیقه اجرا می‌شود. (سرور رایگان Render بدون فعالیت طولانی همچنان می‌خوابد.)'],
 ['5.85.0','۱. مدیریت گفتگو: مالک و مدیران می‌توانند کاربری را یک ساعت بی‌صدا کنند؛ کاربر بی‌صدا شده تا پایان زمان نمی‌تواند در چت بنویسد و پیامش با توضیح زمان پایان نمایش داده می‌شود. فهرست بی‌صدا شده‌ها در بخش گزارش‌ها هست و هر کدام را می‌توان زودتر رفع کرد.\n۲. آیکن‌ها یکدست شدند: نوار بالا و پایین، دکمه‌ی ☰ و منوها و پنل‌ها همه آیکن خطی طلایی دارند. وضعیت پیام‌های چت چند ثانیه دیده می‌شود و خودکار پاک می‌شود.\n۳. صدای پرتاب موشک: وقتی چند موشک پشت‌سرهم شلیک می‌شوند، صدا دیگر قطع‌وصل یا خش‌خش ندارد؛ حداکثر پنج صدای پرتاب هم‌زمان پخش می‌شود و سطح صدا کنترل شده است.\n۴. پروفایل و بازخورد امن‌تر شد: معرفی تا ۱۶۰ حرف، آواتار فقط از فهرست مجاز، و نام کاربری عمومی یکتا. هر بازیکن فقط بازخورد خودش را می‌بیند؛ مالک و مدیران همه را می‌بینند و نویسنده‌ی بازخورد از حساب ورودی تعیین می‌شود.\n۵. کد راه‌اندازی مالک دیگر در لاگ سرور چاپ نمی‌شود؛ از تنظیمات سرور (OWNER_SETUP_CODE) خوانده می‌شود و ساخت مالک بدون تغییر ادامه دارد.\n۶. بازی سریع‌تر آغاز می‌شود: نقشه‌ی جهان‌گشا فقط وقتی برای اولین بار باز می‌شود بارگذاری می‌شود و حدود ۸۰۰ کیلوبایت از کدِ اولیه کم شد.'],
 ['5.84.0','۱. ورود و ساخت حساب وقتی سرور رایگان در حال بیدار شدن است، خودکار دوباره تلاش می‌کند و تعداد تلاش‌ها را نشان می‌دهد؛ دیگر به‌جای «اتصال برقرار نشد» از همان ابتدا رها نمی‌شود.\n۲. وضعیت مالک در حساب کاربری هم همین‌طور صبر می‌کند و بعد از بیدار شدن سرور نشان داده می‌شود.\n۳. چت سراسری پیشرفته‌تر شد: پیام‌های پشت‌سرهم از یک نفر گروه‌بندی می‌شوند، با «⬇ پیام جدید» به پیام‌های تازه می‌پری، و با «↩» روی نقل‌قول می‌توانی به پیام اصلی برگردی.\n۴. بازیکنان می‌توانند پیام نامناسب را با «⚑ گزارش» گزارش کنند. مالک و مدیران فهرست گزارش‌ها را می‌بینند و پیام را حذف یا گزارش را رد می‌کنند.\n۵. هر کاربر فقط یک بار برای هر پیام گزارش می‌دهد. متن پیام‌ها همیشه به‌صورت متن ساده نمایش داده می‌شود.'],
@@ -1110,7 +1110,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.88.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.88.1";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -1816,12 +1816,15 @@ window.addEventListener('pagehide',()=>{if(state==='play'&&!MP)saveGame(AUTOK)})
 #jg .jgRow>span:first-child{flex:1 1 150px}
 .jgPH{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .jgRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #22334a}
-.jgNav{display:flex;gap:4px;padding:6px;background:#131d2a}
-.jgNav button{flex:1;font-size:11px;padding:7px 2px}
+.jgNav{display:flex;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0b1620ee;border-top:1px solid #17c3b255}
+.jgNav button{flex:1 1 0;min-width:0;min-height:52px;font-size:11px;line-height:1.35;padding:6px 2px;white-space:normal;overflow:hidden;background:#13263a;border:1px solid #17c3b244;color:#e7ecf2;border-radius:12px}
+.jgNav button[aria-pressed="true"],.jgNav button:focus-visible{border-color:#f2b134;box-shadow:0 0 0 1px #f2b134 inset}
 .jgModal{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:6}
 .jgModal[hidden]{display:none}
-.jgCard{background:#1a1622;border:1px solid #6b2b2b;border-radius:14px;padding:16px;max-width:320px;width:86%;text-align:center;max-height:90vh;overflow-y:auto;box-sizing:border-box}
+.jgCard{background:#1a1622;border:1px solid #6b2b2b;border-radius:14px;padding:14px;max-width:400px;width:92%;text-align:center;max-height:90vh;overflow-y:auto;box-sizing:border-box}
 .jgGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.jgGrid button{font-size:12px;line-height:1.5;min-height:52px;padding:6px 4px;white-space:normal}
+@media (max-width:360px){.jgGrid{grid-template-columns:1fr}}
 .jgCard h3{margin:0 0 8px;color:#ff8a8a}
 .jgCard .acts{display:flex;gap:8px;justify-content:center;margin-top:12px}
 
