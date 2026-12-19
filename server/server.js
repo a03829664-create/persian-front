@@ -158,6 +158,7 @@ function canWrite(user, p, ex) {
   if (seg[0] === 'unposts' && seg.length === 2) return existing ? (user.staff || ex.uid === user.username) : true;
   if (seg[0] === 'chat' && seg.length === 2) return existing ? user.staff : true;
   if (seg[0] === 'chatreport' && seg.length === 2) return existing ? user.staff : true;
+  if (seg[0] === 'chatmute' && seg.length === 2) return !!user.staff;
   return false;
 }
 const CHAT_MAX = 300, CHAT_COOLDOWN = 2000, CHAT_LIST = 200;
@@ -182,6 +183,7 @@ function listRows(user, p) {
   if (p === 'feedback' && !(user && user.staff)) return rows.filter(r => user && r.uid === user.username);
   if (p === 'chat') return rows.sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-CHAT_LIST);
   if (p === 'chatreport') return user && user.staff ? rows.sort((a, b) => (a.at || 0) - (b.at || 0)) : [];
+  if (p === 'chatmute') return user && user.staff ? rows : [];
   return rows;
 }
 function readBody(req) {
@@ -313,6 +315,17 @@ const server = http.createServer(async (req, res) => {
       }
       if (req.method === 'PUT') {
         const seg = p.split('/');
+        if (seg[0] === 'chatmute' && seg.length === 2) {
+          if (!user || !user.staff) return send(res, 403, { error: 'دسترسی نداری' });
+          const body = await readBody(req);
+          const target = seg[1];
+          if (!store.accounts[target]) return send(res, 404, { error: 'این حساب پیدا نشد' });
+          if (store.accounts[target].owner || store.accounts[target].admin) return send(res, 403, { error: 'مالک و مدیران سکوت نمی‌شوند' });
+          const mins = Math.min(7 * 24 * 60, Math.max(1, Math.round(Number(body.minutes) || 60)));
+          store.docs[p] = { id: target, uid: target, by: user.username, until: Date.now() + mins * 60000, at: Date.now() };
+          await save();
+          return send(res, 200, { ok: true });
+        }
         if (user && seg[0] === 'chatreport' && seg.length === 2 && store.docs[p] !== undefined && !user.staff) return send(res, 409, { error: 'قبلاً این پیام را گزارش داده‌ای' });
         if (!canWrite(user, p, store.docs[p])) return send(res, 403, { error: 'دسترسی نداری' });
         if (seg[0] === 'chatreport' && seg.length === 2 && store.docs[p] === undefined) {
@@ -327,6 +340,8 @@ const server = http.createServer(async (req, res) => {
         }
         if (seg[0] === 'chat' && seg.length === 2 && store.docs[p] === undefined) {
           const now = Date.now();
+          const mute = store.docs['chatmute/' + user.username];
+          if (mute && mute.until > now) return send(res, 403, { error: 'گفتگو برای تو موقتاً بسته است تا ' + new Date(mute.until).toLocaleTimeString('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit' }) });
           if (now - (chatLast.get(user.username) || 0) < CHAT_COOLDOWN) return send(res, 429, { error: 'کمی صبر کن و دوباره بفرست' });
           const c = chatDoc(user, seg[1], await readBody(req));
           if (c.error) return send(res, 400, { error: c.error });

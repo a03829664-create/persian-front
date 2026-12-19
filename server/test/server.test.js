@@ -303,3 +303,25 @@ test('chat reports: players report once, only staff see and dismiss reports; the
   assert.equal((await call('DELETE', '/api/doc?path=chatreport/rc1--reportp1', { token: a.json.token })).status, 403);
   assert.equal((await call('DELETE', '/api/doc?path=chatreport/rc1--reportp1', { token: ownerTok })).status, 200);
 });
+
+test('chat mute: staff mute a player for a limited time; muted players cannot post; staff and owners cannot be muted', async () => {
+  const ownerTok = (await login(owner.username, owner.password)).json.token;
+  const a = await call('POST', '/api/register', { body: { username: 'mutep1', password: 'mute-pass-1', name: 'سکوت‌شده' } });
+  const b = await call('POST', '/api/register', { body: { username: 'mutep2', password: 'mute-pass-2', name: 'ناظر' } });
+  assert.equal(a.status, 200); assert.equal(b.status, 200);
+  // only staff can mute
+  assert.equal((await call('PUT', '/api/doc?path=chatmute/mutep1', { token: b.json.token, body: { minutes: 5 } })).status, 403);
+  // owner cannot be muted; unknown accounts are refused
+  assert.equal((await call('PUT', '/api/doc?path=chatmute/' + owner.username, { token: ownerTok, body: { minutes: 5 } })).status, 403);
+  assert.equal((await call('PUT', '/api/doc?path=chatmute/nobody-here', { token: ownerTok, body: { minutes: 5 } })).status, 404);
+  // the owner mutes player 1 for 60 minutes; the player cannot post
+  assert.equal((await call('PUT', '/api/doc?path=chatmute/mutep1', { token: ownerTok, body: { minutes: 60 } })).status, 200);
+  const blocked = await call('PUT', '/api/doc?path=chat/mute-try', { token: a.json.token, body: { text: 'سلام' } });
+  assert.equal(blocked.status, 403); assert.match(blocked.json.error, /موقتاً بسته است/);
+  // players cannot read the mute list; staff can
+  assert.deepEqual((await call('GET', '/api/list?path=chatmute', { token: a.json.token })).json, []);
+  assert.ok((await call('GET', '/api/list?path=chatmute', { token: ownerTok })).json.some(m => m.id === 'mutep1'));
+  // lifting the mute (staff delete) lets the player post again
+  assert.equal((await call('DELETE', '/api/doc?path=chatmute/mutep1', { token: ownerTok })).status, 200);
+  assert.equal((await call('PUT', '/api/doc?path=chat/mute-ok', { token: a.json.token, body: { text: 'برگشتم' } })).status, 200);
+});
