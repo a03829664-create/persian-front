@@ -540,7 +540,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
-['5.88.1','۱. نوار پایین جهان‌گشا به چهار بخش هم‌اندازه‌ی بازی اصلی تبدیل شد و فهرست کشورها در انتخاب کشور خواناتر است.\n۲. منوی سایت به یک کشوی کناری با آیکن، دکمه‌ی بستن، کلید Esc و دکمه‌ی «ورود به بازی» تبدیل شد؛ نوار بالای سایت هنگام اسکرول ثابت است.\n۳. کره‌ی زمین صفحه‌ی اول دیگر نقطه‌ی سرگردان در گوشه‌ی بالا ندارد.'],['5.88.0','۱. تالار نبردها اضافه شد: از منوی ☰ بخش «🎮 بازی» وضعیت نبرد جاری، تعداد کشورهای زنده و بازیکنان انسانی را می‌بینی. فهرست چند سرور هنوز ساخته نشده است.\n۲. نوار ناوبری پایین صفحه در موبایل: خانه، پیام‌ها، زرادخانه و تنظیمات.\n۳. دکمه‌ی زرادخانه، کاشی‌های موشکی را باز و به گروه موشک‌ها می‌برد.'],['5.87.0','۱. ظاهر دکمه‌ها و منوها بازطراحی شد: کارت‌های شیشه‌ای تیره با حاشیه‌ی فیروزه‌ای و طلایی، و آیکن‌ها در کاشی‌های گرد.\n۲. کارت فرمانده بالای منو اضافه شد؛ نام، طلا و نیروی بازیکن را نشان می‌دهد.\n۳. شماره‌ی ساخت از رابط حذف شد؛ «تغییرات نسخه‌ها» به «تغییرات بازی» تغییر کرد.'],
+['5.88.2','۱. گفتگوی سراسری دوباره در دسترس است: پنل گفتگو بالای نوار پایین قرار گرفت و دکمه‌ی ارسال دیگر زیر آن پنهان نمی‌شود.\n۲. رنگ و لعاب دکمه‌ها، منوها و نوار پایین بهتر شد؛ شکل و اندازه‌ی دکمه‌ها همان است.\n۳. نسخه‌ی هر تغییر در بخش «تغییرات» نشان داده می‌شود.'],['5.88.1','۱. نوار پایین جهان‌گشا به چهار بخش هم‌اندازه‌ی بازی اصلی تبدیل شد و فهرست کشورها در انتخاب کشور خواناتر است.\n۲. منوی سایت به یک کشوی کناری با آیکن، دکمه‌ی بستن، کلید Esc و دکمه‌ی «ورود به بازی» تبدیل شد؛ نوار بالای سایت هنگام اسکرول ثابت است.\n۳. کره‌ی زمین صفحه‌ی اول دیگر نقطه‌ی سرگردان در گوشه‌ی بالا ندارد.'],['5.88.0','۱. تالار نبردها اضافه شد: از منوی ☰ بخش «🎮 بازی» وضعیت نبرد جاری، تعداد کشورهای زنده و بازیکنان انسانی را می‌بینی. فهرست چند سرور هنوز ساخته نشده است.\n۲. نوار ناوبری پایین صفحه در موبایل: خانه، پیام‌ها، زرادخانه و تنظیمات.\n۳. دکمه‌ی زرادخانه، کاشی‌های موشکی را باز و به گروه موشک‌ها می‌برد.'],['5.87.0','۱. ظاهر دکمه‌ها و منوها بازطراحی شد: کارت‌های شیشه‌ای تیره با حاشیه‌ی فیروزه‌ای و طلایی، و آیکن‌ها در کاشی‌های گرد.\n۲. کارت فرمانده بالای منو اضافه شد؛ نام، طلا و نیروی بازیکن را نشان می‌دهد.\n۳. شماره‌ی ساخت از رابط حذف شد؛ «تغییرات نسخه‌ها» به «تغییرات بازی» تغییر کرد.'],
 ['5.86.0','۱. موشک هسته‌ای واقعی‌تر شد: شعاع تخریب کلاهک اتمی حدود دو برابر و کلاهک هیدروژنی و قاره‌پیماها بزرگ‌تر شدند؛ هسته‌ی مرکزی کاملاً از بین می‌رود و تلفات نیرو تا ۹۰٪ می‌رسد. موشک‌های معمولی تغییری نکردند.\n۲. قیمت بمب اتمی از ۷۰۰ به ۱۸۰۰ طلا رسید تا سلاح اقتصادی و بی‌هزینه نباشد.\n۳. چت سراسری سریع‌تر شد: پیام‌های جدید هر ۱٫۵ ثانیه (قبلاً ۴ ثانیه) خوانده می‌شوند.\n۴. سرور رایگان کمتر می‌خوابد: وقتی بازی باز است، هر ۴ دقیقه سلامت سرور خوانده می‌شود و پینگ زنده‌نگه‌دار هر ۵ دقیقه اجرا می‌شود. (سرور رایگان Render بدون فعالیت طولانی همچنان می‌خوابد.)'],
 ['5.85.0','۱. مدیریت گفتگو: مالک و مدیران می‌توانند کاربری را یک ساعت بی‌صدا کنند؛ کاربر بی‌صدا شده تا پایان زمان نمی‌تواند در چت بنویسد و پیامش با توضیح زمان پایان نمایش داده می‌شود. فهرست بی‌صدا شده‌ها در بخش گزارش‌ها هست و هر کدام را می‌توان زودتر رفع کرد.\n۲. آیکن‌ها یکدست شدند: نوار بالا و پایین، دکمه‌ی ☰ و منوها و پنل‌ها همه آیکن خطی طلایی دارند. وضعیت پیام‌های چت چند ثانیه دیده می‌شود و خودکار پاک می‌شود.\n۳. صدای پرتاب موشک: وقتی چند موشک پشت‌سرهم شلیک می‌شوند، صدا دیگر قطع‌وصل یا خش‌خش ندارد؛ حداکثر پنج صدای پرتاب هم‌زمان پخش می‌شود و سطح صدا کنترل شده است.\n۴. پروفایل و بازخورد امن‌تر شد: معرفی تا ۱۶۰ حرف، آواتار فقط از فهرست مجاز، و نام کاربری عمومی یکتا. هر بازیکن فقط بازخورد خودش را می‌بیند؛ مالک و مدیران همه را می‌بینند و نویسنده‌ی بازخورد از حساب ورودی تعیین می‌شود.\n۵. کد راه‌اندازی مالک دیگر در لاگ سرور چاپ نمی‌شود؛ از تنظیمات سرور (OWNER_SETUP_CODE) خوانده می‌شود و ساخت مالک بدون تغییر ادامه دارد.\n۶. بازی سریع‌تر آغاز می‌شود: نقشه‌ی جهان‌گشا فقط وقتی برای اولین بار باز می‌شود بارگذاری می‌شود و حدود ۸۰۰ کیلوبایت از کدِ اولیه کم شد.'],
 ['5.84.0','۱. ورود و ساخت حساب وقتی سرور رایگان در حال بیدار شدن است، خودکار دوباره تلاش می‌کند و تعداد تلاش‌ها را نشان می‌دهد؛ دیگر به‌جای «اتصال برقرار نشد» از همان ابتدا رها نمی‌شود.\n۲. وضعیت مالک در حساب کاربری هم همین‌طور صبر می‌کند و بعد از بیدار شدن سرور نشان داده می‌شود.\n۳. چت سراسری پیشرفته‌تر شد: پیام‌های پشت‌سرهم از یک نفر گروه‌بندی می‌شوند، با «⬇ پیام جدید» به پیام‌های تازه می‌پری، و با «↩» روی نقل‌قول می‌توانی به پیام اصلی برگردی.\n۴. بازیکنان می‌توانند پیام نامناسب را با «⚑ گزارش» گزارش کنند. مالک و مدیران فهرست گزارش‌ها را می‌بینند و پیام را حذف یا گزارش را رد می‌کنند.\n۵. هر کاربر فقط یک بار برای هر پیام گزارش می‌دهد. متن پیام‌ها همیشه به‌صورت متن ساده نمایش داده می‌شود.'],
@@ -691,7 +691,7 @@ function iconize(root){
  }
 }
 function pnl(html){const d=$('dip');d.hidden=false;d.innerHTML='<button data-x>بستن ✕</button>'+html;iconize(d);d.querySelector('[data-x]').onclick=()=>d.hidden=true;return d}
-function changelog(){pnl('<div class="nat"><b>📜 تغییرات بازی</b>'+CHANGES.map(([v,t])=>`<div style="margin:6px 0">${t}</div>`).join('')+'</div>')}
+function changelog(){pnl('<div class="nat"><b>📜 تغییرات بازی</b>'+CHANGES.map(([v,t])=>`<div style="margin:10px 0"><b style="color:#f2b134;font-size:13px">نسخه ${v}</b><div style="margin-top:4px">${t}</div></div>`).join('')+'</div>')}
 function timeOpen(){if(sandbox)return say('حالت آزاد زمان ندارد');
  const d=pnl('<div class="nat"><b>⏱ زمان بازی</b><p style="font-size:12px">'+(isFinite(endTick)?'مدت کل: '+fa(Math.round(endTick/600))+' دقیقه · گذشته: '+fa(Math.floor(tick/600))+' دقیقه':'این بازی زمان ندارد')+'</p><div id="tmo" style="display:flex;flex-wrap:wrap;gap:6px"></div><div id="tmm" style="font-size:12px;margin-top:6px"></div></div>');
  const box=d.querySelector('#tmo');[10,20,40,60,120].forEach(m=>{const b=document.createElement('button');b.textContent=fa(m)+' دقیقه';b.onclick=()=>{if(m*600<=tick)return d.querySelector('#tmm').textContent='این مدت از زمان گذشته کمتر است';endTick=m*600;d.querySelector('#tmm').textContent='زمان روی '+fa(m)+' دقیقه تنظیم شد';hud()};box.append(b)})}
@@ -1110,7 +1110,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.88.1";let FRM=0,FRC=0,ERRL=[];
+const VER="5.88.2";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -1888,9 +1888,36 @@ button[aria-pressed=true]{background:linear-gradient(180deg,#22dccb,#0fa89a);col
 .lrow span{font-size:13px;color:#b8c6d6}
 .lrow b{font-size:15px}
 @media (max-width:700px){
+ #dip{bottom:calc(84px + env(safe-area-inset-bottom))}
+ #dip:has(#chRoot){position:fixed;inset:0 0 calc(72px + env(safe-area-inset-bottom)) 0;max-width:none;margin:0;border-radius:0;padding:8px;z-index:50}
+ #dip:has(#chRoot){display:flex;flex-direction:column;overflow:hidden}
+ #chRoot{max-width:none!important;flex:1 1 auto;min-height:0;height:auto}
+ #chRoot{min-height:0;overflow:hidden}
+ #chRoot>div[style*="position:relative"]{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+ #chRoot #chLog{height:auto!important;flex:1 1 0;min-height:0;overflow:auto}
+ #chRoot #chIn{min-width:0!important;width:1px;flex:1 1 auto}
+ #chRoot #chSend{width:auto;min-width:92px;flex:none;min-height:52px}
+ #chRoot>div{min-width:0;width:100%;box-sizing:border-box}
+ #chRoot textarea{box-sizing:border-box;max-width:100%}
  #bnav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(6,16,28,.94);border-top:1px solid #17c3b255;backdrop-filter:blur(8px)}
  footer{padding-bottom:76px}
 }
+
+/* ---- colour and finish only: shape and size unchanged (5.88.2) ---- */
+button{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%),linear-gradient(160deg,rgba(23,195,178,.16),rgba(10,23,41,0) 70%),#0b1c2f;border-color:rgba(23,195,178,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.35),0 0 16px rgba(23,195,178,.10)}
+button:hover{border-color:rgba(23,195,178,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.4),0 0 22px rgba(23,195,178,.28)}
+button:active{background:#0a1626}
+button[aria-pressed="true"],button.on{background:linear-gradient(180deg,rgba(242,177,52,.22),rgba(242,177,52,.04) 60%),#132336;border-color:#f2b134;color:#fff6e0;box-shadow:inset 0 1px 0 rgba(255,235,180,.18),0 0 0 1px #f2b13466,0 0 22px rgba(242,177,52,.35)}
+button:disabled{background:#0a1522;border-color:rgba(143,169,191,.25);color:#7f93a7;box-shadow:none}
+#dip button,#tools button{color:#eef9f7}
+#dip button:hover{background:linear-gradient(180deg,rgba(23,195,178,.2),rgba(10,23,41,0) 80%),#0d2135}
+#bnav{background:linear-gradient(180deg,rgba(9,22,38,.92),rgba(5,12,22,.98));border-top:1px solid rgba(23,195,178,.45);box-shadow:0 -10px 30px rgba(0,0,0,.45),0 -1px 14px rgba(23,195,178,.12)}
+#bnav button{background:linear-gradient(180deg,rgba(23,195,178,.12),rgba(23,195,178,0) 85%);border:1px solid rgba(23,195,178,.22);box-shadow:none}
+#bnav button:first-child{border-color:rgba(242,177,52,.7);background:linear-gradient(180deg,rgba(242,177,52,.22),rgba(242,177,52,0) 85%);box-shadow:0 0 14px rgba(242,177,52,.25) inset}
+#bnav button:first-child svg{stroke:#f2b134}
+#bnav button{color:#e6f6f3}
+.lrow{background:linear-gradient(160deg,rgba(23,195,178,.12),rgba(5,12,22,.5)),#0b1d2b;border-color:rgba(23,195,178,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 20px rgba(23,195,178,.12)}
+.lrow span{color:#c3d6e6}
 </style>
 <div class="jgTop"><b id="jgDate"></b><span id="jgStats"></span></div>
 <div class="jgCtl">

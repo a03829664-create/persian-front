@@ -133,3 +133,13 @@ kbd,.k{background:var(--surface);border:1px solid var(--line);border-radius:6px;
   .nav{top:0}
 }
 @media (prefers-reduced-motion:reduce){.nav{transition:none}.scrim{transition:none}}
+
+/* ---- colour finish for buttons and hero (5.88.2): size and shape unchanged ---- */
+.btn.primary{background:linear-gradient(180deg,#ffd27a,#f2b134);color:#1b1408;border-color:#f2b134;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 4px rgba(242,177,52,.14),0 0 26px rgba(242,177,52,.45)}
+.btn.primary:hover{background:linear-gradient(180deg,#ffe196,#f7bd4a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 4px rgba(242,177,52,.22),0 0 34px rgba(242,177,52,.6)}
+.btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0)),#0b1a2b;border-color:rgba(23,195,178,.45);box-shadow:0 0 16px rgba(23,195,178,.12)}
+.pc{background:linear-gradient(160deg,rgba(23,195,178,.18),rgba(7,19,31,.9) 55%),#07131f;border-color:rgba(23,195,178,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 30px rgba(0,0,0,.35)}
+.pc:hover{border-color:#f2b134;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px rgba(0,0,0,.4),0 0 24px rgba(242,177,52,.25)}
+.nav a[aria-current="page"]{background:linear-gradient(180deg,rgba(242,177,52,.18),rgba(242,177,52,0)),#0f2032}
+.nav-cta{background:linear-gradient(180deg,#ffd27a,#f2b134);color:#1b1408;border-color:#f2b134;box-shadow:0 0 22px rgba(242,177,52,.4)}
+.top{background:linear-gradient(180deg,rgba(23,195,178,.08),rgba(10,20,32,0) 70%),#0a1420f2}
