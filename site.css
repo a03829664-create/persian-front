@@ -98,3 +98,19 @@ kbd,.k{background:var(--surface);border:1px solid var(--line);border-radius:6px;
 .release:first-child{border-top:0;padding-top:0}
 .release ul{padding-inline-start:1.2em;margin:10px 0 0;color:var(--muted)}
 .release li{margin-bottom:8px}
+
+/* ---- landing hero: globe and preview cards (5.88.0) ---- */
+.globe-wrap{display:grid;place-items:center;min-height:0}
+.globe{width:min(100%,440px);height:auto;filter:drop-shadow(0 30px 60px rgba(23,195,178,.18))}
+.globe .mv circle{filter:drop-shadow(0 0 4px #fff)}
+.pcards{padding-block:8px 40px}
+.pcards h2{font-size:1.5rem;margin-bottom:16px}
+.pgrid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:760px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+.pc{display:grid;gap:8px;padding:20px;border-radius:14px;text-decoration:none;color:var(--text);background:linear-gradient(160deg,#0f2a38cc,#07131fcc);border:1px solid #17c3b233;transition:border-color .2s,transform .2s}
+.pc:hover{border-color:var(--gold);transform:translateY(-2px)}
+.pc svg{width:40px;height:40px}
+.pc h3{font-size:1.1rem;margin:0}
+.pc p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.7}
+@media (max-width:420px){.hero .cta .btn{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.globe .mv{display:none}}

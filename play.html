@@ -76,6 +76,21 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 <div class="zoom"><button id="zin" aria-label="بزرگ‌نمایی">＋</button><button id="zout" aria-label="کوچک‌نمایی">－</button><button id="home">خاک من</button></div><div id="over"></div></div>
 <footer><div id="send"><button type="button" id="togT" data-ico="tools" aria-expanded="true">ابزارها ▾</button>اعزام نیرو <input id="ratio" type="range" min="5" max="100" value="35"><b id="rv">۳۵٪</b></div><div id="tools"></div></footer>
 </div>
+<nav id="bnav" aria-label="ناوبری سریع">
+<button type="button" id="bn-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>خانه</button>
+<button type="button" id="bn-chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>پیام‌ها</button>
+<button type="button" id="bn-arms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>زرادخانه</button>
+<button type="button" id="bn-set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>تنظیمات</button>
+</nav>
+<script>
+(function(){
+ const on=(id,f)=>{const el=document.getElementById(id);if(el)el.addEventListener('click',f)};
+ on('bn-home',()=>{const d=document.getElementById('dip');if(d)d.hidden=true;const t=document.getElementById('tools');if(t&&!t.hidden)document.getElementById('togT').click()});
+ on('bn-chat',()=>window.chatOpen&&chatOpen());
+ on('bn-arms',()=>{const t=document.getElementById('tools');if(!t)return;if(t.hidden)document.getElementById('togT').click();const g=[...t.querySelectorAll('.grp')].find(x=>x.textContent.includes('موشک'));(g||t).scrollIntoView({block:'nearest',inline:'start'})});
+ on('bn-set',()=>window.openMenu&&openMenu());
+})();
+</script>
 <script src="vendor/worldtopo.js"></script>
 <script>
 const $=id=>document.getElementById(id),fa=n=>Math.floor(n).toLocaleString('fa-IR'),RAD=Math.PI/180;
@@ -525,7 +540,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
-['5.87.0','۱. ظاهر دکمه‌ها و منوها بازطراحی شد: کارت‌های شیشه‌ای تیره با حاشیه‌ی فیروزه‌ای و طلایی، و آیکن‌ها در کاشی‌های گرد.\n۲. کارت فرمانده بالای منو اضافه شد؛ نام، طلا و نیروی بازیکن را نشان می‌دهد.\n۳. شماره‌ی ساخت از رابط حذف شد؛ «تغییرات نسخه‌ها» به «تغییرات بازی» تغییر کرد.'],
+['5.88.0','۱. تالار نبردها اضافه شد: از منوی ☰ بخش «🎮 بازی» وضعیت نبرد جاری، تعداد کشورهای زنده و بازیکنان انسانی را می‌بینی. فهرست چند سرور هنوز ساخته نشده است.\n۲. نوار ناوبری پایین صفحه در موبایل: خانه، پیام‌ها، زرادخانه و تنظیمات.\n۳. دکمه‌ی زرادخانه، کاشی‌های موشکی را باز و به گروه موشک‌ها می‌برد.'],['5.87.0','۱. ظاهر دکمه‌ها و منوها بازطراحی شد: کارت‌های شیشه‌ای تیره با حاشیه‌ی فیروزه‌ای و طلایی، و آیکن‌ها در کاشی‌های گرد.\n۲. کارت فرمانده بالای منو اضافه شد؛ نام، طلا و نیروی بازیکن را نشان می‌دهد.\n۳. شماره‌ی ساخت از رابط حذف شد؛ «تغییرات نسخه‌ها» به «تغییرات بازی» تغییر کرد.'],
 ['5.86.0','۱. موشک هسته‌ای واقعی‌تر شد: شعاع تخریب کلاهک اتمی حدود دو برابر و کلاهک هیدروژنی و قاره‌پیماها بزرگ‌تر شدند؛ هسته‌ی مرکزی کاملاً از بین می‌رود و تلفات نیرو تا ۹۰٪ می‌رسد. موشک‌های معمولی تغییری نکردند.\n۲. قیمت بمب اتمی از ۷۰۰ به ۱۸۰۰ طلا رسید تا سلاح اقتصادی و بی‌هزینه نباشد.\n۳. چت سراسری سریع‌تر شد: پیام‌های جدید هر ۱٫۵ ثانیه (قبلاً ۴ ثانیه) خوانده می‌شوند.\n۴. سرور رایگان کمتر می‌خوابد: وقتی بازی باز است، هر ۴ دقیقه سلامت سرور خوانده می‌شود و پینگ زنده‌نگه‌دار هر ۵ دقیقه اجرا می‌شود. (سرور رایگان Render بدون فعالیت طولانی همچنان می‌خوابد.)'],
 ['5.85.0','۱. مدیریت گفتگو: مالک و مدیران می‌توانند کاربری را یک ساعت بی‌صدا کنند؛ کاربر بی‌صدا شده تا پایان زمان نمی‌تواند در چت بنویسد و پیامش با توضیح زمان پایان نمایش داده می‌شود. فهرست بی‌صدا شده‌ها در بخش گزارش‌ها هست و هر کدام را می‌توان زودتر رفع کرد.\n۲. آیکن‌ها یکدست شدند: نوار بالا و پایین، دکمه‌ی ☰ و منوها و پنل‌ها همه آیکن خطی طلایی دارند. وضعیت پیام‌های چت چند ثانیه دیده می‌شود و خودکار پاک می‌شود.\n۳. صدای پرتاب موشک: وقتی چند موشک پشت‌سرهم شلیک می‌شوند، صدا دیگر قطع‌وصل یا خش‌خش ندارد؛ حداکثر پنج صدای پرتاب هم‌زمان پخش می‌شود و سطح صدا کنترل شده است.\n۴. پروفایل و بازخورد امن‌تر شد: معرفی تا ۱۶۰ حرف، آواتار فقط از فهرست مجاز، و نام کاربری عمومی یکتا. هر بازیکن فقط بازخورد خودش را می‌بیند؛ مالک و مدیران همه را می‌بینند و نویسنده‌ی بازخورد از حساب ورودی تعیین می‌شود.\n۵. کد راه‌اندازی مالک دیگر در لاگ سرور چاپ نمی‌شود؛ از تنظیمات سرور (OWNER_SETUP_CODE) خوانده می‌شود و ساخت مالک بدون تغییر ادامه دارد.\n۶. بازی سریع‌تر آغاز می‌شود: نقشه‌ی جهان‌گشا فقط وقتی برای اولین بار باز می‌شود بارگذاری می‌شود و حدود ۸۰۰ کیلوبایت از کدِ اولیه کم شد.'],
 ['5.84.0','۱. ورود و ساخت حساب وقتی سرور رایگان در حال بیدار شدن است، خودکار دوباره تلاش می‌کند و تعداد تلاش‌ها را نشان می‌دهد؛ دیگر به‌جای «اتصال برقرار نشد» از همان ابتدا رها نمی‌شود.\n۲. وضعیت مالک در حساب کاربری هم همین‌طور صبر می‌کند و بعد از بیدار شدن سرور نشان داده می‌شود.\n۳. چت سراسری پیشرفته‌تر شد: پیام‌های پشت‌سرهم از یک نفر گروه‌بندی می‌شوند، با «⬇ پیام جدید» به پیام‌های تازه می‌پری، و با «↩» روی نقل‌قول می‌توانی به پیام اصلی برگردی.\n۴. بازیکنان می‌توانند پیام نامناسب را با «⚑ گزارش» گزارش کنند. مالک و مدیران فهرست گزارش‌ها را می‌بینند و پیام را حذف یا گزارش را رد می‌کنند.\n۵. هر کاربر فقط یک بار برای هر پیام گزارش می‌دهد. متن پیام‌ها همیشه به‌صورت متن ساده نمایش داده می‌شود.'],
@@ -862,18 +877,28 @@ function chatOpen(){
 function cmdrHTML(){const name=esc(pname||UNAME||'میهمان');const me=(typeof P!=='undefined'&&P&&P[MY])?P[MY]:null;
  const stats=me?'<small>طلا '+fa(Math.round(me.gold))+' · نیرو '+fa(Math.round(me.troops))+'</small>':'<small>هنوز نبرد شروع نشده است</small>';
  return '<div class="cmdr"><span class="cav" aria-hidden="true">🎖️</span><div class="cinfo"><b>فرمانده: '+name+'</b>'+stats+'</div></div>'}
+function lobbyOpen(){
+ const alive=P.slice(1).filter(p=>p&&p.alive).length,humans=P.slice(1).filter(p=>p&&p.human).length;
+ const st=state==='play'?(paused?'متوقف':'در جریان'):state==='pick'?'منتظر انتخاب کشور':'آماده';
+ const map=mapKey==='world'?'جهان (نقشه‌ی کره)':mapKey;
+ const d=pnl('<div class="nat"><b>🏟 تالار نبردها</b>'+
+ '<p style="font-size:12px">این سرور یک نبرد زنده دارد. فهرست چند سرور و تماشای زنده هنوز ساخته نشده‌اند، پس نمایش داده نمی‌شوند.</p>'+
+ '<div class="lrow"><b>نبرد جاری</b><span>نقشه: '+map+'</span><span>وضعیت: '+st+'</span><span>کشورهای زنده: '+fa(alive)+'</span><span>بازیکنان انسانی: '+fa(humans)+'</span></div>'+
+ '<button data-lenter>ورود به نبرد</button> <button disabled>تماشای بازی (به‌زودی)</button></div>');
+ d.querySelector('[data-lenter]').onclick=()=>{d.hidden=true};
+}
 function openMenu(){
 const sec=(t,items)=>'<section class="msec"><h3>'+t+'</h3><div class="mgrid">'+items.join('')+'</div></section>';
 const B=(attr,label)=>'<button '+attr+' class="mi">'+label+'</button>';
 const d=pnl(cmdrHTML()+'<div class="nat mnu"><b>☰ منو</b>'+
 '<a class="mhome" href="index.html">⌂ صفحه‌ی اصلی سایت</a>'+
-sec('🎮 بازی',[B('id="sav2"','💾 ذخیره'),B('id="lod2"','📂 بارگذاری'),B('id="tim2"','⏱ زمان بازی'),B('id="mis2"','🎯 ماموریت‌ها')])+
+sec('🎮 بازی',[B('data-lb','🏟 تالار نبردها'),B('id="sav2"','💾 ذخیره'),B('id="lod2"','📂 بارگذاری'),B('id="tim2"','⏱ زمان بازی'),B('id="mis2"','🎯 ماموریت‌ها')])+
 sec('📊 اطلاعات',[B('data-a','🏆 رتبه‌بندی'),B('id="hst2"','📜 تاریخچه و قیمت‌ها'),B('data-c','📜 تغییرات بازی'),B('id="hlp2"','❓ راهنما')])+
 sec('🌍 سیاست و دیپلماسی',[B('id="pol2"','🏛️ سیاست داخلی'),B('data-f','🇺🇳 سازمان ملل')])+
 sec('👤 حساب و ارتباط',[B('data-e','👤 حساب بازی'),B('data-g','🗨️ چت سراسری'),B('data-b','💬 نظرات و گزارش خطا')])+
 ((OWNER||ADMIN)?sec('🛠 مدیریت',[B('data-d','📥 پیام‌های کاربران')]):'')+
 '</div>');
- d.querySelector('[data-a]').onclick=showRank;d.querySelector('[data-b]').onclick=fbOpen;d.querySelector('[data-g]').onclick=chatOpen;d.querySelector('[data-c]').onclick=changelog;d.querySelector('[data-e]').onclick=profileOpen;d.querySelector('[data-f]').onclick=unOpen;d.querySelector('#tim2').onclick=timeOpen;if(OWNER||ADMIN)d.querySelector('[data-d]').onclick=reportsOpen}
+ d.querySelector('[data-a]').onclick=showRank;d.querySelector('[data-lb]').onclick=lobbyOpen;d.querySelector('[data-b]').onclick=fbOpen;d.querySelector('[data-g]').onclick=chatOpen;d.querySelector('[data-c]').onclick=changelog;d.querySelector('[data-e]').onclick=profileOpen;d.querySelector('[data-f]').onclick=unOpen;d.querySelector('#tim2').onclick=timeOpen;if(OWNER||ADMIN)d.querySelector('[data-d]').onclick=reportsOpen}
 function ownUnlocked(){try{return !OWNERPW||sessionStorage.getItem('pf-ownok')===OWNERPW}catch(e){return false}}
 function ownLock(){pnl('<div class="nat"><b>🔒 پنل مدیر</b><p style="font-size:12px">رمز مالکیت را وارد کن.</p><input id="pop" type="password" style="width:70%"> <button id="pou">ورود</button><div id="pom" style="font-size:12px;margin-top:6px"></div></div>');
  $('pou').onclick=()=>{if(pwHash($('pop').value)===OWNERPW){try{sessionStorage.setItem('pf-ownok',OWNERPW)}catch(e){}reportsOpen()}else $('pom').textContent='رمز درست نیست'}}
@@ -1085,7 +1110,7 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.87.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.88.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
@@ -1850,6 +1875,19 @@ button[aria-pressed=true]{background:linear-gradient(180deg,#22dccb,#0fa89a);col
 .cinfo small{color:#f2b134;font-size:12px;font-weight:700}
 @media (max-width:430px){#dip{inset:6px;padding:10px;border-radius:18px}#dip button{min-height:54px;font-size:13px;padding:11px 12px;gap:10px}#dip .ico{width:40px;height:40px}}
 @media (max-width:360px){header h1{font-size:17px}#dip button{font-size:12.5px}}
+
+/* ---- bottom navigation and battle lobby (5.88.0) ---- */
+#bnav{display:none}
+#bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#e7ecf2;font-size:11px;padding:6px 2px;min-height:52px;border-radius:12px}
+#bnav button svg{width:22px;height:22px;stroke:#17c3b2;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bnav button:focus-visible{outline:2px solid #f2b134}
+.lrow{display:grid;gap:6px;margin:10px 0;padding:12px;border:1px solid #17c3b244;border-radius:14px;background:#0b1d2b}
+.lrow span{font-size:13px;color:#b8c6d6}
+.lrow b{font-size:15px}
+@media (max-width:700px){
+ #bnav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(6,16,28,.94);border-top:1px solid #17c3b255;backdrop-filter:blur(8px)}
+ footer{padding-bottom:76px}
+}
 </style>
 <div class="jgTop"><b id="jgDate"></b><span id="jgStats"></span></div>
 <div class="jgCtl">
