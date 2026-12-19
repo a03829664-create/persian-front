@@ -1,7 +1,7 @@
 // پرشین فرانت — سرور حساب و مدیریت
 // اجرا: node server.js
-// مالک در اولین راه‌اندازی ساخته می‌شود: یک کد راه‌اندازی یک‌بارمصرف در لاگ سرور چاپ می‌شود.
-// با آن کد، سایت یک نام کاربری و رمز تصادفی نشان می‌دهد (فقط یک بار). بعد از آن راه‌اندازی برای همیشه بسته است.
+// مالک در اولین راه‌اندازی ساخته می‌شود. کد راه‌اندازی فقط از متغیر محیطی OWNER_SETUP_CODE خوانده می‌شود (هرگز در لاگ چاپ نمی‌شود).
+// با آن کد، سایت یک نام کاربری و رمز تصادفی نشان می‌دهد (فقط یک بار). بعد از ساخت مالک راه‌اندازی برای همیشه بسته است.
 const http = require('http'), path = require('path'), crypto = require('crypto');
 const DATABASE_URL = process.env.DATABASE_URL || '';
 const DATA = process.env.DATA_FILE || path.join(__dirname, 'data.sqlite');
@@ -105,14 +105,16 @@ const ownerExists = () => Object.values(store.accounts).some(a => a.owner);
 let setupCodeHash = null;
 function bootstrap() {
 if (!ownerExists()) {
-  // کد راه‌اندازی فقط برای مالک است و فقط در لاگ چاپ می‌شود؛ هش آن ذخیره می‌شود
-  const code = randStr(20);
-  setupCodeHash = sha(code);
-  store.meta.setup_code_hash = setupCodeHash; save();
-  console.log('==============================================');
-  console.log('کد راه‌اندازی مالک (یک‌بار مصرف): ' + code);
-  console.log('این کد را فقط برای خودت نگه دار. با آن در سایت، مالک ساخته می‌شود.');
-  console.log('==============================================');
+  // کد راه‌اندازی از متغیر محیطی خوانده می‌شود؛ فقط هش آن ذخیره می‌شود و هیچ مقداری در لاگ چاپ نمی‌شود
+  const code = (process.env.OWNER_SETUP_CODE || '').trim();
+  if (code.length >= 16) {
+    setupCodeHash = sha(code);
+    store.meta.setup_code_hash = setupCodeHash; save();
+    console.log('راه‌اندازی مالک فعال است (کد از تنظیمات سرور خوانده شد).');
+  } else {
+    setupCodeHash = null;
+    console.log('راه‌اندازی مالک فعال نیست: متغیر OWNER_SETUP_CODE (حداقل ۱۶ نویسه) تنظیم نشده است.');
+  }
 } else {
   if (store.meta.setup_code_hash) { delete store.meta.setup_code_hash; save(); }
 }
@@ -177,6 +179,43 @@ function chatDoc(user, id, body) {
   const acc = store.accounts[user.username] || {};
   return { doc: { id, uid: user.username, name: String(acc.name || user.username).slice(0, 40), text, replyTo, at: Date.now() } };
 }
+/* پروفایل عمومی: فقط فیلدهای مجاز ذخیره می‌شوند؛ مقادیر نامعتبر رد می‌شوند */
+const AVATAR_CHOICES = ['', '🦁', '🦅', '🐎', '🌙', '⚔️', '🛡️', '🌊', '🔥', '🏛️', '🌹', '🧭', '🐉'];
+const PROFILE_BIO_MAX = 160, PROFILE_NAME_MAX = 40;
+function validateProfile(user, username, body, docs) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return { status: 400, error: 'اطلاعات پروفایل درست نیست' };
+  const out = { uid: username, at: Date.now() };
+  const prev = docs['profiles/' + username] || {};
+  // بیو
+  if (body.bio !== undefined) {
+    if (typeof body.bio !== 'string') return { status: 400, error: 'معرفی باید متن باشد' };
+    const bio = body.bio.replace(/\r/g, '').trim();
+    if ([...bio].length > PROFILE_BIO_MAX) return { status: 400, error: 'معرفی بیش از ۱۶۰ حرف است' };
+    if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(bio)) return { status: 400, error: 'معرفی شامل نویسه‌ی غیرمجاز است' };
+    out.bio = bio;
+  } else out.bio = prev.bio || '';
+  // آواتار: فقط یکی از گزینه‌های تعریف‌شده
+  if (body.avatar !== undefined) {
+    if (typeof body.avatar !== 'string' || !AVATAR_CHOICES.includes(body.avatar)) return { status: 400, error: 'آواتار انتخاب‌شده معتبر نیست' };
+    out.avatar = body.avatar;
+  } else out.avatar = prev.avatar || '';
+  // نام نمایشی
+  if (body.name !== undefined) {
+    if (typeof body.name !== 'string') return { status: 400, error: 'نام نمایشی باید متن باشد' };
+    const name = body.name.trim();
+    if ([...name].length < 2 || [...name].length > PROFILE_NAME_MAX) return { status: 400, error: 'نام نمایشی باید بین ۲ تا ۴۰ حرف باشد' };
+    out.name = name;
+  } else if (prev.name) out.name = prev.name;
+  // نام کاربری عمومی: یکتا
+  if (body.username !== undefined) {
+    if (typeof body.username !== 'string' || !/^[a-z0-9_]{3,16}$/.test(body.username)) return { status: 400, error: 'نام کاربری فقط حروف انگلیسی، عدد و _ با ۳ تا ۱۶ حرف' };
+    const taken = Object.entries(docs).some(([k, d]) => k.startsWith('profiles/') && k !== 'profiles/' + username && d && d.username === body.username);
+    if (taken) return { status: 409, error: 'این نام کاربری قبلاً گرفته شده' };
+    out.username = body.username;
+  } else if (prev.username) out.username = prev.username;
+  return { doc: out };
+}
+const seg0 = p => p.split('/')[0];
 function listRows(user, p) {
   const prefix = p + '/';
   const rows = Object.keys(store.docs).filter(k => k.startsWith(prefix) && !k.slice(prefix.length).includes('/')).map(k => store.docs[k]);
@@ -311,7 +350,9 @@ const server = http.createServer(async (req, res) => {
       const user = userOf(req);
       if (req.method === 'GET') {
         if (!canRead(user, p)) return send(res, 403, { error: 'دسترسی نداری' });
-        return send(res, 200, { data: store.docs[p] === undefined ? null : store.docs[p] });
+        const got = store.docs[p];
+        if (seg0(p) === 'feedback' && got && !(user && (user.staff || got.uid === user.username))) return send(res, 403, { error: 'دسترسی نداری' });
+        return send(res, 200, { data: got === undefined ? null : got });
       }
       if (req.method === 'PUT') {
         const seg = p.split('/');
@@ -349,7 +390,18 @@ const server = http.createServer(async (req, res) => {
           store.docs[p] = c.doc; await save();
           return send(res, 200, { ok: true, doc: c.doc });
         }
-        store.docs[p] = await readBody(req); await save();
+        if (seg[0] === 'profiles' && seg.length === 2) {
+          const v = validateProfile(user, seg[1], await readBody(req), store.docs);
+          if (v.error) return send(res, v.status || 400, { error: v.error });
+          store.docs[p] = v.doc; await save();
+          return send(res, 200, { ok: true });
+        }
+        const body = await readBody(req);
+        if (seg[0] === 'feedback' && seg.length === 2 && store.docs[p] === undefined) {
+          // نویسنده و زمان بازخورد را سرور تعیین می‌کند تا کسی به نام دیگری ننویسد
+          body.uid = user.username; body.at = Date.now();
+        }
+        store.docs[p] = body; await save();
         return send(res, 200, { ok: true });
       }
       if (req.method === 'DELETE') {

@@ -10,15 +10,16 @@ const PORT = 18000 + Math.floor(Math.random() * 1000);
 const BASE = `http://127.0.0.1:${PORT}`;
 const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'pf-test-'));
 const DB = path.join(DIR, 'data.sqlite');
+const SETUP_CODE = 'test-setup-' + require('crypto').randomBytes(10).toString('hex'); // کد فقط از متغیر محیطی خوانده می‌شود
 let proc, logs = '', setupCode = '';
 let owner = null;
 
 function start() {
-  logs = ''; setupCode = '';
+  logs = ''; setupCode = SETUP_CODE;
   proc = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
-    env: { ...process.env, PORT: String(PORT), DATA_FILE: DB }, stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, PORT: String(PORT), DATA_FILE: DB, OWNER_SETUP_CODE: SETUP_CODE }, stdio: ['ignore', 'pipe', 'pipe'],
   });
-  proc.stdout.on('data', d => { logs += d.toString(); const m = logs.match(/کد راه‌اندازی مالک \(یک‌بار مصرف\): (\S+)/); if (m) setupCode = m[1]; });
+  proc.stdout.on('data', d => { logs += d.toString(); });
   proc.stderr.on('data', d => { logs += d.toString(); });
 }
 async function waitHealth() {
@@ -38,8 +39,9 @@ const login = (u, p) => call('POST', '/api/login', { body: { username: u, passwo
 before(async () => { start(); await waitHealth(); });
 after(async () => { await stop(); fs.rmSync(DIR, { recursive: true, force: true }); });
 
-test('first start prints a one-time setup code and reports no owner', async () => {
-  assert.ok(setupCode.length >= 16, 'setup code printed in logs');
+test('first start reads the setup code from the environment, never prints it', async () => {
+  assert.ok(setupCode.length >= 16, 'setup code configured');
+  assert.ok(!logs.includes(SETUP_CODE), 'setup code must never appear in server logs');
   const s = await call('GET', '/api/owner-status');
   assert.equal(s.json.ownerExists, false);
   assert.equal(s.json.setupOpen, true);
@@ -136,7 +138,7 @@ test('owner and admins survive a restart; setup stays closed', async () => {
   const ownerTok = (await login(owner.username, owner.password)).json.token;
   assert.equal((await call('POST', '/api/admin/add', { token: ownerTok, body: { username: 'persist1', password: 'persist-pass', name: 'ماندگار' } })).status, 200);
   await stop(); start(); await waitHealth();
-  assert.equal(setupCode, '', 'no new setup code once an owner exists');
+  assert.ok(!logs.includes(SETUP_CODE), 'setup code is never printed, even after restart');
   assert.equal((await login(owner.username, owner.password)).json.owner, true);
   assert.equal((await login('persist1', 'persist-pass')).json.admin, true);
   assert.equal((await call('POST', '/api/setup', { body: { code: 'x' } })).status, 409);
@@ -324,4 +326,38 @@ test('chat mute: staff mute a player for a limited time; muted players cannot po
   // lifting the mute (staff delete) lets the player post again
   assert.equal((await call('DELETE', '/api/doc?path=chatmute/mutep1', { token: ownerTok })).status, 200);
   assert.equal((await call('PUT', '/api/doc?path=chat/mute-ok', { token: a.json.token, body: { text: 'برگشتم' } })).status, 200);
+});
+
+test('profiles: invalid bio, avatar, name or username are rejected; others cannot edit a profile', async () => {
+  const A = await call('POST', '/api/register', { body: { username: 'pvala', password: 'pval-pass-a', name: 'الف الف' } });
+  const B = await call('POST', '/api/register', { body: { username: 'pvalb', password: 'pval-pass-b', name: 'بای بی' } });
+  const ta = A.json.token, tb = B.json.token;
+  const put = (tok, p, body) => call('PUT', '/api/doc?path=' + p, { token: tok, body });
+  const ok = await put(ta, 'profiles/pvala', { bio: 'سلام', avatar: '🦁', name: 'الف الف' });
+  assert.equal(ok.status, 200);
+  const got = (await call('GET', '/api/doc?path=profiles/pvala')).json.data;
+  assert.equal(got.bio, 'سلام'); assert.equal(got.avatar, '🦁'); assert.equal(got.uid, 'pvala');
+  assert.equal((await put(ta, 'profiles/pvala', { bio: 'x'.repeat(161) })).status, 400, 'bio over 160 chars');
+  assert.equal((await put(ta, 'profiles/pvala', { bio: 'خوب\u0007' })).status, 400, 'control character in bio');
+  assert.equal((await put(ta, 'profiles/pvala', { avatar: '<img src=x>' })).status, 400, 'avatar outside the list');
+  assert.equal((await put(ta, 'profiles/pvala', { name: 'ا' })).status, 400, 'name too short');
+  assert.equal((await put(ta, 'profiles/pvala', { username: 'Bad Name' })).status, 400, 'username format');
+  assert.equal((await put(ta, 'profiles/pvala', ['array'])).status, 400, 'array body');
+  assert.equal((await put(ta, 'profiles/pvala', { bio: 'ok', evil: '<b>' })).status, 200, 'unknown fields are dropped');
+  assert.equal(((await call('GET', '/api/doc?path=profiles/pvala')).json.data).evil, undefined);
+  assert.equal((await put(ta, 'profiles/pvala', { username: 'pval_a' })).status, 200);
+  assert.equal((await put(tb, 'profiles/pvalb', { username: 'pval_a' })).status, 409, 'username already taken');
+  assert.equal((await put(tb, 'profiles/pvala', { bio: 'hijack' })).status, 403, 'cannot edit another profile');
+});
+
+test('feedback: the server sets the author; only the author and staff read a feedback item directly', async () => {
+  const A = await call('POST', '/api/register', { body: { username: 'fbxa', password: 'fbx-pass-a', name: 'ثا ثا' } });
+  const B = await call('POST', '/api/register', { body: { username: 'fbxb', password: 'fbx-pass-b', name: 'جیم جیم' } });
+  assert.equal((await call('PUT', '/api/doc?path=feedback/fbx1', { token: A.json.token, body: { text: 'سلام', uid: 'someone-else' } })).status, 200);
+  const doc = (await call('GET', '/api/doc?path=feedback/fbx1', { token: A.json.token })).json.data;
+  assert.equal(doc.uid, 'fbxa', 'uid is forced to the signed-in author');
+  assert.equal((await call('GET', '/api/doc?path=feedback/fbx1', { token: B.json.token })).status, 403, 'another player cannot read it');
+  assert.equal((await call('GET', '/api/doc?path=feedback/fbx1')).status, 403, 'anonymous cannot read it');
+  const ownerTok = (await login(owner.username, owner.password)).json.token;
+  assert.equal((await call('GET', '/api/doc?path=feedback/fbx1', { token: ownerTok })).status, 200, 'owner can read it');
 });

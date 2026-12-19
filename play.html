@@ -26,6 +26,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 button{font:600 12px Vazirmatn,Tahoma,sans-serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .ico{display:inline-block;vertical-align:-.2em;margin-inline-end:.4em;line-height:0;color:var(--gold,#f2b134)}
+button[data-ico]::before{content:'';display:inline-block;width:1.05em;height:1.05em;margin-inline-end:.4em;vertical-align:-.18em;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
 .sro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 button,a,select,input[type=range],summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -70,10 +71,10 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 <header><h1>پرشین فرانت ۵.۸۵.۰</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
-<button id="dipb" aria-pressed="true">🕊️ دیپلماسی</button><button id="inv">📈 سرمایه‌گذاری</button><button id="mode" aria-pressed="false">🗺️ نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb">🌍 جهان گشا</button><button id="menub">☰ منو</button></header>
+<button id="dipb" data-ico="dove" aria-pressed="true">دیپلماسی</button><button id="inv" data-ico="inv">سرمایه‌گذاری</button><button id="mode" data-ico="map" aria-pressed="false">نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb" data-ico="globe">جهان گشا</button><button id="menub" data-ico="menu"><span class="sro">☰</span> منو</button></header>
 <div id="wrap"><canvas id="gl"></canvas><canvas id="c" role="img" aria-label="کره‌ی زمین"></canvas><div id="msg" role="status" aria-live="polite"></div><div id="feed" aria-live="polite"></div><div id="side"></div><div id="ring" hidden></div><div id="dip" hidden></div><div id="board" hidden></div>
 <div class="zoom"><button id="zin" aria-label="بزرگ‌نمایی">＋</button><button id="zout" aria-label="کوچک‌نمایی">－</button><button id="home">خاک من</button></div><div id="over"></div></div>
-<footer><div id="send"><button type="button" id="togT" aria-expanded="true">🧰 ابزارها ▾</button>اعزام نیرو <input id="ratio" type="range" min="5" max="100" value="35"><b id="rv">۳۵٪</b></div><div id="tools"></div></footer>
+<footer><div id="send"><button type="button" id="togT" data-ico="tools" aria-expanded="true">ابزارها ▾</button>اعزام نیرو <input id="ratio" type="range" min="5" max="100" value="35"><b id="rv">۳۵٪</b></div><div id="tools"></div></footer>
 </div>
 <script src="vendor/worldtopo.js"></script>
 <script>
@@ -263,7 +264,7 @@ function overlay(h,p,b){const o=$('over');o.innerHTML=`<h2>${h}</h2><p>${p}</p><
  if(state==='pick')o.insertAdjacentHTML('beforeend','<label>نقشه <select id="mapsel">'+Object.entries(MAPS).map(([k,m])=>`<option value="${k}" ${k===mapKey?'selected':''}>${m.n}</option>`).join('')+'</select></label><label>سختی <select id="diff"><option value="easy" selected>آسان (۵ دقیقه صلح)</option><option value="normal">معمولی (۳٫۵ دقیقه صلح)</option><option value="hard">سخت (۲ دقیقه صلح)</option></select></label><label>مدت بازی <select id="mins"><option value="10">۱۰ دقیقه</option><option value="20" selected>۲۰ دقیقه</option><option value="40">۴۰ دقیقه</option><option value="60">۶۰ دقیقه</option><option value="120">۱۲۰ دقیقه</option></select></label><label>سرعت <select id="spd"><option value="1" selected>عادی ×۱</option><option value="2">سریع ×۲</option><option value="4">خیلی سریع ×۴</option></select></label><label>نمای نقشه <select id="view"><option value="globe" selected>کره‌ای</option><option value="flat">پهن</option><option value="flatwide">پهن گسترده (وسعت بیشتر)</option></select></label><label>حالت <select id="mode2"><option value="territory" selected>کسب زمین</option><option value="royale">آخرین کشور باقی‌مانده</option><option value="sandbox">🧪 حالت آزاد (بدون برد و باخت و بدون زمان)</option><option value="variety">🎲 تنوع (هر کشور شیوه‌ی تصرف متفاوت دارد)</option></select></label><label>نام کشور <input id="pname" maxlength="18" placeholder="نام تو" style="font:600 14px Vazirmatn;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 8px;width:130px"></label><div class="nat" style="width:100%"><b>بخش‌های بیشتر</b><div><button type="button" id="mpbtn">🌐 چندنفره با دوستان</button> <button type="button" id="rkb0">🏆 رتبه‌بندی</button> <button type="button" id="chb0">📜 تغییرات نسخه‌ها</button> <button type="button" id="fbb0">💬 پیشنهاد و باگ</button> <button type="button" id="prb0">👤 حساب بازی</button> <button type="button" id="hlp">❓ راهنما</button> <button type="button" id="hst">📜 تاریخچه</button> <button type="button" id="lod">📂 ادامه‌ی بازی ذخیره‌شده</button> <button type="button" id="pol">🏛️ سیاست داخلی</button> <button type="button" id="mis">🎯 ماموریت‌ها</button> <button type="button" id="unb0">🇺🇳 سازمان ملل</button> <button type="button" id="ownb0" hidden>📥 گزارش‌ها (مدیر)</button></div></div><div class="nat" style="width:100%">'+statsText()+'</div>');
  if($('mapsel'))$('mapsel').onchange=e=>{mapKey=e.target.value;reset()};
  if($('mpbtn'))$('mpbtn').onclick=mpLobby;if($('fbb0'))$('fbb0').onclick=fbOpen;if($('prb0'))$('prb0').onclick=profileOpen;if($('unb0'))$('unb0').onclick=unOpen;if($('rkb0'))$('rkb0').onclick=showRank;if($('chb0'))$('chb0').onclick=changelog;if($('ownb0')){$('ownb0').hidden=!(OWNER||ADMIN);$('ownb0').onclick=reportsOpen}
- o.querySelector('button').onclick=()=>{if($('diff')){diff=LEVEL[$('diff').value];endTick=+$('mins').value*600;speed=+$('spd').value;$('speed').textContent='سرعت ×'+fa(speed);const vv=$('view').value;flatWide=vv==='flatwide';flatMode=vv==='flat'||vv==='flatwide'||!gl;royale=$('mode2').value==='royale';sandbox=$('mode2').value==='sandbox';variety=$('mode2').value==='variety';if(sandbox)endTick=Infinity;pname=($('pname').value||'').trim();$('mode').textContent=flatMode?'🌐 کره':'🗺️ نقشه‌ی پهن';$('mode').setAttribute('aria-pressed',flatMode);$('gl').style.display=flatMode?'none':'';dirty=true}o.hidden=true;state==='pick'?say('روی خشکی بزن تا پایتختت ساخته شود'):reset()}}
+ o.querySelector('button').onclick=()=>{if($('diff')){diff=LEVEL[$('diff').value];endTick=+$('mins').value*600;speed=+$('spd').value;$('speed').textContent='سرعت ×'+fa(speed);const vv=$('view').value;flatWide=vv==='flatwide';flatMode=vv==='flat'||vv==='flatwide'||!gl;royale=$('mode2').value==='royale';sandbox=$('mode2').value==='sandbox';variety=$('mode2').value==='variety';if(sandbox)endTick=Infinity;pname=($('pname').value||'').trim();$('mode').textContent=flatMode?'کره':'نقشه‌ی پهن';$('mode').dataset.ico=flatMode?'globe':'map';applyBtnIcons();$('mode').setAttribute('aria-pressed',flatMode);$('gl').style.display=flatMode?'none':'';dirty=true}o.hidden=true;state==='pick'?say('روی خشکی بزن تا پایتختت ساخته شود'):reset()}}
 function addHuman(name,at,col){const p=addPlayer(name,at,col);p.human=true;p.troops=2500;return p}
 function start(at){
  const mine=pname||(countries&&cty[at]>=0?countries[cty[at]].name:'Persia');
@@ -518,7 +519,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
-['5.85.0','۱. مدیریت گفتگو: مالک و مدیران می‌توانند کاربری را یک ساعت بی‌صدا کنند؛ کاربر بی‌صدا شده تا پایان زمان نمی‌تواند در چت بنویسد و پیامش با توضیح زمان پایان نمایش داده می‌شود. فهرست بی‌صدا شده‌ها در بخش گزارش‌ها هست و هر کدام را می‌توان زودتر رفع کرد.\n۲. آیکن‌های بازی و سایت یکدست شدند: به‌جای ایموجی‌های رنگی، آیکن‌های خطی طلایی در منو و پنل‌ها نمایش داده می‌شود. وضعیت پیام‌های چت حالا چند ثانیه دیده می‌شود و خودکار پاک می‌شود؛ وقتی صبر می‌کنی، دکمه‌ی ارسال فعال می‌ماند و پیام راهنما می‌گیری.'],
+['5.85.0','۱. مدیریت گفتگو: مالک و مدیران می‌توانند کاربری را یک ساعت بی‌صدا کنند؛ کاربر بی‌صدا شده تا پایان زمان نمی‌تواند در چت بنویسد و پیامش با توضیح زمان پایان نمایش داده می‌شود. فهرست بی‌صدا شده‌ها در بخش گزارش‌ها هست و هر کدام را می‌توان زودتر رفع کرد.\n۲. آیکن‌ها یکدست شدند: نوار بالا و پایین، دکمه‌ی ☰ و منوها و پنل‌ها همه آیکن خطی طلایی دارند. وضعیت پیام‌های چت چند ثانیه دیده می‌شود و خودکار پاک می‌شود.\n۳. صدای پرتاب موشک: وقتی چند موشک پشت‌سرهم شلیک می‌شوند، صدا دیگر قطع‌وصل یا خش‌خش ندارد؛ حداکثر پنج صدای پرتاب هم‌زمان پخش می‌شود و سطح صدا کنترل شده است.\n۴. پروفایل و بازخورد امن‌تر شد: معرفی تا ۱۶۰ حرف، آواتار فقط از فهرست مجاز، و نام کاربری عمومی یکتا. هر بازیکن فقط بازخورد خودش را می‌بیند؛ مالک و مدیران همه را می‌بینند و نویسنده‌ی بازخورد از حساب ورودی تعیین می‌شود.\n۵. کد راه‌اندازی مالک دیگر در لاگ سرور چاپ نمی‌شود؛ از تنظیمات سرور (OWNER_SETUP_CODE) خوانده می‌شود و ساخت مالک بدون تغییر ادامه دارد.\n۶. بازی سریع‌تر آغاز می‌شود: نقشه‌ی جهان‌گشا فقط وقتی برای اولین بار باز می‌شود بارگذاری می‌شود و حدود ۸۰۰ کیلوبایت از کدِ اولیه کم شد.'],
 ['5.84.0','۱. ورود و ساخت حساب وقتی سرور رایگان در حال بیدار شدن است، خودکار دوباره تلاش می‌کند و تعداد تلاش‌ها را نشان می‌دهد؛ دیگر به‌جای «اتصال برقرار نشد» از همان ابتدا رها نمی‌شود.\n۲. وضعیت مالک در حساب کاربری هم همین‌طور صبر می‌کند و بعد از بیدار شدن سرور نشان داده می‌شود.\n۳. چت سراسری پیشرفته‌تر شد: پیام‌های پشت‌سرهم از یک نفر گروه‌بندی می‌شوند، با «⬇ پیام جدید» به پیام‌های تازه می‌پری، و با «↩» روی نقل‌قول می‌توانی به پیام اصلی برگردی.\n۴. بازیکنان می‌توانند پیام نامناسب را با «⚑ گزارش» گزارش کنند. مالک و مدیران فهرست گزارش‌ها را می‌بینند و پیام را حذف یا گزارش را رد می‌کنند.\n۵. هر کاربر فقط یک بار برای هر پیام گزارش می‌دهد. متن پیام‌ها همیشه به‌صورت متن ساده نمایش داده می‌شود.'],
 ['5.83.0','۱. چت سراسری اضافه شد: از منوی ☰ بخش «حساب و ارتباط» بخش «🗨️ چت سراسری» را باز کن. پیام‌ها برای همه‌ی بازیکنان وارد شده دیده می‌شوند؛ می‌توانی به هر پیام «↩ پاسخ» بدهی.\n۲. هر پیام تا ۳۰۰ نویسه است و هر دو ثانیه یک پیام می‌شود فرستاد. نویسنده و زمان پیام را سرور ثبت می‌کند و فقط ۲۰۰ پیام آخر نشان داده می‌شود.\n۳. گفتگو هر ۴ ثانیه به‌روز می‌شود و متن پیام‌ها همیشه به‌صورت متن ساده نمایش داده می‌شود.'],
 ['5.82.0','۱. دسترسی‌پذیری بهتر شد: دکمه‌های بدون متن (فلش‌های جابجایی و بستن پنل) برچسب خوانا گرفتند و پیام‌های بازی برای صفحه‌خوان‌ها زنده اعلام می‌شوند.\n۲. فیلدهای حساب (نام کاربری، رمز، نام نمایشی) حالا با مرورگر و مدیر رمز هماهنگ‌اند و نام کاربری بدون غلط‌گیر نشان داده می‌شود.\n۳. افکت‌های حرکتی برای کسانی که حرکت کم می‌خواهند خاموش می‌شوند و کشیدن انگشت روی دکمه‌ها روان‌تر شد.\n۴. کادر فوکوس صفحه‌کلید روی همه‌ی کنترل‌ها (لینک، لیست، متن) یکدست شد. منطق بازی تغییری نکرده است.'],
@@ -642,6 +643,10 @@ const ICO_SVG={
 '⚙':'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'
 };
 const ICO_KEYS=Object.keys(ICO_SVG).sort((a,b)=>b.length-a.length);
+const NAV_ICO={menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',dove:'<path d="M3 13c3 0 4-2 6-4 2 1 3 .5 4-.5 1.5-1.5 2.5-4 3-6-2 0-3.5.5-4.5 1.5l-1 1C8 4 5 4 3 6c2 .5 3 2 3 4-1 0-2 0-3 1z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',tools:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',inv:'<path d="M3 17l6-6 4 4 7-8M15 7h6v6"/>'};
+/* آیکن دکمه‌های نوار بالا و پایین با ماسک CSS؛ متن دکمه هرچه عوض شود آیکن می‌ماند */
+function applyBtnIcons(){document.querySelectorAll('button[data-ico]').forEach(b=>{const svg=NAV_ICO[b.dataset.ico];if(!svg)return;const doc='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+svg+'</svg>';b.style.setProperty('--ico','url("data:image/svg+xml;utf8,'+encodeURIComponent(doc)+'")')})}
+applyBtnIcons();
 function iconize(root){
  if(!root)return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -694,7 +699,7 @@ function chatBubble(m,prev,mine,staff){
   +(staff?'<button data-chd="'+esc(m.id)+'" style="font-size:11px;padding:2px 8px">🗑 حذف</button>'+(!mine?(chatMuted(m.uid)?'<button data-cmo="'+esc(m.uid)+'" style="font-size:11px;padding:2px 8px">🔊 رفع سکوت</button>':'<button data-cmu="'+esc(m.uid)+'" style="font-size:11px;padding:2px 8px">🔇 سکوت ۱ ساعت</button>'):''):'')+'</div>';
  const rep=CH.reporting===m.id?'<div style="margin-top:6px;font-size:12px">دلیل گزارش: '+CH_REASONS.map(x=>'<button data-rr="'+esc(m.id)+'|'+esc(x)+'" style="font-size:11px;padding:2px 8px;margin:2px">'+esc(x)+'</button>').join('')+'</div>':'';
  return '<div style="align-self:flex-start;max-width:92%;background:'+(mine?'#123a2e':'#14243a')+';border:1px solid '+(mine?'#1f6b52':'#1f3550')+';border-radius:10px;padding:6px 8px;margin-top:'+(grouped?'-3px':'0')+'" data-mid="'+esc(m.id)+'">'
-  +head+quote+'<div style="white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7">'+esc(m.text||'')+'</div>'+acts+rep+'</div>';
+  +head+quote+'<div style="white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-size:14px;line-height:1.7">'+esc(m.text||'')+'</div>'+acts+rep+'</div>';
 }
 function chatLogBox(){return $('chLog')}
 function chatRender(force){
@@ -705,7 +710,7 @@ function chatRender(force){
   log.innerHTML=CH.reports.map(r=>{const m=CH.rows.find(x=>x.id===r.msgId);
    return '<div style="background:#2a1620;border:1px solid #5a2a3a;border-radius:10px;padding:8px;font-size:13px">'
     +'<div><b>دلیل: '+esc(r.reason||'سایر')+'</b> · گزارش‌دهنده: <span dir="ltr">'+esc(r.uid||'')+'</span> · '+chatTime(r.at)+'</div>'
-    +'<div style="margin:6px 0;white-space:pre-wrap;word-break:break-word">'+(m?esc(m.text):'<i>پیام قبلاً حذف شده</i>')+(m?' <span style="opacity:.6">— '+esc(m.name||m.uid)+'</span>':'')+'</div>'
+    +'<div style="margin:6px 0;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere">'+(m?esc(m.text):'<i>پیام قبلاً حذف شده</i>')+(m?' <span style="opacity:.6;overflow-wrap:anywhere">— '+esc(m.name||m.uid)+'</span>':'')+'</div>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap">'+(m?'<button data-rdel="'+esc(m.id)+'">🗑 حذف پیام</button>':'')+'<button data-rdis="'+esc(r.id)+'">✓ رد گزارش</button></div></div>';
   }).join('');
   log.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>chatModerate('msg',b.dataset.rdel,b));
@@ -1541,12 +1546,12 @@ function marketOpen(){if(state!=='play')return say('اول بازی را شرو�
  d.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{issue('shop',{k:b.dataset.shop});setTimeout(marketOpen,60)});
  const f=d.querySelector('#fund');if(f)f.onclick=()=>{issue('inv',{});setTimeout(marketOpen,60)}}
 let AC=null,MUTE=false,lastSfx=0;
-function audio(){if(MUTE||!SETOPT.sfx)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(!AC.pfBus){const c=AC.createDynamicsCompressor();c.threshold.value=-12;c.ratio.value=4;c.connect(AC.destination);const rv=AC.createConvolver(),n=AC.sampleRate*2.4|0,ir=AC.createBuffer(2,n,AC.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}rv.buffer=ir;const wet=AC.createGain();wet.gain.value=.2;rv.connect(wet);wet.connect(c);AC.pfBus=c;AC.pfRv=rv}return AC}catch(e){return null}}
+function audio(){if(MUTE||!SETOPT.sfx)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(!AC.pfBus){const c=AC.createDynamicsCompressor();c.threshold.value=-10;c.knee.value=12;c.ratio.value=3;c.attack.value=.004;c.release.value=.25;c.connect(AC.destination);const pre=AC.createGain();pre.gain.value=.6;pre.connect(c);const rv=AC.createConvolver(),n=AC.sampleRate*2.4|0,ir=AC.createBuffer(2,n,AC.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}rv.buffer=ir;const wet=AC.createGain();wet.gain.value=.2;rv.connect(wet);wet.connect(c);AC.pfBus=pre;AC.pfRv=rv}return AC}catch(e){return null}}
 const NBC={};function noiseBuf(a,secs){const key=Math.round(secs*200)+'|'+a.sampleRate;if(NBC[key])return NBC[key];const b=a.createBuffer(1,a.sampleRate*secs|0,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;NBC[key]=b;return b}
 function tone(a,type,f0,f1,dur,vol,d0){const o=a.createOscillator(),g=a.createGain(),t0=a.currentTime+(d0||0);o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.05);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(a.pfBus||a.destination);if(a.pfRv)g.connect(a.pfRv);o.start(t0);o.stop(t0+dur+.05)}
 function sndNoise(a,dur,vol,type,f0,f1,d0){const s=a.createBufferSource(),flt=a.createBiquadFilter(),g=a.createGain(),t0=a.currentTime+(d0||0);s.buffer=noiseBuf(a,dur);flt.type=type;flt.frequency.setValueAtTime(f0,t0);flt.frequency.exponentialRampToValueAtTime(f1,t0+dur);g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(flt);flt.connect(g);g.connect(a.pfBus||a.destination);if(a.pfRv)g.connect(a.pfRv);s.start(t0);s.stop(t0+dur+.05)}
 function sfxOK(){const n=performance.now();if(n-lastSfx<120)return false;lastSfx=n;return true}
-let lastLaunchS=-1e9;function sfxLaunch(k){const a=audio();if(!a)return;const n=performance.now();if(n-lastLaunchS<450)return;lastLaunchS=n;const pr=LAUNCH[k]||'solid';sndNoise(a,1.2,.2,'bandpass',180,1200,.04);
+let LVOX=[];function sfxLaunch(k){const a=audio();if(!a)return;const n=performance.now();LVOX=LVOX.filter(t=>t>n);if(LVOX.length>=5)return;LVOX.push(n+3200);const pr=LAUNCH[k]||'solid';sndNoise(a,1.2,.2,'bandpass',180,1200,.04);
  tone(a,'sine',130,40,.4,.25);
  if(pr==='solid'){sndNoise(a,3.2,.7,'lowpass',700,60);sndNoise(a,2.4,.28,'bandpass',600,2000,.05);tone(a,'sine',70,26,3.2,.45);tone(a,'sawtooth',1500,260,1.8,.03,.1);sndNoise(a,1.5,.2,'lowpass',400,80,.6)}
  else if(pr==='glide'){sndNoise(a,1.9,.55,'bandpass',300,3800);tone(a,'sine',1100,2700,1.4,.1);sndNoise(a,1,.25,'highpass',3200,1200,.4);tone(a,'triangle',600,1400,1.2,.04,.2)}
@@ -1676,7 +1681,7 @@ function loadGame(key){let d;try{const raw=localStorage.getItem(key||SAVEK);if(!
  nextRaid=d.nextRaid;endTick=d.endTick<0?Infinity:d.endTick;winDone=d.winDone;royale=d.royale;variety=!!d.variety;sandbox=!!d.sandbox;pname=d.pname;flatMode=d.flatMode;speed=d.speed;GOAL=d.GOAL;
  const h=P.findIndex(q=>q&&q.human);MY=VIEW=h>0?h:1;state='play';paused=false;
  $('over').hidden=true;$('dip').hidden=true;$('feed').textContent='';$('side').textContent='';$('ring').hidden=true;$('board').hidden=false;
- $('pause').textContent='توقف';$('speed').textContent='سرعت ×'+fa(speed);$('mode').textContent=flatMode?'🌐 کره':'🗺️ نقشه‌ی پهن';$('mode').setAttribute('aria-pressed',flatMode);$('gl').style.display=flatMode?'none':'';
+ $('pause').textContent='توقف';$('speed').textContent='سرعت ×'+fa(speed);$('mode').textContent=flatMode?'کره':'نقشه‌ی پهن';$('mode').dataset.ico=flatMode?'globe':'map';applyBtnIcons();$('mode').setAttribute('aria-pressed',flatMode);$('gl').style.display=flatMode?'none':'';
  dirty=true;fit();hud();say('📂 بازی بارگذاری شد');return true}
 document.addEventListener('click',e=>{const id=e.target&&e.target.id;
  if(id==='sav2'){say(saveGame(SAVEK)?'💾 بازی ذخیره شد':'ذخیره فقط در حین بازی ممکن است')}
@@ -1720,9 +1725,11 @@ $('ratio').oninput=e=>$('rv').textContent=fa(+e.target.value)+'٪';
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'ادامه':'توقف'};
 $('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('speed').textContent='سرعت ×'+fa(speed)};
 $('inv').onclick=()=>{if(state!=='play')return say('اول بازی را شروع کن');marketOpen()};
-$('mode').onclick=()=>{if(!gl)return;flatMode=!flatMode;$('mode').textContent=flatMode?'🌐 کره':'🗺️ نقشه‌ی پهن';$('mode').setAttribute('aria-pressed',flatMode);$('gl').style.display=flatMode?'none':'';dirty=true;view.vx=view.vy=0};
+$('mode').onclick=()=>{if(!gl)return;flatMode=!flatMode;$('mode').textContent=flatMode?'کره':'نقشه‌ی پهن';$('mode').dataset.ico=flatMode?'globe':'map';applyBtnIcons();$('mode').setAttribute('aria-pressed',flatMode);$('gl').style.display=flatMode?'none':'';dirty=true;view.vx=view.vy=0};
 $('again').onclick=()=>{if(MP){MP.stop=true;MP=null}document.querySelector('[data-offer]')?.remove();reset()};
-$('menub').onclick=openMenu;$('togT').onclick=()=>{const t=$('tools'),b=$('togT');t.hidden=!t.hidden;b.textContent=t.hidden?'🧰 ابزارها ▸':'🧰 ابزارها ▾';b.setAttribute('aria-expanded',String(!t.hidden))};
+let JGLOAD=false;function loadJG(){if(JGLOAD)return;JGLOAD=true;const src=document.getElementById('pf-jg');if(!src)return;const sc=document.createElement('script');sc.textContent=src.textContent;document.body.appendChild(sc);if(window.__jgOpen)window.__jgOpen()}
+$('jgb')&&$('jgb').addEventListener('click',loadJG);
+$('menub').onclick=openMenu;$('togT').onclick=()=>{const t=$('tools'),b=$('togT');t.hidden=!t.hidden;b.textContent=t.hidden?'ابزارها ▸':'ابزارها ▾';b.setAttribute('aria-expanded',String(!t.hidden))};
 $('dipb').onclick=()=>{$('dip').hidden=!$('dip').hidden;if(!$('dip').hidden)dipList()};
 if(!gl){flatMode=true;glc.style.display='none';$('mode').hidden=true;say('این مرورگر WebGL ندارد؛ نقشه‌ی پهن نمایش داده می‌شود')}
 new ResizeObserver(fit).observe($('wrap'));reset();fit();hud();requestAnimationFrame(loop);
@@ -1831,7 +1838,7 @@ window.addEventListener('pagehide',()=>{if(state==='play'&&!MP)saveGame(AUTOK)})
 <div class="jgModal" id="jgPick" hidden><div class="jgCard"><h3>کشور خودت را انتخاب کن</h3><div class="jgGrid" id="jgPickList"></div></div></div>
 <div class="jgModal" id="jgWar" hidden><div class="jgCard"><h3>اعلان جنگ</h3><p id="jgWarTxt"></p><div class="acts"><button data-war="yes">اعلان جنگ</button><button data-war="no">انصراف</button></div></div></div>
 <div class="jgModal" id="jgEnd" hidden><div class="jgCard"><h3 id="jgEndTitle"></h3><p id="jgEndTxt"></p><div class="acts"><button data-end="again">بازی دوباره</button><button data-end="close">بستن</button></div></div></div>
-<script>
+<script type="text/plain" id="pf-jg">
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
@@ -2589,7 +2596,9 @@ window.__jgTest={capll:()=>CAPLL,cent:c=>(CENT?CENT[c]:null),cname:c=>CN0[c],lit
  bench:n=>{const t=performance.now();for(let i=0;i<n;i++){month();render()}return Math.round(performance.now()-t)},
  panelHTML:()=>$('jgPanel').innerHTML,arr:()=>S.arr};
 const hb=$('jgb');if(hb)hb.addEventListener('click',openJG);
+window.__jgOpen=openJG;
 })();
+</script>
 </script>
 </div>
 <script>(function(){var b=document.getElementById('pf-boot');if(b)b.remove()})();</script>
