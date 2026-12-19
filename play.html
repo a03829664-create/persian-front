@@ -68,7 +68,7 @@ header h1{text-shadow:0 2px 12px #17c3b255}
 .nat>div,.nat>p{flex-basis:100%;width:100%}
 </style>
 <div id="app">
-<header><h1>پرشین فرانت ۵.۸۶.۰</h1>
+<header><h1>پرشین فرانت</h1>
 <span class="stat" id="peace"></span>
 <span class="stat">سرباز <b id="sT">۰</b></span><span class="stat">طلا <b id="sG">۰</b></span><span class="stat">زمین <b id="sL">۰٪</b></span><span class="stat">هدف <b id="goal">۶۰٪</b></span>
 <button id="dipb" data-ico="dove" aria-pressed="true">دیپلماسی</button><button id="inv" data-ico="inv">سرمایه‌گذاری</button><button id="mode" data-ico="map" aria-pressed="false">نقشه‌ی پهن</button><button id="pause">توقف</button><button id="speed">سرعت ×۱</button><button id="again">از نو</button><button id="jgb" data-ico="globe">جهان گشا</button><button id="menub" data-ico="menu"><span class="sro">☰</span> منو</button></header>
@@ -261,7 +261,7 @@ function reset(){if(!owner||mapKey!==reset.key){loadMap(mapKey);reset.key=mapKey
  $('pause').textContent='توقف';$('board').hidden=true;
  overlay('نقشه‌ات را انتخاب کن','کره را با انگشت یا ماوس بچرخان و پایتختت را هر جا خواستی انتخاب کن. با گرفتن ۶۰٪ خشکی‌ها برنده می‌شوی. تنگه‌ها (نقطه‌های طلایی) درآمد اضافه دارند.'+(countries?'':'<br><b>نقشه‌ی کشورها بارگذاری نشد؛ نقشه‌ی ساده نمایش داده می‌شود.</b>'),'انتخاب پایتخت')}
 function overlay(h,p,b){const o=$('over');o.innerHTML=`<h2>${h}</h2><p>${p}</p><button aria-pressed="true">${b}</button>`;o.hidden=false;
- if(state==='pick')o.insertAdjacentHTML('beforeend','<label>نقشه <select id="mapsel">'+Object.entries(MAPS).map(([k,m])=>`<option value="${k}" ${k===mapKey?'selected':''}>${m.n}</option>`).join('')+'</select></label><label>سختی <select id="diff"><option value="easy" selected>آسان (۵ دقیقه صلح)</option><option value="normal">معمولی (۳٫۵ دقیقه صلح)</option><option value="hard">سخت (۲ دقیقه صلح)</option></select></label><label>مدت بازی <select id="mins"><option value="10">۱۰ دقیقه</option><option value="20" selected>۲۰ دقیقه</option><option value="40">۴۰ دقیقه</option><option value="60">۶۰ دقیقه</option><option value="120">۱۲۰ دقیقه</option></select></label><label>سرعت <select id="spd"><option value="1" selected>عادی ×۱</option><option value="2">سریع ×۲</option><option value="4">خیلی سریع ×۴</option></select></label><label>نمای نقشه <select id="view"><option value="globe" selected>کره‌ای</option><option value="flat">پهن</option><option value="flatwide">پهن گسترده (وسعت بیشتر)</option></select></label><label>حالت <select id="mode2"><option value="territory" selected>کسب زمین</option><option value="royale">آخرین کشور باقی‌مانده</option><option value="sandbox">🧪 حالت آزاد (بدون برد و باخت و بدون زمان)</option><option value="variety">🎲 تنوع (هر کشور شیوه‌ی تصرف متفاوت دارد)</option></select></label><label>نام کشور <input id="pname" maxlength="18" placeholder="نام تو" style="font:600 14px Vazirmatn;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 8px;width:130px"></label><div class="nat" style="width:100%"><b>بخش‌های بیشتر</b><div><button type="button" id="mpbtn">🌐 چندنفره با دوستان</button> <button type="button" id="rkb0">🏆 رتبه‌بندی</button> <button type="button" id="chb0">📜 تغییرات نسخه‌ها</button> <button type="button" id="fbb0">💬 پیشنهاد و باگ</button> <button type="button" id="prb0">👤 حساب بازی</button> <button type="button" id="hlp">❓ راهنما</button> <button type="button" id="hst">📜 تاریخچه</button> <button type="button" id="lod">📂 ادامه‌ی بازی ذخیره‌شده</button> <button type="button" id="pol">🏛️ سیاست داخلی</button> <button type="button" id="mis">🎯 ماموریت‌ها</button> <button type="button" id="unb0">🇺🇳 سازمان ملل</button> <button type="button" id="ownb0" hidden>📥 گزارش‌ها (مدیر)</button></div></div><div class="nat" style="width:100%">'+statsText()+'</div>');
+ if(state==='pick')o.insertAdjacentHTML('beforeend','<label>نقشه <select id="mapsel">'+Object.entries(MAPS).map(([k,m])=>`<option value="${k}" ${k===mapKey?'selected':''}>${m.n}</option>`).join('')+'</select></label><label>سختی <select id="diff"><option value="easy" selected>آسان (۵ دقیقه صلح)</option><option value="normal">معمولی (۳٫۵ دقیقه صلح)</option><option value="hard">سخت (۲ دقیقه صلح)</option></select></label><label>مدت بازی <select id="mins"><option value="10">۱۰ دقیقه</option><option value="20" selected>۲۰ دقیقه</option><option value="40">۴۰ دقیقه</option><option value="60">۶۰ دقیقه</option><option value="120">۱۲۰ دقیقه</option></select></label><label>سرعت <select id="spd"><option value="1" selected>عادی ×۱</option><option value="2">سریع ×۲</option><option value="4">خیلی سریع ×۴</option></select></label><label>نمای نقشه <select id="view"><option value="globe" selected>کره‌ای</option><option value="flat">پهن</option><option value="flatwide">پهن گسترده (وسعت بیشتر)</option></select></label><label>حالت <select id="mode2"><option value="territory" selected>کسب زمین</option><option value="royale">آخرین کشور باقی‌مانده</option><option value="sandbox">🧪 حالت آزاد (بدون برد و باخت و بدون زمان)</option><option value="variety">🎲 تنوع (هر کشور شیوه‌ی تصرف متفاوت دارد)</option></select></label><label>نام کشور <input id="pname" maxlength="18" placeholder="نام تو" style="font:600 14px Vazirmatn;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 8px;width:130px"></label><div class="nat" style="width:100%"><b>بخش‌های بیشتر</b><div><button type="button" id="mpbtn">🌐 چندنفره با دوستان</button> <button type="button" id="rkb0">🏆 رتبه‌بندی</button> <button type="button" id="chb0">📜 تغییرات بازی</button> <button type="button" id="fbb0">💬 پیشنهاد و باگ</button> <button type="button" id="prb0">👤 حساب بازی</button> <button type="button" id="hlp">❓ راهنما</button> <button type="button" id="hst">📜 تاریخچه</button> <button type="button" id="lod">📂 ادامه‌ی بازی ذخیره‌شده</button> <button type="button" id="pol">🏛️ سیاست داخلی</button> <button type="button" id="mis">🎯 ماموریت‌ها</button> <button type="button" id="unb0">🇺🇳 سازمان ملل</button> <button type="button" id="ownb0" hidden>📥 گزارش‌ها (مدیر)</button></div></div><div class="nat" style="width:100%">'+statsText()+'</div>');
  if($('mapsel'))$('mapsel').onchange=e=>{mapKey=e.target.value;reset()};
  if($('mpbtn'))$('mpbtn').onclick=mpLobby;if($('fbb0'))$('fbb0').onclick=fbOpen;if($('prb0'))$('prb0').onclick=profileOpen;if($('unb0'))$('unb0').onclick=unOpen;if($('rkb0'))$('rkb0').onclick=showRank;if($('chb0'))$('chb0').onclick=changelog;if($('ownb0')){$('ownb0').hidden=!(OWNER||ADMIN);$('ownb0').onclick=reportsOpen}
  o.querySelector('button').onclick=()=>{if($('diff')){diff=LEVEL[$('diff').value];endTick=+$('mins').value*600;speed=+$('spd').value;$('speed').textContent='سرعت ×'+fa(speed);const vv=$('view').value;flatWide=vv==='flatwide';flatMode=vv==='flat'||vv==='flatwide'||!gl;royale=$('mode2').value==='royale';sandbox=$('mode2').value==='sandbox';variety=$('mode2').value==='variety';if(sandbox)endTick=Infinity;pname=($('pname').value||'').trim();$('mode').textContent=flatMode?'کره':'نقشه‌ی پهن';$('mode').dataset.ico=flatMode?'globe':'map';applyBtnIcons();$('mode').setAttribute('aria-pressed',flatMode);$('gl').style.display=flatMode?'none':'';dirty=true}o.hidden=true;state==='pick'?say('روی خشکی بزن تا پایتختت ساخته شود'):reset()}}
@@ -525,6 +525,7 @@ function applyCmd(seat,c){const keep=MY;MY=seat;const a=c.a||{};
  }}catch(e){console.error(e)}finally{MY=keep}}
 function issue(k,a){if(MP){MP.out.push({n:++MP.n,k,a});say('⏳ دستور ثبت شد؛ بعد از همگام‌شدن نوبت اجرا می‌شود');return}applyCmd(VIEW,{k,a})}
 const CHANGES=[
+['5.87.0','۱. ظاهر دکمه‌ها و منوها بازطراحی شد: کارت‌های شیشه‌ای تیره با حاشیه‌ی فیروزه‌ای و طلایی، و آیکن‌ها در کاشی‌های گرد.\n۲. کارت فرمانده بالای منو اضافه شد؛ نام، طلا و نیروی بازیکن را نشان می‌دهد.\n۳. شماره‌ی ساخت از رابط حذف شد؛ «تغییرات نسخه‌ها» به «تغییرات بازی» تغییر کرد.'],
 ['5.86.0','۱. موشک هسته‌ای واقعی‌تر شد: شعاع تخریب کلاهک اتمی حدود دو برابر و کلاهک هیدروژنی و قاره‌پیماها بزرگ‌تر شدند؛ هسته‌ی مرکزی کاملاً از بین می‌رود و تلفات نیرو تا ۹۰٪ می‌رسد. موشک‌های معمولی تغییری نکردند.\n۲. قیمت بمب اتمی از ۷۰۰ به ۱۸۰۰ طلا رسید تا سلاح اقتصادی و بی‌هزینه نباشد.\n۳. چت سراسری سریع‌تر شد: پیام‌های جدید هر ۱٫۵ ثانیه (قبلاً ۴ ثانیه) خوانده می‌شوند.\n۴. سرور رایگان کمتر می‌خوابد: وقتی بازی باز است، هر ۴ دقیقه سلامت سرور خوانده می‌شود و پینگ زنده‌نگه‌دار هر ۵ دقیقه اجرا می‌شود. (سرور رایگان Render بدون فعالیت طولانی همچنان می‌خوابد.)'],
 ['5.85.0','۱. مدیریت گفتگو: مالک و مدیران می‌توانند کاربری را یک ساعت بی‌صدا کنند؛ کاربر بی‌صدا شده تا پایان زمان نمی‌تواند در چت بنویسد و پیامش با توضیح زمان پایان نمایش داده می‌شود. فهرست بی‌صدا شده‌ها در بخش گزارش‌ها هست و هر کدام را می‌توان زودتر رفع کرد.\n۲. آیکن‌ها یکدست شدند: نوار بالا و پایین، دکمه‌ی ☰ و منوها و پنل‌ها همه آیکن خطی طلایی دارند. وضعیت پیام‌های چت چند ثانیه دیده می‌شود و خودکار پاک می‌شود.\n۳. صدای پرتاب موشک: وقتی چند موشک پشت‌سرهم شلیک می‌شوند، صدا دیگر قطع‌وصل یا خش‌خش ندارد؛ حداکثر پنج صدای پرتاب هم‌زمان پخش می‌شود و سطح صدا کنترل شده است.\n۴. پروفایل و بازخورد امن‌تر شد: معرفی تا ۱۶۰ حرف، آواتار فقط از فهرست مجاز، و نام کاربری عمومی یکتا. هر بازیکن فقط بازخورد خودش را می‌بیند؛ مالک و مدیران همه را می‌بینند و نویسنده‌ی بازخورد از حساب ورودی تعیین می‌شود.\n۵. کد راه‌اندازی مالک دیگر در لاگ سرور چاپ نمی‌شود؛ از تنظیمات سرور (OWNER_SETUP_CODE) خوانده می‌شود و ساخت مالک بدون تغییر ادامه دارد.\n۶. بازی سریع‌تر آغاز می‌شود: نقشه‌ی جهان‌گشا فقط وقتی برای اولین بار باز می‌شود بارگذاری می‌شود و حدود ۸۰۰ کیلوبایت از کدِ اولیه کم شد.'],
 ['5.84.0','۱. ورود و ساخت حساب وقتی سرور رایگان در حال بیدار شدن است، خودکار دوباره تلاش می‌کند و تعداد تلاش‌ها را نشان می‌دهد؛ دیگر به‌جای «اتصال برقرار نشد» از همان ابتدا رها نمی‌شود.\n۲. وضعیت مالک در حساب کاربری هم همین‌طور صبر می‌کند و بعد از بیدار شدن سرور نشان داده می‌شود.\n۳. چت سراسری پیشرفته‌تر شد: پیام‌های پشت‌سرهم از یک نفر گروه‌بندی می‌شوند، با «⬇ پیام جدید» به پیام‌های تازه می‌پری، و با «↩» روی نقل‌قول می‌توانی به پیام اصلی برگردی.\n۴. بازیکنان می‌توانند پیام نامناسب را با «⚑ گزارش» گزارش کنند. مالک و مدیران فهرست گزارش‌ها را می‌بینند و پیام را حذف یا گزارش را رد می‌کنند.\n۵. هر کاربر فقط یک بار برای هر پیام گزارش می‌دهد. متن پیام‌ها همیشه به‌صورت متن ساده نمایش داده می‌شود.'],
@@ -543,27 +544,27 @@ const CHANGES=[
 ['5.71.0','۱. صفحه‌ی سیاه بعد از ۵.۷۰ رفع شد: در فهرست تغییرات یک علامت نقل‌قول جا افتاده بود و کل بازی متوقف می‌شد. حالا همه‌ی بخش‌های بازی بدون خطا اجرا می‌شوند.\n۲. نقشه‌ی استان‌ها: تقسیمات شهرستانی، بخشی و شهرداری‌ها حذف شدند، جایی که استان یا ایالت در همان کشور وجود دارد. (در ۲۸ کشور، از جمله آذربایجان، فقط داده‌ی شهرستانی در منبع هست و همان‌ها باقی مانده‌اند.)\n۳. نام استان‌ها هنگام بزرگ‌نمایی خواناتر شده و برچسب‌ها روی هم نمی‌افتند؛ نام کشورها هنگام بزرگ‌نمایی جای خود را به نام استان‌ها می‌دهد.\n۴. عدد نیروی استان‌های خودی و استان انتخاب‌شده همیشه دیده می‌شود، حتی وقتی نقشه شلوغ است.\n۵. دکمه‌ی صفحه‌ی اصلی به منوی بازی منتقل شد تا روی عنوان بالای صفحه نیفتد.'],
 ['5.70.0','۱. سرور حساب به سرویس آنلاین Render (طرح رایگان، پایگاه داده‌ی Postgres) وصل شد. آدرس سرور در بازی تنظیم شده است.\n۲. راه‌اندازی مالک همان است: کد راه‌اندازی در لاگ سرور، سپس ساخت حساب مالک با یک نام کاربری و رمز تصادفی که فقط یک بار نشان داده می‌شود.'],
 ['5.69.0','۱. راه‌اندازی خودکار مالک: اولین بار که سرور اجرا می‌شود، یک کد راه‌اندازی یک‌بارمصرف در لاگ سرور چاپ می‌شود. با آن در سایت، یک نام کاربری و رمز تصادفی ساخته و فقط یک بار نشان داده می‌شود.\n۲. بعد از ساخته شدن مالک، راه‌اندازی برای همیشه بسته است؛ ثبت‌نام عمومی هم هرگز مالک نمی‌سازد.\n۳. مالک و مدیران در پایگاه داده‌ی سرور ذخیره می‌شوند و روی همه‌ی مرورگرها یکسان‌اند. رمزها فقط به‌صورت هش ذخیره می‌شوند.\n۴. نیاز به تنظیم دستی متغیرهای محیطی نیست.'],
-['5.68.0','۱. سرعت شروع: داده‌ی کشورهای نقشه حالا از فایل خود سایت (vendor/worldtopo.js، Natural Earth 110m) خوانده می‌شود، نه از CDN. دیگر بازی منتظر یک سرور خارجی نمی‌ماند؛ در این محیط آزمایش، بارگذاری حدود ۰٫۸ ثانیه شد.\n۲. پیام «در حال آماده‌سازی نقشه…» تا آماده شدن بازی دیده می‌شود، به‌جای صفحه‌ی سیاه.\n۳. در نسخه‌ی قبلی، کشورها در صورت قطع CDN خالی می‌ماندند و بازیکن زمین نمی‌گرفت؛ حالا نقشه همیشه کامل است.\n۴. نقشه‌ی کشورها کمی با نسخه‌ی قبلی فرق دارد (داده‌ی Natural Earth 110m به جای داده‌ی CDN).\n۵. فونت‌های سایت به‌صورت غیرمسدودکننده بارگذاری می‌شوند؛ سایت بدون فونت هم کار می‌کند.'],
-['5.67.0','۱. مالک بازی روی سرور تعیین می‌شود و برای همه‌ی مرورگرها یکی است؛ رمز مالک هرگز در کد بازی یا مرورگر ذخیره نمی‌شود.\n۲. مالک می‌تواند در پنل حساب مدیر اضافه و حذف کند. مدیرها گزارش‌ها را می‌بینند ولی نمی‌توانند مدیر تعیین کنند.\n۳. نشست ورود فقط در حافظه‌ی صفحه نگه داشته می‌شود و بعد از بارگذاری دوباره صفحه باید دوباره وارد شد.\n۴. گرفتن مالکیت از داخل بازی در نسخه‌ی آنلاین حذف شد، چون مالک از تنظیمات سرور تعیین می‌شود.\n۵. برای فعال شدن، آدرس سرور در بازی تنظیم می‌شود (ثابت PF_API).'],
+['5.68.0','۱. سرعت شروع: داده‌ی کشورهای نقشه حالا از فایل خود سایت (vendor/worldtopo.js، Natural Earth 110m) خوانده می‌شود، نه از CDN. دیگر بازی منتظر یک سرور خارجی نمی‌ماند؛ در این محیط آزمایش، بارگذاری حدود ۰٫۸ ثانیه شد.\n۲. پیام «در حال آماده‌سازی نقشه…» تا آماده شدن بازی دیده می‌شود، به‌جای صفحه‌ی سیاه.\n۳. در ساخت قبلی، کشورها در صورت قطع CDN خالی می‌ماندند و بازیکن زمین نمی‌گرفت؛ حالا نقشه همیشه کامل است.\n۴. نقشه‌ی کشورها کمی با ساخت قبلی فرق دارد (داده‌ی Natural Earth 110m به جای داده‌ی CDN).\n۵. فونت‌های سایت به‌صورت غیرمسدودکننده بارگذاری می‌شوند؛ سایت بدون فونت هم کار می‌کند.'],
+['5.67.0','۱. مالک بازی روی سرور تعیین می‌شود و برای همه‌ی مرورگرها یکی است؛ رمز مالک هرگز در کد بازی یا مرورگر ذخیره نمی‌شود.\n۲. مالک می‌تواند در پنل حساب مدیر اضافه و حذف کند. مدیرها گزارش‌ها را می‌بینند ولی نمی‌توانند مدیر تعیین کنند.\n۳. نشست ورود فقط در حافظه‌ی صفحه نگه داشته می‌شود و بعد از بارگذاری دوباره صفحه باید دوباره وارد شد.\n۴. گرفتن مالکیت از داخل بازی در بازی آنلاین حذف شد، چون مالک از تنظیمات سرور تعیین می‌شود.\n۵. برای فعال شدن، آدرس سرور در بازی تنظیم می‌شود (ثابت PF_API).'],
 ['5.66.0','۱. حساب کاربری: اگر حساب محلی ساخته‌شده بود، در صفحه‌ی زنده هم بارگذاری می‌شود. قبلاً در سایت‌های ثابت (مثل GitHub Pages) به‌دلیل یک بررسی سرور، حساب نادیده گرفته می‌شد و گرفتن مالکیت کار نمی‌کرد.\n۲. گرفتن مالکیت روی همان مرورگر کار می‌کند؛ بعد از ریلود، وضعیت مدیر دیده می‌شود.\n۳. حساب‌های ساخته‌شده روی لینک‌های دیگر (مثل پیش‌نمایش آرتیفکت) به این سایت منتقل نمی‌شوند؛ هر آدرس داده‌ی جدا دارد.\n۴. تست‌ها: حساب و مالکیت در مرورگر آزمایش شد؛ بقیه‌ی بازی بدون تغییر.'],
-['5.65.0','۱. موشک‌های پاکستان (شاهین-۳، غوری و ابابیل) از بازی حذف شدند؛ در جدول موشک‌ها، سرعت، ظاهر و دسته‌بندی.\n۲. به جای آن‌ها سه موشک ایرانی آمدند: شهاب-۳، عماد و قدر-۱۱۰، با آمار همان موشک‌های جای‌گزین‌شده.\n۳. به جای دو موشک اسرائیلی حذف‌شده (جریکو-۲ و جریکو-۳) دو موشک ایرانی آمدند: حاج قاسم و خیبرشکن.\n۴. آمار موشک‌های جدید (هزینه، برد، سرعت) بازی‌اند و مشخصات رسمی نیستند؛ برد‌های نوشته‌شده تقریبی‌اند.\n۵. تخمین ارتش کشورهای تازه‌اضافه‌شده، که به‌اشتباه در یک نسخه‌ی قبلی منتشر شده بود، برداشته شد؛ بازی به حالت تأییدشده‌ی ۵.۶۴ برگشت. این تغییر تا تأیید شما منتشر نمی‌شود.'],
-['5.64.0','۱. موشک‌های اسرائیل (جریکو-۲ و جریکو-۳) از بازی حذف شدند؛ هم در جدول موشک‌ها، هم در دسته‌بندی، ظاهر و صدا.\n۲. گنبد آهنین (اسرائیل) از بازی حذف شد. رهگیری فقط با گنبد طلایی انجام می‌شود، با همان شانس و هزینه‌ی قبلی.\n۳. پیام رهگیری فقط برای گنبد طلایی نشان داده می‌شود.\n۴. کشور اسرائیل در نقشه و فهرست کشورها بدون تغییر است؛ فقط موشک‌ها و گنبد آهنین حذف شده‌اند.\n۵. تغییرات تاریخچه‌ی نسخه‌های قبلی بدون تغییر ماند.'],
+['5.65.0','۱. موشک‌های پاکستان (شاهین-۳، غوری و ابابیل) از بازی حذف شدند؛ در جدول موشک‌ها، سرعت، ظاهر و دسته‌بندی.\n۲. به جای آن‌ها سه موشک ایرانی آمدند: شهاب-۳، عماد و قدر-۱۱۰، با آمار همان موشک‌های جای‌گزین‌شده.\n۳. به جای دو موشک اسرائیلی حذف‌شده (جریکو-۲ و جریکو-۳) دو موشک ایرانی آمدند: حاج قاسم و خیبرشکن.\n۴. آمار موشک‌های جدید (هزینه، برد، سرعت) بازی‌اند و مشخصات رسمی نیستند؛ برد‌های نوشته‌شده تقریبی‌اند.\n۵. تخمین ارتش کشورهای تازه‌اضافه‌شده، که به‌اشتباه در یک ساخت قبلی منتشر شده بود، برداشته شد؛ بازی به حالت تأییدشده‌ی ۵.۶۴ برگشت. این تغییر تا تأیید شما منتشر نمی‌شود.'],
+['5.64.0','۱. موشک‌های اسرائیل (جریکو-۲ و جریکو-۳) از بازی حذف شدند؛ هم در جدول موشک‌ها، هم در دسته‌بندی، ظاهر و صدا.\n۲. گنبد آهنین (اسرائیل) از بازی حذف شد. رهگیری فقط با گنبد طلایی انجام می‌شود، با همان شانس و هزینه‌ی قبلی.\n۳. پیام رهگیری فقط برای گنبد طلایی نشان داده می‌شود.\n۴. کشور اسرائیل در نقشه و فهرست کشورها بدون تغییر است؛ فقط موشک‌ها و گنبد آهنین حذف شده‌اند.\n۵. تغییرات تاریخچه‌ی ساخت‌های قبلی بدون تغییر ماند.'],
 ['5.63.0','۱. اعلان حق‌کپی: در کامنت ابتدای فایل و در بخش راهنما نوشته شده که کپی، بازنشر، ویرایش یا استفاده‌ی تجاری بدون اجازه‌ی کتبی سازنده ممنوع است.\n۲. نام داده‌ی نقشه (Natural Earth، مالکیت عمومی) هم در راهنما آمده است.\n۳. هیچ تغییری در بازی نیست؛ فقط متن‌های مالکیت اضافه شد.'],
 ['5.62.0','۱. برچسب نام کشورها دیگر در میانگین مکان استان‌هایشان نیست، در میانه‌ی آن‌هاست. قبلا استان‌های دورافتاده (مثل آلاسکا و جزایر هاوایی برای آمریکا، یا ماورای‌دریای فرانسه) برچسب را از جای اصلی‌اش دور می‌کردند؛ حالا برچسب وسط خشکی اصلی هر کشور است.\n۲. هیچ مرز یا استانی جابه‌جا نشده است؛ فقط محل برچسب تغییر کرده.'],
 ['5.61.0','۱. نام کشورها روی نقشه با جای درست‌شان یکی بود: وقتی کشوری را به‌عنوان کشور خودت انتخاب می‌کنی، ترتیب داخلی کشورها عوض می‌شود و برچسب‌ها از کشور اشتباه خوانده می‌شد (مثلا «ترکیه» کنار عربستان). حالا هر برچسب نام واقعی کشور زیر آن است.\n۲. رنگ کشورها، مالکیت استان‌ها و اطلاعات کشورها از قبل درست بود و تغییر نکرد.'],
 ['5.60.0','۱. نقشه‌ی جهان‌گشا اندازه‌ی جعبه‌ی خودش را پر می‌کند و در تمام‌صفحه بزرگ می‌شود؛ قبلا ثابت ۱۰۰۰ پیکسل بود و در تمام‌صفحه کش‌دار و تار به نظر می‌رسید.\n۲. نسبت نقشه همیشه ۲:۱ می‌ماند، پس کشیده نمی‌شود.\n۳. روی گوشی‌ها نقشه تیزتر است (تا دو برابر پیکسل دستگاه).\n۴. هنگام زوم انیمیشنی یا کشیدن نقشه، برچسب‌ها موقتاً کنار می‌روند و بعد از توقف برمی‌گردند؛ حرکت نرم‌تر است.'],
 ['5.59.0','۱. صفحه‌ی «کشور خودت را انتخاب کن» با ۲۵۱ کشور از بالا بریده نمی‌شد و عنوانش پیدا نبود؛ حالا کارت حداکثر ۹۰٪ ارتفاع صفحه است و اسکرول می‌شود.\n۲. همه‌ی کارت‌های جهان‌گشا (مثل پنجره‌ی حمله و اقتصاد) هم در صفحه‌های کوچک‌تر کامل دیده می‌شوند.\n۳. آزمون ۱۲۰ ماه شبیه‌سازی‌شده روی ۲۵۱ کشور: بدون خطا و بدون مقدار نامعتبر؛ هر ماه حدود ۳ میلی‌ثانیه.'],
 ['5.58.0','۱. کندی نقشه در بزرگ‌نمایی کم شد: عدد نیروی و نام استان‌ها فقط برای استان‌های خودی، استان انتخاب‌شده و استان‌های مرزی نشان داده می‌شود. با بزرگ‌نمایی بیشتر، همه‌ی استان‌ها برچسب دارند.\n۲. تعداد برچسب‌های کشیده‌شده در هر فریم کمتر شد، پس نقشه هنگام زوم روان‌تر است.'],
-['5.57.0','۱. استان مرزی (هم‌مرز با کشور دیگر) با دکمه‌ی «دژ» قوی‌تر می‌شود: +۱۰ هزار نیرو (به‌جای +۶) و دفاع ۲۰٪ بیشتر در برابر حمله‌ی دشمن.\n۲. نیروی دفاعی هر استان مرزی ۲۰٪ بیشتر حساب می‌شود، برای خودی و دشمن یکسان.\n۳. جنگ از استان‌ها شروع می‌شود: برای حمله باید استان خودی هم‌مرز را مبدأ انتخاب کنی و روی استان دشمن هم‌مرز بزنی؛ این از نسخه‌های قبل است؛ کد حمله فقط به استان هم‌مرز اجازه می‌دهد (در این نسخه کد بررسی شد، آزمون جداگانه‌ای برای رد حمله انجام نشد).'],
+['5.57.0','۱. استان مرزی (هم‌مرز با کشور دیگر) با دکمه‌ی «دژ» قوی‌تر می‌شود: +۱۰ هزار نیرو (به‌جای +۶) و دفاع ۲۰٪ بیشتر در برابر حمله‌ی دشمن.\n۲. نیروی دفاعی هر استان مرزی ۲۰٪ بیشتر حساب می‌شود، برای خودی و دشمن یکسان.\n۳. جنگ از استان‌ها شروع می‌شود: برای حمله باید استان خودی هم‌مرز را مبدأ انتخاب کنی و روی استان دشمن هم‌مرز بزنی؛ این از ساخت‌های قبل است؛ کد حمله فقط به استان هم‌مرز اجازه می‌دهد (در این ساخت کد بررسی شد، آزمون جداگانه‌ای برای رد حمله انجام نشد).'],
 ['5.56.0','۱. مرز کشورها پررنگ‌تر از مرز استان‌هاست: مرز بین دو کشور با خطی تیره‌تر کشیده می‌شود تا کشورها از هم جدا باشند. مرز استان‌های یک کشور همان قبلی است.\n۲. در نمای کلی نقشه، آیکون پایتخت‌ها فقط وقتی بزرگ‌نمایی باشد دیده می‌شود؛ با ۲۵۱ کشور، نمای کلی شلوغ نشود.\n۳. عدد نیروی کشورها در نمای کلی فقط برای استان‌های خودی و استان انتخاب‌شده است.'],
 ['5.55.0','۱. همه‌ی ۲۵۱ کشور جهان با استان‌های واقعی‌شان روی نقشه‌ی جهان‌گشا آمده‌اند؛ مثلا آلمان، فرانسه، ایتالیا و بقیه‌ی اروپا، آفریقا و آمریکای جنوبی. ۴٬۵۹۶ استان واقعی (منبع: Natural Earth 10m، مالکیت عمومی).\n۲. نام فارسی کشورها از داده‌ی Natural Earth (فیلد NAME_FA) گرفته شده است.\n۳. برای کشورهای جدید، آمار نیروی نظامی و مذهب و حکومت و پول در داده‌ها نیست؛ برای همین «نامشخص» نشان داده می‌شود و قدرت آن‌ها فقط بر اساس اقتصاد (تولید ناخالص ۲۰۱۹) حساب می‌شود. پس این کشورها در بازی ضعیف‌تر از واقعیت‌اند.\n۴. ۱۸ کشور اصلی آمار دستی خودشان را حفظ کرده‌اند.\n۵. ذخیره‌های قبلی با تغییر تعداد استان‌ها، طلا و تاریخ را نگه می‌دارند و استان‌هایشان از نو تنظیم می‌شوند.'],
-['5.54.0','۱. نمای پیش‌فرض نقشه روی اروپا، آسیا و آفریقا تنظیم شد تا کشورهای اروپا و خاورمیانه بزرگ‌تر و خواناتر باشند؛ بقیه‌ی جهان (آمریکا) با دکمه‌ی «همه‌ی جهان» در دسترس است.\n۲. بقیه‌ی تغییرات این نسخه نیست.'],
+['5.54.0','۱. نمای پیش‌فرض نقشه روی اروپا، آسیا و آفریقا تنظیم شد تا کشورهای اروپا و خاورمیانه بزرگ‌تر و خواناتر باشند؛ بقیه‌ی جهان (آمریکا) با دکمه‌ی «همه‌ی جهان» در دسترس است.\n۲. بقیه‌ی تغییرات این ساخت نیست.'],
 ['5.53.0','۱. نام کشورها روی هم نمی‌افتند: اگر برچسب کشوری با برچسب دیگری هم‌پوشانی داشته باشد، کنار گذاشته می‌شود.'],
 ['5.52.0','۱. در نمای کلی نقشه، عدد نیروی هر استان نشان داده نمی‌شود، جز پایتخت‌ها، استان‌های خودی و استان انتخاب‌شده؛ نقشه خلوت‌تر و خواناتر است. با بزرگ‌نمایی همه‌ی عددها دوباره دیده می‌شوند.'],
 ['5.51.0','۱. رفع خطای مرز ۱۸۰ درجه: چوکوتکا (روسیه) و آلاسکا (آمریکا) دیگر در سراسر نقشه تکرار نمی‌شوند. ۲. هر دو بخش این استان‌ها در لبه‌های نقشه، در موقعیت واقعی‌شان نمایش داده می‌شوند.'],
 ['5.50.0','۱. نقشه‌ی جهان‌گشا اکنون با ۶۲۲ استان واقعی از Natural Earth 10m (Public Domain) ساخته می‌شود؛ مرز هر استان از هندسه‌ی واقعی است. ۲. ۱۸ کشور بازی با استان‌های واقعی‌شان نمایش داده می‌شوند؛ کشورهای دیگر روی نقشه نیستند. ۳. همسایگی استان‌ها از مرزهای هندسی محاسبه شده است؛ حمله فقط بین استان‌های همسایه انجام می‌شود. ۴. ۳۳ استان بسیار کوچک یک خانه در مرکزشان نشان داده می‌شوند تا قابل انتخاب باشند. ۵. ذخیره‌های قدیمی بارگذاری می‌شوند: کشور، طلا، تاریخ و تنظیمات حفظ می‌شوند و مالکیت استان‌ها به نقشه‌ی واقعی بازنشانی می‌شود. ۶. هیچ استان ساختگی نیست. ۷. محدودیت: استان‌های کشورهای غیربازی روی نقشه نیستند؛ مرز کشورهای غیربازی در نقشه‌ی جهانی از Natural Earth است. ۸. بقیه‌ی سیستم‌ها (جنگ، اقتصاد، دیپلماسی، ذخیره، تنظیمات) حفظ شده‌اند.'],
 ['5.30.0','۱. واحدهای جهان‌گشا «منطقه» نامیده می‌شوند، نه «استان»، تا با استان‌های واقعی اشتباه نشوند. شمارنده‌ی وضعیت هم «مناطق» را نشان می‌دهد. ۲. ثبت‌کننده‌ی داده‌ی استانی واقعی (adm1/index.json و adm1/ISO3.json) اضافه شد؛ اگر داده نباشد، بازی بدون خطا کار می‌کند و وضعیت در راهنما نشان داده می‌شود. ۳. هیچ استان ساختگی اضافه نشده است. ۴. محدودیت‌ها: هنوز هیچ داده‌ی استانی واقعی در پروژه نیست؛ در نتیجه کشورها فاقد داده‌ی استانی‌اند، و بازی جهان‌گشا هنوز مرز کشورها را از همان شبکه‌ی منطقه‌ای می‌گیرد، نه از مرز واقعی. ۵. بقیه‌ی قابلیت‌ها (جنگ، اقتصاد، ذخیره‌ها، تنظیمات، تمام‌صفحه) بدون تغییر ماندند.'],
-['5.20.0','۱. نسخه‌ی تثبیت‌شده: مجموعه‌ی ۵.۱۴ تا ۵.۱۹ با تست‌های کامل بررسی و منتشر شد. هیچ قابلیت قبلی حذف نشده است.'],
+['5.20.0','۱. ساخت تثبیت‌شده: مجموعه‌ی ۵.۱۴ تا ۵.۱۹ با تست‌های کامل بررسی و منتشر شد. هیچ قابلیت قبلی حذف نشده است.'],
 ['5.19.0','۱. کشورهایی که با بازیکن در جنگ‌اند بیشتر حمله می‌کنند (شانس ۲۰٪ در ماه به‌جای ۱۲٪)، تا جنگ واقعی‌تر و پرتنش‌تر باشد. ۲. بقیه‌ی کشورها همان کندی ۵.۱۳ را دارند.'],
 ['5.18.0','۱. راهنما: توضیح نقطه‌ی قرمز، برچسب «منطقه مرزی» و قاعده‌ی بازسازی نیرو در استان‌های مرزی اضافه شد.'],
 ['5.17.0','۱. استان‌های مرزی (هم‌مرز با کشور دیگر) نیروی خود را آرام‌تر بازسازی می‌کنند؛ نصف سرعت استان‌های داخلی. این کار جبهه‌ها را واقعی‌تر و پرهزینه‌تر می‌کند.'],
@@ -607,7 +608,7 @@ const CHANGES=[
 ['1.9.0','موشک‌های نسل جدید: گلاید فراصوت (فقط رادار سطح ۳ رهگیری می‌کند)، زیردریایی‌پرتاب (پدافند ساده نمی‌بیند) و پهپاد انتحاری؛ لیزر پدافند؛ اورانیوم با معدن اورانیوم و موشک‌های سنگین؛ کمک: کشور متحد کمک می‌خواهد و تو طلا یا سرباز می‌دهی یا نمی‌دهی، و تو هم از متحدت کمک می‌گیری؛ بازار سرمایه‌گذاری با سهم و سود سهام (دکمه‌ی 📈)؛ وام و مالیات ویژه؛ جنگ الکترونیک، نفوذ، افشاگری، تحریم و کمک بشردوستانه؛ هر بخش دو گزینه‌ی تازه گرفت'],
 ['1.8.0','حذف آدرس سرور از بازی و کار کردن بدون سرور؛ مالکیت با رمز: اولین نفر مالک می‌شود و کادر برای همه بسته می‌شود؛ پنل مدیر با رمز مالکیت باز می‌شود؛ ورود و ساخت حساب یکجا؛ حساب محلی برای اپ اندروید'],
 ['1.7.0','مالکیت بازی با کد مالکیت (بعد از ثبت برای همه بسته می‌شود)؛ بخش سازمان ملل برای ثبت موضع و نظر درباره‌ی کشورها (تحریم، کمک، محکومیت، حمله)؛ رفتار منطقی‌تر کشورهای هوش مصنوعی: محاصره‌شده‌ها کمتر حمله می‌کنند، زیر فشار تحریم، و در برابر بازیکن مقاوم‌سازی می‌کنند'],
-['1.6.0','بازی چندنفره بدون نیاز به Claude: سرور مستقل با ثبت‌نام و ورود (نام کاربری و رمز)؛ مدیر با حساب خودش پیشنهادها را می‌بیند و پاسخ می‌دهد؛ آدرس سرور برای نسخه‌ی اندروید'],
+['1.6.0','بازی چندنفره بدون نیاز به Claude: سرور مستقل با ثبت‌نام و ورود (نام کاربری و رمز)؛ مدیر با حساب خودش پیشنهادها را می‌بیند و پاسخ می‌دهد؛ آدرس سرور برای ساخت اندروید'],
 ['1.5.0','جاسوسی: سرقت اطلاعاتی، شناسایی ماهواره‌ای، ضدجاسوسی؛ فرمان: استحکامات و بسیج عمومی؛ صنعت: کارخانه‌ی تراشه، پالایشگاه، کشتی‌سازی، کارخانه‌ی مهمات؛ حساب بازی با نام کاربری و ارسال پیشنهاد و باگ با صف آفلاین و عیب‌یابی خودکار؛ اصلاح دکمه‌ها'],
 ['1.4.0','موشک‌های هایپرسونیک و پالس الکترومغناطیسی (EMP)، چهار بخش پژوهش تازه (موشک‌سازی، هوش مصنوعی، امنیت سایبری، پنهان‌کاری)، اصلاح دکمه‌ی چندنفره و نمایش خطای حساب'],
 ['1.3.0','دکمه‌ی «🧰 ابزارها» کنار اعزام نیرو برای جمع‌کردن منوی تصرف و تشکیلات؛ منوی شروع روی گوشی مرتب‌تر شد'],
@@ -615,7 +616,7 @@ const CHANGES=[
 ['1.1.0','بازی چندنفره با دوستان (با کد بازی)، پنل نظرات و گزارش خطا'],
 ['1.0.0','سربازگیری، بازار، بورس، فولاد، تانک، رادار، پناهگاه، موشک کروز و قاره‌پیما، حمله‌ی سایبری، تبلیغات، کودتا، جدول رتبه‌بندی'],
 ['0.9.0','سپر، نیروی ویژه، جنگنده، بیمارستان، بانک مرکزی، نیروگاه، منابع طبیعی، قرارداد تجاری، تحریم، رأی سازمان ملل، کنفرانس صلح، تسلیم، نام کشور، پاداش روزانه، آمار محلی، خبر ماهواره'],
-['1 تا 8','نقشه‌ی کره و نقشه‌ی پهن، فتح زمین، ساختمان و موشک، هوش مصنوعی حریفان، دیپلماسی، اقتصاد و سرمایه‌گذاری، نقشه‌های منطقه‌ای و تنگه‌ها، مدت بازی، ادامه‌ی بازی بعد از نصف جهان، پایگاه، شورش، خرابکاری، درخواست کمک و نسخه‌ی اندروید']];
+['1 تا 8','نقشه‌ی کره و نقشه‌ی پهن، فتح زمین، ساختمان و موشک، هوش مصنوعی حریفان، دیپلماسی، اقتصاد و سرمایه‌گذاری، نقشه‌های منطقه‌ای و تنگه‌ها، مدت بازی، ادامه‌ی بازی بعد از نصف جهان، پایگاه، شورش، خرابکاری، درخواست کمک و ساخت اندروید']];
 /* آیکون‌های خطی یکدست به‌جای ایموجی در منوها و پنل‌ها؛ متن ایموجی برای خواننده‌ی صفحه و تست‌ها حفظ می‌شود */
 const ICO_SVG={
 '🌍':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
@@ -675,7 +676,7 @@ function iconize(root){
  }
 }
 function pnl(html){const d=$('dip');d.hidden=false;d.innerHTML='<button data-x>بستن ✕</button>'+html;iconize(d);d.querySelector('[data-x]').onclick=()=>d.hidden=true;return d}
-function changelog(){pnl('<div class="nat"><b>📜 تغییرات نسخه‌ها</b>'+CHANGES.map(([v,t])=>`<div style="margin:6px 0"><b>نسخه ${v}</b>: ${t}</div>`).join('')+'</div>')}
+function changelog(){pnl('<div class="nat"><b>📜 تغییرات بازی</b>'+CHANGES.map(([v,t])=>`<div style="margin:6px 0">${t}</div>`).join('')+'</div>')}
 function timeOpen(){if(sandbox)return say('حالت آزاد زمان ندارد');
  const d=pnl('<div class="nat"><b>⏱ زمان بازی</b><p style="font-size:12px">'+(isFinite(endTick)?'مدت کل: '+fa(Math.round(endTick/600))+' دقیقه · گذشته: '+fa(Math.floor(tick/600))+' دقیقه':'این بازی زمان ندارد')+'</p><div id="tmo" style="display:flex;flex-wrap:wrap;gap:6px"></div><div id="tmm" style="font-size:12px;margin-top:6px"></div></div>');
  const box=d.querySelector('#tmo');[10,20,40,60,120].forEach(m=>{const b=document.createElement('button');b.textContent=fa(m)+' دقیقه';b.onclick=()=>{if(m*600<=tick)return d.querySelector('#tmm').textContent='این مدت از زمان گذشته کمتر است';endTick=m*600;d.querySelector('#tmm').textContent='زمان روی '+fa(m)+' دقیقه تنظیم شد';hud()};box.append(b)})}
@@ -857,13 +858,17 @@ function chatOpen(){
  chatRefresh();
  CH.timer=setInterval(()=>{if(!d.isConnected||d.hidden){clearInterval(CH.timer);CH.timer=null;return}if(document.hidden)return;chatRefresh()},1500);
 }
+/* کارت فرمانده بالای منو: نام، طلا و نیرو */
+function cmdrHTML(){const name=esc(pname||UNAME||'میهمان');const me=(typeof P!=='undefined'&&P&&P[MY])?P[MY]:null;
+ const stats=me?'<small>طلا '+fa(Math.round(me.gold))+' · نیرو '+fa(Math.round(me.troops))+'</small>':'<small>هنوز نبرد شروع نشده است</small>';
+ return '<div class="cmdr"><span class="cav" aria-hidden="true">🎖️</span><div class="cinfo"><b>فرمانده: '+name+'</b>'+stats+'</div></div>'}
 function openMenu(){
 const sec=(t,items)=>'<section class="msec"><h3>'+t+'</h3><div class="mgrid">'+items.join('')+'</div></section>';
 const B=(attr,label)=>'<button '+attr+' class="mi">'+label+'</button>';
-const d=pnl('<div class="nat mnu"><b>☰ منو</b>'+
+const d=pnl(cmdrHTML()+'<div class="nat mnu"><b>☰ منو</b>'+
 '<a class="mhome" href="index.html">⌂ صفحه‌ی اصلی سایت</a>'+
 sec('🎮 بازی',[B('id="sav2"','💾 ذخیره'),B('id="lod2"','📂 بارگذاری'),B('id="tim2"','⏱ زمان بازی'),B('id="mis2"','🎯 ماموریت‌ها')])+
-sec('📊 اطلاعات',[B('data-a','🏆 رتبه‌بندی'),B('id="hst2"','📜 تاریخچه و قیمت‌ها'),B('data-c','📜 تغییرات نسخه‌ها'),B('id="hlp2"','❓ راهنما')])+
+sec('📊 اطلاعات',[B('data-a','🏆 رتبه‌بندی'),B('id="hst2"','📜 تاریخچه و قیمت‌ها'),B('data-c','📜 تغییرات بازی'),B('id="hlp2"','❓ راهنما')])+
 sec('🌍 سیاست و دیپلماسی',[B('id="pol2"','🏛️ سیاست داخلی'),B('data-f','🇺🇳 سازمان ملل')])+
 sec('👤 حساب و ارتباط',[B('data-e','👤 حساب بازی'),B('data-g','🗨️ چت سراسری'),B('data-b','💬 نظرات و گزارش خطا')])+
 ((OWNER||ADMIN)?sec('🛠 مدیریت',[B('data-d','📥 پیام‌های کاربران')]):'')+
@@ -1080,11 +1085,11 @@ function mpApply(m,r){
  for(let k=0;k<10&&state==='play'&&MP===m;k++)step();
  m.out=m.out.filter(c=>c.n>(r.ack[m.seat]||0));dirty=true;hud()}
 async function mpGc(m,t){try{await DB.doc(`matches/${m.code}/resolved/${t}`).delete();for(const s of m.roster)await DB.doc(`matches/${m.code}/inputs/${t}_${s.seat}`).delete()}catch(e){}}
-const VER="5.86.0";let FRM=0,FRC=0,ERRL=[];
+const VER="5.87.0";let FRM=0,FRC=0,ERRL=[];
 window.addEventListener('error',e=>{ERRL.push(String(e.message).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 window.addEventListener('unhandledrejection',e=>{ERRL.push('promise: '+String((e.reason&&e.reason.message)||e.reason).slice(0,120));if(ERRL.length>8)ERRL.shift()});
 (function frameCount(){FRC++;requestAnimationFrame(frameCount)})();setInterval(()=>{FRM=FRC/2;FRC=0},2000);
-function diag(){return['نسخه: '+VER,'صفحه: '+innerWidth+'×'+innerHeight,'مرورگر: '+navigator.userAgent.slice(0,90),'وضعیت: '+state+' | نوبت: '+tick+' | فریم بر ثانیه: '+FRM.toFixed(0),'چندنفره: '+(MP?('بله، کد '+MP.code+'، نوبت '+MP.t):'نه'),'حساب: '+(UID?'وارد شده':'وارد نشده'),'خطاهای اخیر: '+(ERRL.join(' | ')||'ندارد')].join('\n')}
+function diag(){return['ساخت: '+VER,'صفحه: '+innerWidth+'×'+innerHeight,'مرورگر: '+navigator.userAgent.slice(0,90),'وضعیت: '+state+' | نوبت: '+tick+' | فریم بر ثانیه: '+FRM.toFixed(0),'چندنفره: '+(MP?('بله، کد '+MP.code+'، نوبت '+MP.t):'نه'),'حساب: '+(UID?'وارد شده':'وارد نشده'),'خطاهای اخیر: '+(ERRL.join(' | ')||'ندارد')].join('\n')}
 function outboxAdd(rec){try{const a=JSON.parse(localStorage.getItem('pf-outbox')||'[]');a.push(rec);localStorage.setItem('pf-outbox',JSON.stringify(a))}catch(e){}}
 async function outboxFlush(){if(!DB)return;let a=[];try{a=JSON.parse(localStorage.getItem('pf-outbox')||'[]')}catch(e){}
  const left=[];for(const r of a){if(!await mSet(`feedback/${r.id}`,r))left.push(r)}try{localStorage.setItem('pf-outbox',JSON.stringify(left))}catch(e){}}
@@ -1101,7 +1106,7 @@ function fbOpen(){if(state==='pick')$('over').hidden=true;$('dip').hidden=true;
  $('fbd').onclick=()=>{const t=$('fbt').value;$('fbt').value=(t?t+'\n':'')+'---\n'+diag()};
  $('fbs').onclick=async()=>{const text=$('fbt').value.trim();if(text.length<5)return $('fbm').textContent='متن کوتاه است';
   const id=`${Date.now()}-${Math.floor(Math.random()*1e6)}`;const rec={id,uid:UID||'anon',name:pname||'',username:UNAME||'',kind:$('fbk').value,text,at:Date.now(),v:VER};
-  if(!DB){outboxAdd(rec);$('fbt').value='';return $('fbm').textContent='این نسخه به سرور وصل نیست؛ گزارش روی این دستگاه ذخیره شد'}
+  if(!DB){outboxAdd(rec);$('fbt').value='';return $('fbm').textContent='این بازی به سرور وصل نیست؛ گزارش روی این دستگاه ذخیره شد'}
   const ok=await mSet(`feedback/${id}`,rec);if(ok){$('fbt').value='';$('fbm').textContent='ممنون! ثبت شد'}else{outboxAdd(rec);$('fbt').value='';$('fbm').textContent='ارسال نشد؛ در صف ذخیره شد و بعداً دوباره فرستاده می‌شود'}
   showMyReplies()};
  showMyReplies()}
@@ -1252,7 +1257,7 @@ async function saveDisplayName(){const m=$('pdm'),btn=$('pdb');const n=pfCleanNa
 }
 async function authGo(){
  const base=SRVBASE(); const msg=$('pam'), btn=$('pgo');
- if(base===null)return msg.textContent='این بخش فقط در نسخه‌ی آنلاین کار می‌کند';
+ if(base===null)return msg.textContent='این بخش فقط در بازی آنلاین کار می‌کند';
  if(!base)return msg.textContent='سرور حساب هنوز تنظیم نشده است';
  const u=$('pau').value.trim().toLowerCase(), pw=$('pap').value, nm=pfCleanName($('pan')?$('pan').value:'');
  if(!u||!pw)return msg.textContent='نام کاربری و رمز را بنویس';
@@ -1624,7 +1629,7 @@ function researchOpen(){const d=pnl('<div class="nat"><b>📚 منابع و تح
   if(k==='e')ECON26.forEach((x,j)=>add((j+1)+'. '+x[0]+' — ~'+x[1]+' تریلیون دلار','منبع: IMF (پیش‌بینی ۲۰۲۶ از طریق Vajiram & Ravi)'));
   if(k==='i')add('هوش مصنوعی (گزارش Stanford AI Index ۲۰۲۶)',AI26.join('\n'));
   if(k==='h')EMPIRES.forEach((x,j)=>add((j+1)+'. '+x[0]+' — ~'+x[1]+' میلیون کیلومتر مربع','اوج: '+x[2]+' | منبع: ویکی‌پدیا (برآورد خشکی)'));
-  if(k==='s')add('صنعت','برای رتبه‌بندی صنعت منبع جداگانه‌ای جست‌وجو نشده است؛ در نسخه‌ی بعد اضافه می‌شود.');
+  if(k==='s')add('صنعت','برای رتبه‌بندی صنعت منبع جداگانه‌ای جست‌وجو نشده است؛ به‌زودی اضافه می‌شود.');
   if(k==='r'){add('منابع و ارجاع‌ها','همه‌ی منابع زیر را می‌توانی باز کنی.');RES_SRC.forEach(([t,u])=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='🔗 '+t;a.style.cssText='display:block;color:var(--gold);margin:4px 0';body.append(a)})}};
  tabs.forEach(([t,k])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(k);d.querySelector('#rtabs').append(b)});
  show('m')}
@@ -1681,7 +1686,7 @@ function saveGame(key){try{if(state!=='play'||MP||!P||!owner)return false;
  const d={v:27,mapKey,variety,diff:Object.keys(LEVEL).find(k=>LEVEL[k]===diff)||'easy',tick,RS,owner:Array.from(owner),P,builds,attacks,boats,missiles,invests,loans,market,contracts,sanc,hostile,HIST,prices,MIS,straits,nextRaid,endTick:isFinite(endTick)?endTick:-1,winDone,royale,sandbox,pname,flatMode,speed,GOAL};
  localStorage.setItem(key||SAVEK,JSON.stringify(d,SAVEREP));return true}catch(e){return false}}
 function loadGame(key){let d;try{const raw=localStorage.getItem(key||SAVEK);if(!raw)return say('ذخیره‌ای پیدا نشد');d=JSON.parse(raw,SAVEREV)}catch(e){return say('ذخیره خراب است')}
- if(!d||d.v!==27)return say('این ذخیره با این نسخه سازگار نیست');
+ if(!d||d.v!==27)return say('این ذخیره با این بازی سازگار نیست');
  if(!owner||reset.key!==d.mapKey){mapKey=d.mapKey;loadMap(d.mapKey);reset.key=d.mapKey}
  if(!owner||d.owner.length!==N)return say('نقشه‌ی ذخیره با نقشه‌ی فعلی نمی‌خواند');
  mapKey=d.mapKey;owner.set(Int8Array.from(d.owner));
@@ -1814,6 +1819,37 @@ window.addEventListener('pagehide',()=>{if(state==='play'&&!MP)saveGame(AUTOK)})
  .jgBody .jgSide.open{display:flex}
  .jgBody .jgSide button{min-height:40px;padding:6px 8px;font-size:12px}
 }
+
+/* ظاهر جدید دکمه‌ها و منوها: کارت‌های شیشه‌ای تیره، حاشیه‌ی فیروزه‌ای و طلایی، آیکن در کاشی گرد */
+body{background:#040914}
+header,footer{background:linear-gradient(180deg,#0c1b33,#060e1e);border-color:rgba(23,195,178,.16)}
+header h1{font-size:19px;font-weight:900;color:#eaf7f5;text-shadow:0 0 18px rgba(23,195,178,.35)}
+button{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:700;color:#e9f7f5;background:linear-gradient(160deg,rgba(23,195,178,.12),rgba(255,255,255,.02) 65%),#0a1729;border:1px solid rgba(23,195,178,.30);border-radius:16px;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(23,195,178,.08);min-height:40px}
+button:hover{border-color:rgba(23,195,178,.6);filter:none}
+button[aria-pressed=true]{background:linear-gradient(180deg,#22dccb,#0fa89a);color:#03201d;border-color:#7ff5ea;box-shadow:0 0 0 1px #c8fff822,0 0 22px rgba(23,195,178,.45)}
+#tools button{min-height:48px;border-radius:16px}
+#tools button[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold) inset,0 0 22px rgba(242,177,52,.35)}
+#dip{background:linear-gradient(160deg,rgba(16,36,64,.97),rgba(5,12,24,.98));border:1px solid rgba(23,195,178,.28);border-radius:22px;box-shadow:0 18px 60px #000c,inset 0 1px 0 rgba(255,255,255,.06);padding:14px}
+#dip button{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:13px 14px;font-size:14px;line-height:1.6;min-height:58px;justify-content:flex-start}
+#dip button.gold{border-color:rgba(242,177,52,.55);box-shadow:0 0 0 1px rgba(242,177,52,.12),0 0 22px rgba(242,177,52,.16)}
+#dip .ico{flex:none;width:44px;height:44px;display:inline-grid;place-items:center;margin:0;border-radius:14px;background:rgba(23,195,178,.10);border:1px solid rgba(23,195,178,.28);color:#5ff0e0}
+#dip .ico svg{width:22px;height:22px}
+#dip .ico[data-gold]{background:rgba(242,177,52,.10);border-color:rgba(242,177,52,.32);color:#f2b134}
+#dip .nat b,#dip h3{color:#f2b134;font-weight:800}
+#dip button small{font-size:11px;opacity:.75;font-weight:500}
+#dip .nat{border-top:1px solid rgba(23,195,178,.16)}
+.nat>div{background:rgba(255,255,255,.02);border:1px solid rgba(23,195,178,.14);border-radius:14px;padding:10px 12px;margin:6px 0 !important}
+#tools button i{color:#f2b134}
+#side button,.zoom button{border-radius:14px;background:rgba(10,23,41,.92)}
+#dip button:focus-visible,button:focus-visible{outline:2px solid #f2b134;outline-offset:2px}
+#dip>button:first-child{width:auto;min-width:120px;justify-content:center;min-height:44px}
+.cmdr{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:2px 0 10px;border-radius:18px;background:linear-gradient(120deg,rgba(242,177,52,.12),rgba(23,195,178,.08)),#0a1729;border:1px solid rgba(242,177,52,.38);box-shadow:0 0 22px rgba(242,177,52,.12)}
+.cav{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#0d2236;border:2px solid #f2b134;box-shadow:0 0 14px rgba(242,177,52,.35)}
+.cinfo{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cinfo b{font-size:15px;color:#f8eed8;overflow-wrap:anywhere}
+.cinfo small{color:#f2b134;font-size:12px;font-weight:700}
+@media (max-width:430px){#dip{inset:6px;padding:10px;border-radius:18px}#dip button{min-height:54px;font-size:13px;padding:11px 12px;gap:10px}#dip .ico{width:40px;height:40px}}
+@media (max-width:360px){header h1{font-size:17px}#dip button{font-size:12.5px}}
 </style>
 <div class="jgTop"><b id="jgDate"></b><span id="jgStats"></span></div>
 <div class="jgCtl">
@@ -2180,7 +2216,7 @@ function migrateSave(d){
  d.own=f.own;d.tr=f.tr;d.sel=-1;d.from=-1;d.arr=[];d.migrated=1;return true}
 function load(sl=0){dirty=true;try{const d=JSON.parse(localStorage.getItem(SKEY(sl))||'null');migrateSave(d);
  if(d&&Array.isArray(d.own)&&d.own.length===NP&&Array.isArray(d.rel)&&d.rel.length===NC&&Array.isArray(d.capB)&&Array.isArray(d.emb)&&Array.isArray(d.ord)){applyOrder(d.ord.slice());if(!Array.isArray(d.hurt))d.hurt=Array(NC).fill(0);if(!Array.isArray(d.bases))d.bases=Array(NC).fill(false);if(!Array.isArray(d.fi))d.fi=Array(NC).fill(0);d.fleet=d.fleet||0;for(const k of ['subs','conscr','priv','tech','alert','bond','bondAmt','spec','waqf','exp','tour','tariff','decent','sdg'])d[k]=d[k]||0;d.recon=!!d.recon;if(d.ramY===undefined)d.ramY=-1;if(!Array.isArray(d.pres))d.pres=Array(NC).fill(0);for(const k of ['fund','ins','police','fair'])d[k]=d[k]||0;d.supply=!!d.supply;S=d;msg('بارگذاری شد')}
- else msg('ذخیره‌ای سازگار با این نسخه پیدا نشد')}catch(e){msg('بارگذاری ممکن نشد')}}
+ else msg('ذخیره‌ای سازگار با این بازی پیدا نشد')}catch(e){msg('بارگذاری ممکن نشد')}}
 
 // ---- حمله به کشورهای دشمن: زمینی، موشکی، بمباران ----
 const mineAdj=p=>[...ADJ[p]].some(q=>S.own[q]===ME);
